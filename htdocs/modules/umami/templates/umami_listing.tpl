@@ -1,0 +1,14 @@
+<div class="umami" lang="<{$umami_locale|escape:'html'}>" dir="<{$umami_dir|escape:'html'}>">
+  <{include file='db:umami_nav.tpl'}>
+  <main id="umami-main">
+    <{if $banner}><section class="umami-hero umami-hero--compact"><div class="umami-hero__media"><img src="<{$banner.image_url|escape:'html'}>"<{if $banner.image_srcset}> srcset="<{$banner.image_srcset|escape:'html'}>" sizes="(max-width: 800px) 100vw, 50vw"<{/if}> width="<{$banner.image_width}>" height="<{$banner.image_height}>" alt=""></div><div class="umami-hero__copy"><p class="umami-eyebrow"><{$listing_title|escape}></p><h1><{$banner.title|escape}></h1><p><{$banner.summary|escape}></p><a class="umami-button" href="<{$banner.url|escape:'html'}>"><{$banner.link_label|escape}></a></div></section><{else}><header class="umami-pagehead"><p class="umami-eyebrow"><{$umami_labels.magazine|escape}></p><h1><{$listing_title|escape}></h1><{if $listing_intro}><p><{$listing_intro|escape}></p><{/if}></header><{/if}>
+    <{if $categories}><nav class="umami-chips umami-chips--filter" aria-label="<{$umami_labels.categories|escape:'html'}>"><a href="<{$umami_url|escape:'html'}>/recipes.php?locale=<{$umami_locale|escape:'url'}>"><{$umami_labels.recipes|escape}></a><{foreach item=category from=$categories}><a href="<{$umami_url|escape:'html'}>/recipes.php?locale=<{$umami_locale|escape:'url'}>&amp;term=<{$category.id}>"><{$category.name|escape}></a><{/foreach}></nav><{/if}>
+    <section class="umami-section">
+      <div class="umami-grid umami-grid--3">
+        <{foreach item=item from=$items}><article class="umami-card"><{if $item.image_url}><a class="umami-card__image" href="<{$item.url|escape:'html'}>"><img src="<{$item.image_url|escape:'html'}>"<{if $item.image_srcset}> srcset="<{$item.image_srcset|escape:'html'}>" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"<{/if}> width="<{$item.image_width}>" height="<{$item.image_height}>" alt="<{$item.image_alt|escape:'html'}>" loading="lazy" decoding="async"></a><{/if}><div class="umami-card__body"><p class="umami-card__type"><{$item.type|escape}></p><h2><a href="<{$item.url|escape:'html'}>"><{$item.title|escape}></a></h2><p><{$item.summary|escape}></p><a class="umami-text-link" href="<{$item.url|escape:'html'}>"><{if $item.type == 'recipe'}><{$umami_labels.view_recipe|escape}><{else}><{$umami_labels.read_more|escape}><{/if}> →</a></div></article><{foreachelse}><p class="umami-empty"><{$umami_labels.no_items|escape}></p><{/foreach}>
+      </div>
+      <{if $pagination.total > 1}><nav class="umami-pagination" aria-label="<{$umami_labels.pagination|escape:'html'}>"><ul><{$pagination.left}><{$pagination.center}><{$pagination.right}></ul></nav><{/if}>
+    </section>
+  </main>
+  <{if $umami_build_overlay}><aside class="umami-build"><strong><{$umami_labels.build_with|escape}></strong><span><{$umami_labels.build_detail|escape}></span></aside><{/if}>
+</div>

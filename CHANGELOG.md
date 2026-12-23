@@ -1,0 +1,4205 @@
+# Changelog
+
+All notable changes to XOOPS Core. This file is generated from the commit
+history by git-cliff — **do not edit it by hand**. For curated, narrative
+release notes see [`docs/changelog.280.txt`](docs/changelog.280.txt) and
+[`docs/lang_diff.txt`](docs/lang_diff.txt).
+
+## [v2.8.0-alpha2] - 2026-12-23
+
+### Bug Fixes
+- Look up the TinyMCE 7 language file after the options of render()
+- TinyMCE 7 uses the language file of ten more languages
+- TinyMCE 7 uses the language file of ten more languages
+- Uninstall a language after the installer was removed, keep a language file named by a form
+- Language packs do not bring back the installer folders
+- TinyMCE 7 uses the language file of ten more languages
+- Keep the automatic flag, show each flag once
+- Offer all flags for an installed language
+- Fall back to the English information text in the Transition theme
+- Let the French pack replace the translation that the core contained
+- List the TinyMCE files named by country
+- Install language packs on test releases and accept the published packs
+- Protect reserved tables in any letter case
+- Delete user permissions when a module is uninstalled
+
+### Documentation
+- Where module file backups are, content language in cache keys
+- Custom labels that match a shipped text are linked
+- Turn the multilingual work report into a guide
+- Composer commands for the source code in the README
+
+### Features
+- Flags for Catalan and Galician
+- **system**: Let new visitors start in the language of their browser
+
+### Miscellaneous
+- **sonar**: Leave coverage to Codecov
+- **deps**: Update the PHP libraries
+- **sonar**: Leave coverage to Codecov
+- US Eastern dates in the changelog, correct hint in library updates
+- **sonar**: Report to the SonarCloud project of XOOPS/xoops
+- Keep the reviewed lock file and stop when 2.8.x has moved on
+- Split the library update into a read-only and a writing job
+- Update the PHP libraries of 2.8.x with a workflow instead of Dependabot
+- **deps**: Update the PHP libraries
+- **sonar**: Report to the SonarCloud project of XOOPS/xoops
+- **release**: Attach PACKAGES.txt, which SHA256SUMS lists
+- **deps**: Bump shivammathur/setup-php from 2.40.0 to 2.41.0
+
+### Other
+- XOOPS 2.8.0 Alpha 2
+
+### Styling
+- PSR-12 for the added TinyMCE 7 code
+
+### Testing
+- Check that the contract of 2.8.0 is used
+- Do not repeat the version number of the release
+- Name the TinyMCE 7 language file test in its header
+- Language selection on a real site, run in CI; System module 2.1.14
+
+## [v2.8.0-alpha1] - 2026-12-22
+
+### Bug Fixes
+- **build**: Lock only production packages for site owners
+- **xmf**: Reject CSV headers that reading would change
+- **xmf**: Hide repeated own-rights switches without scripts
+- **xmf**: Permission page without scripts, JSON rows stay objects
+- **xmf**: Reject CSV headers that become equal after escaping
+- **xmf**: Plural rules, overrides and caching of fallback languages
+- **xmf**: Keep a permission item locked during the whole save
+- **xmf**: Bring in the review fixes of XMF 1.6
+- **templates**: Use the file of a System template that is not registered yet
+- **templates**: No error page when several requests compile a template on Windows
+- **feed**: Load the News module only when it is active
+- **upgrade**: Find the qmail option by its value
+- **build**: Ship the docs folder in both archives
+- **build**: Start the release build when a prepended file changes SCRIPT_FILENAME
+
+### Documentation
+- Point to the consolidated repository XOOPS/xoops
+- **security**: Report vulnerabilities through one form for all versions
+
+### Features
+- **feed**: List Publisher and News articles, cached per user group
+- **permissions**: Permission pages follow the site language
+- **profile**: Set all permissions on one page
+- **xmf**: Permission groups to exclude and a guard for large permission forms
+- **xmf**: Add content versioning to the bundled XMF 1.6
+- **themes**: Bring in the 280test1 edits of 26 November
+- **themes**: The 2.8.0 theme set
+- **modules**: System, profile, pm and protector for 2.8.0
+- **core**: XOOPS 2.8.0 Alpha1 core, installer and upgrade
+- **packages**: Add the in-tree library sources
+
+### Miscellaneous
+- Drop TinyMCE 5 and the umami theme, track composer.dist.json
+- English only in xBootstrap5, drop two backup copies and internal reports
+- **deps**: Bump postcss-selector-parser in /htdocs/themes/xtailwind
+- **deps**: Bump postcss-selector-parser in /htdocs/themes/xtailwind2
+- **deps**: Bump JetBrains/qodana-action from 2026.3.2 to 2026.3.4
+- **deps**: Bump SonarSource/sonarqube-scan-action from 8.5.1 to 9.0.0
+- **deps**: Bump shivammathur/setup-php from 2.40.0 to 2.41.0
+- Drop leftover languages and the checks of modules outside the core
+- Use XMF 1.6.0 from Packagist
+- One changelog queue per release line, badge of 2.7.x
+- **dependabot**: Add the updates of 2.8.x
+- **changelog**: Update the branch of the released line
+- Ship English only and without PTTNews
+- **dependabot**: Use the same configuration as 2.7.x
+- **changelog**: Update the branch of the released line
+- Drop a local site map, a generator log and a local path
+- **merge**: Merge XOOPS 2.7.5 into 2.8.x
+- Release builder, CI, tests and documentation for 2.8.x
+- **composer**: Move the manifest to the repository root and untrack installed libraries
+
+### Testing
+- TinyMCE 7 only
+- Accept every column of the shared data sets
+- Skip the block label check without a configured site
+
+## [v2.7.5] - 2026-12-21
+
+### Bug Fixes
+- **core**: Restore image previews for subfolders
+- **build**: Restore bundled PDF fonts after Composer updates
+- **theme**: Avoid warnings in Publisher and NewBB templates
+- **admin**: Use image filenames for module menu icons
+- Keep EasyMDE table insertion in the toolbar row
+- Normalize empty fetchRow results before destructuring
+- Handle missing modules in notification category lookups
+- **system**: Preserve permission labels with invalid UTF-8
+- **system**: Name each item whose group permissions failed to save
+- **upgrade**: Record patch validation and status failures before Finish
+- **upgrade**: Explain how to recover when a patch folder blocks Finish
+- **system**: Allow clearing all group grants for the items on a form
+- **themes**: Align mixed-language blocks and synchronize theme direction flags
+- **themes**: Use the site direction and detect article and forum text direction
+- **system**: Append an empty menu entry when a section is hidden from the current admin
+- **profile**: Pass plain query separators to redirect_header()
+
+### Documentation
+- Set the XOOPS 2.7.5 release date
+- Name the bundled PDF fonts in the changelog
+- Show the normalized fetchRow pattern in the Modern theme integration guide
+- **i18n**: List the 2.7.5 release and Composer panel strings
+
+### Features
+- Ship the Protector module image and style admin pagination lists
+- Add System and Protector module icons
+
+### Miscellaneous
+- **themes**: Remove unused NewBB 4 overrides from xbootstrap5
+- **deps**: Bundle Smarty 4.6.5 (upstream security fixes)
+- **deps**: Update the bundled ModuleTools package files to 1.10.0
+- **deps**: Bundle ModuleTools 1.10.0
+- **deps**: Ship the remaining standard PDF font metrics
+- **deps**: Bundle TCPDF 7.0.34 and its dependencies
+- **deps**: Update five bundled PHP libraries
+- **deps**: Bundle ModuleTools 1.9.3
+- **deps**: Bundle ModuleTools 1.9.2
+- **deps**: Bundle ModuleTools 1.9.1
+
+### Other
+- XOOPS 2.7.5: release date and version
+- Send the form token with the NewBB moderation forms
+- **profile**: Keep the encoded separator in two redirect_header() calls
+
+### Refactor
+- **system**: Assign template values by copy and verify result sets in admin pages and dashboard widgets
+
+### Testing
+- Reject single-quoted EasyMDE table toolbar items
+- Assert the EasyMDE toolbar holds no built-in table item
+- Cover fetchRow destructuring scanner edge cases
+- Document notification category guard coverage
+- **system**: Cover unchecked permission trees with and without a completion marker
+
+## [v2.7.5-RC2] - 2026-12-17
+
+### Bug Fixes
+- **system**: Continue saving permission items after a failed save
+- **system**: Synchronize group permission form saves under XMF item locks
+- **system**: Report failed permission saves in menu administration
+- **protector**: Validate Group 1 IPs before saving either list
+- **protector**: Trust IPv6 loopback by default on new installations
+- **system**: Validate required fields and email before saving users
+- **system**: Show field validation errors when adding or editing a user
+- **upgrade**: Rename the completed wizard and prompt for deletion
+- **upgrade**: Remove only unchanged retired vendor files on copy-over
+- **xbootstrap5**: Separate Publisher category and article breadcrumbs
+- **uploader**: Format an empty error heading before file selection
+- **topic**: Handle a missing topic count row
+- **tree**: Preserve parent IDs at the end of a result set
+
+### Documentation
+- **upgrade**: Explain the one-time sign-in after 2.7.4.2
+- **upgrade**: Explain recovery from a Protector IP lockout
+- **upgrade**: Explain why earlier steps can still apply
+- **core**: Add the XOOPS notice to the password toggle script
+
+### Features
+- **core**: Accept a cookie options array alongside the positional API
+
+### Miscellaneous
+- **deps**: Bundle XMF 1.5.0, ModuleTools 1.9.0, Helpers 1.2.1, SmartyExtensions 2.0.0 and Faker 1.24.1
+- **coderabbit**: Review draft pull requests
+- **deps**: Add fakerphp/faker 1.24.1
+- **deps**: Update xoops/moduletools to 1.9.0
+- **deps**: Update xoops/xmf to 1.5.0
+- **github**: Add a release candidate report form
+- **deps**: Update xoops/smartyextensions to 2.0.0
+- **deps**: Update xoops/moduletools to 1.8.2
+- **deps**: Update xoops/helpers to 1.2.1
+
+### Testing
+- **core**: Verify the child process and site identity before login
+- **core**: Retain logs and clean up the site after database teardown errors
+- **core**: Validate the disposable site root before loading the seed
+- **pm**: Verify the submitted private message body
+- **smarty**: Restore the original extension registry after the format date check
+- **core**: Restore existing module, config and theme globals
+- **core**: Exclude runtime xoops_data from the constructor scan
+- **system**: Resolve source paths from the test suite root
+- **xmlrpc**: Resolve story dates when each access check runs
+- **core**: Remove obsolete reflection access calls from HTTP and kernel tests
+
+## [v2.7.5-RC1] - 2026-12-14
+
+### Bug Fixes
+- **dist**: Ship the docs folder and keep release notes out of the source package
+- **core**: Treat a cached module list without System as a cold cache
+- **core**: Check module names and filter files before object filters load
+- **core**: Load language files and labels only by checked names
+- **core**: Leave the inline notification form off cached pages
+- **core**: Keep a member behind a trusted proxy logged in
+- **core**: Never cut a UTF-8 character in xoops_substr()
+- **system**: Remove a link in an upload folder instead of emptying its target
+- **system**: Template dates follow the site and member time zone
+- **system**: Validate module release continuation order
+- **system**: Bound GitHub module release refreshes
+- **system**: Retain release results after failed refreshes
+- **system**: Validate module release metadata types
+- **system**: Keep module release checks consistent
+- **system**: Clarify Composer release result types
+- **system**: Preserve partial Composer release checks
+- **core**: Restore Profile choices and repair the admin smoke test
+- **core**: Preserve text values in forms and database operations
+- **preload**: Handle sent headers and skip directory indexes
+- **preload**: Preserve filename casing on case-sensitive filesystems
+- **preload**: Contain module paths and stop on failed discovery
+- **preload**: Run module preloads when the active-module cache entry is missing
+- **criteria**: Preserve digit strings in scalar comparisons
+- **auth**: Show why a change of level was refused
+- **auth**: Save a single account's change of level only while its stored level holds
+- **upgrade**: Keep failed schema reads distinct from a missing tokens index
+- **auth**: Leave a refused activation inactive on the account object
+- **auth**: Refuse an activation whose remembered devices cannot be forgotten
+- **auth**: Retire the presented remember-me cookie on every sign-in
+- **auth**: Let a pending two-step sign-in be abandoned on a closed site
+- **auth**: Keep the sign-in target PHP reads within max_input_vars
+- **auth**: Read the sign-in op only within max_input_vars, as PHP does
+- **auth**: Read a wrapped sign-in target as PHP reads its query
+- **auth**: Stop the sign-in form from nesting its own address
+- **auth**: Confirm account logout on both routes
+- **auth**: Keep the remember-me cookie when the account cannot be read
+- **auth**: Repair a damaged remember-me key through XMF replaceIfDamaged()
+- **auth**: Tighten remember-me restore
+- **mail**: Keep English text for keys a site translation lacks
+- **image**: Keep refused and no-cache image responses private
+- **banners**: Add banner client logout and confirm the statistics mail
+- **include**: Check the cacheid secret is a string before returning it
+- **include**: Initialize the cacheid secret before the key read
+- **themes**: Show the current module icon in xswatch5 and drop unused xbootstrap5 files
+- **install**: Name the wizard menu buttons as navigation toggles
+- **themes**: Restore the main menu highlight and the mobile thread-top anchor
+- **upgrade**: Tidy the recovery folder after a restore and name stuck probe files
+- **upgrade**: Discard empty theme archives after failed captures
+- **upgrade**: Clarify archive tuple types and directory checks
+- **upgrade**: Allow theme archiving to retry after permissions are fixed
+- **themes**: Keep primary badge links readable across Bootswatch palettes
+- **upgrade**: Preserve theme assets until the webmaster opts to archive them
+- **themes**: Restore mobile forum controls and accessible Bootstrap markup
+- **install**: Handle missing translations for wizard help
+- **media**: Guard Bootstrap asset directories against listings
+- **profile**: Delete the profile row when an account is deleted
+- **logger**: Remove the notrace marker only after a real exception class
+- **logger**: Bound the error log entry and exempt it in the pre-commit sniff
+- **logger**: Write a hidden fatal error to the PHP error log
+- **dist**: Ship docs and extras in the source package, drop development files
+- **textsanitizer**: Use the shipped defaults when the config copy fails
+- **user**: Refuse a new password holding a NUL byte
+- **browse**: Serve an empty script or stylesheet, test ".php" on the file name
+- **browse**: Refuse .phtml and serve HTML and XML sandboxed
+
+### Documentation
+- Report vulnerabilities through GitHub security advisories and list supported versions
+- **system**: Simplify release refresh callable annotations
+- **phpdoc**: Use plain array types where Scrutinizer does not read list<>
+- Give the PHP range as 8.2 through 8.6 in the remaining places
+- XOOPS 2.7.5 supports PHP 8.2 through 8.6
+
+### Features
+- **form**: Show or hide passwords in core renderers and login templates
+- **install**: Show/hide control for the administrator password on the "Initial settings" step
+- **editor**: Enable SCEditor auto-expand, YouTube embeds and undo by default
+- **system**: Extend GitHub checks to installable modules
+- **system**: Show published GitHub module releases
+- **system**: Show Composer updates and refresh bundled packages
+- **auth**: Forget remembered devices
+
+### Miscellaneous
+- **deps**: Update firebase/php-jwt and php-debugbar within their ranges
+- **deps**: Update tecnickcom/tcpdf to 7.0
+- **deps**: Update xoops/smartyextensions to 2.0.0-RC1
+- **deps**: Update xoops/moduletools to 1.8.0
+- **deps**: Update xoops/xmf to 1.4.1
+- **deps**: Update xoops/helpers to 1.2.0
+- **xoops_lib**: Update XMF to 1.3.4 RC6
+- **xoops_lib**: Update helpers to 1.1.4, XMF to 1.3.4 RC4 and moduletools to 1.7.3
+- **xoops_lib**: Update smartyextensions to 2.0.0 Beta3
+
+### Other
+- XOOPS 2.7.5 RC1: release date and version
+- - remove Bootstrap5 examples
+- Bootstrap 5.3.9
+
+### Performance
+- **auth**: Index the remember-me cleanup and batch bulk device forgetting
+
+### Refactor
+- **system**: Use the template plugins for the form token and the year
+- **core**: Use xoops/helpers for extensions, escaping, query strings and checks
+- **core**: Use xoops/xmf for module admin pages and request input
+- **auth**: Read the sign-in query into a map instead of match side effects
+- **auth**: Make remember-me key and account reads clear to static analysis
+- **user**: Read the new password constants through the usual guard
+
+### Security
+- **xoops_lib**: Update PHPMailer to 7.4.1
+- **image**: Serve image.php?id= by the category's read right
+
+### Testing
+- **system**: Read the installed packages ComposerInfo reads now
+- **core**: Characterization tests for the pages and classes about to change
+- **system**: Cover normalized release versions
+- **auth**: Require a POST confirmation form and a redirect home after a closed-site sign-out
+- **auth**: Move header tags into the file header of LogoutConfirmationTest
+- **integration**: Tighten site fixture cleanup and cookie checks
+- **integration**: Sign-in, remember-me restore and sign-out over HTTP
+- **upgrade**: Mark and document the menu button test
+- **profile**: Prove the delete listener through XoopsPreload
+
+## [v2.7.5-Beta2] - 2026-11-20
+
+### Bug Fixes
+- **xmlrpc**: Return a story that is not public to a News administrator only
+- **xmlrpc**: Read a value without a type element as a string
+- **xmlrpc**: Keep a struct member name whole
+- **xmlrpc**: Parse the request body as sent
+- **login**: Give no password candidate when the posted password holds a NUL byte
+- **login**: Check the password as it was set, and handle NUL bytes in input on PHP 8.6
+- **xml**: Accept XML-RPC credentials as sent, drop deprecated parser calls
+- **comments**: Clear overlong extra parameters, skip array values, read the re-posted search through Xmf\Request
+- **comments**: Encode extra parameters and keep paged user search filters
+- **upgrade**: Name templates by their site path under a symlinked root
+- **upgrade**: Skip the apply step when no patch is pending
+- **upgrade**: Correct result handling in the older patches and the Smarty 4 scan
+- **upgrade**: Resolve the Smarty 4 template once and report a failed read by its site name
+- **upgrade**: Keep the template until the Smarty 4 repair has a complete replacement
+- **upgrade**: Add the XOOPS_ROOT_PATH guard to the template-scanner classes
+- **core**: Document string|false for XoopsHttpGet::fetch() and plain array types for advisories
+- **system**: Keep a failed advisory check from hiding a good answer
+- **editor**: Keep image manager deletes inside uploads and cover roles and upgrade re-runs
+- **core**: Send nosniff from browse.php and isolate the search form test
+- **core**: Send nosniff on every page and keep tokens out of search URLs
+- **cache**: Read the whole expiry line in gc
+- **cache**: Leave half-written entries to gc and stop read() creating files
+- **cache**: Collect expired file-cache entries and allow the lock setting
+- **system**: Switch the admin content template on a repeated header call
+- **install**: Reject dangling symlinks and wrong-type write targets on the path page
+- **comments**: Report and stop when a new comment's root id cannot be saved
+- **install**: Check the root and data write targets on the path page
+- **textsanitizer**: Keep whitespace and skip linking inside <pre>
+- **textsanitizer**: Skip an extension that cannot be loaded instead of a TypeError
+- **uploader**: Refuse an invalid request token with HTTP 403
+- **uploader**: Answer every failed delete with an error status
+- **images**: Keep a category whose image cannot be deleted
+- **editor**: Use defined language constants in the TinyMCE image manager
+- **uploader**: Send error statuses and keep the part file name short
+- **uploader**: Report I/O failures instead of success in the FineUploader endpoint
+- Add index files so Apache does not list shipped directories
+- **upgrade**: Make xoops_data/.htaccess work on Apache 2.4
+- **profile**: Show the step form again when saving a registration step fails
+- **logger**: Keep fatal detail out of the debug panel and read debugLevel in one place
+- **logger**: Show fatal-error detail only to developers; gate the debug panel by recipient
+- **upgrade**: Fail cleanuplibraries when the lone .htaccess cannot be deleted
+- Raise a warning when protector cannot write bad IPs; update source-text test needles
+- **upgrade**: Re-queue a lone class/libraries/.htaccess and never traverse a symlinked tree; fix build docs and ignore rules
+- **upgrade**: Remove leftover class/libraries/.htaccess so the empty directory is deleted
+
+### Documentation
+- **release**: Describe ModuleTools without the mTools module
+- **release**: Say when the mTools module is still needed
+- **release**: Name the updated libraries in the Beta 2 README
+- **xml**: Document the SAX parser argument as XMLParser
+- **tests**: List ALTER among the database privileges of the integration run
+- Point copilot instructions at xoops_lib instead of class/libraries
+
+### Features
+- **upgrade**: Confirm a backup before patching and clear caches after the last patch
+- **system**: Mark bundled libraries that have a published advisory
+
+### Miscellaneous
+- **xmlrpc**: Deprecate XML-RPC for removal in 2.8.0
+- **xoops_lib**: Update Smarty to 4.6.0, Monolog to 3.13.0 and six more libraries
+- **xoops_lib**: Update helpers to 1.1.3 and XMF to 1.3.4 RC3
+- Run both test jobs on PHP 8.6
+- **language**: Move 2.7.5 constants to the end of their files
+- **hooks**: Point the test header check at a file-level docblock example
+- **xoops_lib**: Update helpers to 1.1.2
+- **xoops_lib**: Update moduletools to 1.7.1 and re-enable the Composer platform check
+- **xoops_lib**: Update XMF to 1.3.4 RC2, helpers to 1.1.0, smartyextensions to 2.0.0 Beta1; bundle moduletools 1.6.0
+- Remove leftover class/libraries vendor stub (moved to xoops_lib)
+
+### Other
+- Update htdocs/modules/system/admin/preferences/main.php
+- Suggestion AI
+- Show description for preferences
+- Unnecessary double quotes
+
+### Refactor
+- **upgrade**: Share one template read helper in the Smarty 4 scanner and repair
+- **textsanitizer**: Drop redundant is_object() guard in executeExtension()
+
+### Testing
+- **xmlrpc**: Pass other diagnostics on to PHPUnit in the story access test
+- **xmlrpc**: Cover getPost() itself, not only its access rule
+- **comments**: Start every repost encoding test from an empty request
+- **fineuploader**: Give the fake stream wrapper a stream_flush() for PHP 8.6
+- **upgrade**: Cover a failed cpanel insert followed by successful welcome_type inserts
+- **system**: Cover a damaged advisory cache entry
+- **editor**: Restore absent globals after the role tests and set the upload folder earlier
+- **cache**: Use a file-level header block in the gc test
+- **system**: Exercise the repeated control panel header call
+- **comments**: Load the language file to check _CM_COMPOSTNG
+
+## [v2.7.5-Beta1] - 2026-11-12
+
+### Bug Fixes
+- Fixes suggestion mamba
+- Fixes suggested mamba
+- Fixes for dark mode
+- **uploader**: Map WebP to IMAGETYPE_WEBP so valid .webp uploads are accepted
+- **upgrade**: Restore empty-argument tags and never quote a lone space
+- **upgrade**: Recover digit-led variables and keep double-quoted interpolation
+- **upgrade**: Restore only real variables and trailing-space quotes
+- **upgrade**: Restore every quote form the old Smarty 4 repair produced
+- **upgrade**: Keep Smarty 4 quote repair inside its own tag
+- **editor**: Contain layouts and repair SCEditor behavior (#291)
+- **auth**: Keep the stored hash on directory sign-in; keep template defaults for undefined keys
+- **installer**: Rewrite only executable define() calls when writing mainfile.php
+- **cp_header**: Redirect when the admin URL names a module that is not installed
+- **kernel**: Run deletes through exec() and render the CP header once
+- **theme/modern**: Load labels in the selected theme header
+- **theme/modern**: Defer language loading until theme initialization
+- **system**: Address admin dark-mode review findings
+- **admin**: Match system menu items by the parsed fct value
+- **upgrade**: Stop the 2.4.0 patch re-queuing after 2.7.3
+- **theme**: Drop xoops_theme_select from the selector redirect and name the redirect_header theme
+- **theme**: Keep one session store for the selected theme
+
+### Documentation
+- **release**: State the Serializer and Session changes separately
+- **release**: Prepare 2.7.5 Beta 1
+- **release**: Repeat the copied login file note for upgrades from 2.7.3 or earlier
+- **release**: Update README and library pack description for 2.7.5 Beta 1
+- Record admin theme dark modes and dark theme removal
+
+### Features
+- **system**: Add admin dark modes and retire the dark theme
+
+### Miscellaneous
+- **xoops_lib**: Update symfony/yaml to 7.4.23
+- **lib**: Update the bundled XMF library to 1.3.4 RC1
+- **profile**: Drop the commented-out field install SQL
+
+### Other
+- Update version to 2.7.5-Beta1
+- Fix CSS for dark mode menu icon styles
+- Suggestions AI
+- Suggestion AI
+- Show/hide section SYSTEM
+- Dark mode support of custom settings (#279)
+
+### Refactor
+- **edituser**: Save the uploaded avatar through the member handler
+
+### Security
+- Key the image cache on the parameters the script reads
+- Key the image cache on the resolved id and measure list nesting depth
+- Cap Markdown nesting in the parser instead of rewriting markers
+- Apply the Markdown depth cap to the lines Parsedown splits
+- Bound reliable-IP prefixes, key the image cache on the selector in use, keep the Markdown cap under PCRE limits
+- Match reliable IPs as addresses and keep the breadcrumb to a section name
+- Cap image filters, key the image cache on recognised parameters, report upload errors once
+- Bound Markdown parser work on untrusted text
+- Tighten comment context, image category rights, upload limits and block clone callbacks (#298)
+- Tighten form handler names, profile fields, BBCode attributes, sign-in intent and password rehash (#297)
+- Tighten directory sign-in, sessions, BBCode attributes, template lookup and admin output (#296)
+- Tighten redirects, login counting, user search, section toggles and profile fields (#293)
+- Link only text between tags and decode the textarea preview once
+- Harden comment, installer, admin and library input paths (#290)
+- Close review gaps in session stamps, define rewrite and pickers
+- Harden config writer, password-change sessions and image pickers
+- **protector**: Keep chained rewrites, skip vanished values
+- Restore Protector sanitising, strict password and avatar checks
+
+### Testing
+- Guard the textarea preview against every later decoder
+- **cp_header**: Execute the missing-module guard against a stub handler
+- **theme/transition**: Wait for computed colors before assertions
+- **upgrade**: Cover the 2.4.0 patch's leading-column key check (#281)
+
+## [v2.7.4] - 2026-10-17
+
+### Bug Fixes
+- **smarty**: Keep the UTF-8 round-trip for non-UTF-8 charsets in smarty_mb_str_replace()
+- **smarty**: Drop mb_regex_encoding()/mb_split() from smarty_mb_str_replace()
+- **kernel**: Reload XOBJ_DTYPE_UNICODE_ARRAY values intact
+- **template**: Register sprintf as a Smarty modifier
+- **security**: Terminate XMF tag filtering and leave no tag opener in stripped text
+
+### Documentation
+- **config**: Document proxy_trusted in xoopsconfig.dist.php
+
+### Miscellaneous
+- **xoops_lib**: Update symfony/var-dumper and symfony/yaml to 7.4.21
+- **themes**: Carry the postcss-selector-parser override into the xtailwind2 generator
+- **lib**: Update the bundled XMF library to 1.3.3
+- **lib**: Update bundled vendor libraries
+
+### Other
+- Version update
+- Document the integer id XoopsUser::__construct() accepts
+- Address review on the Qodana fixes
+- Fix the correctness findings from the Qodana scan
+- Restrict default permissions in the Qodana workflow
+- Enable CodeRabbit automatic reviews
+- Add Qodana scanning to pull requests and master
+
+## [v2.7.4-RC2] - 2026-10-06
+
+### Bug Fixes
+- **cache**: Pass the explicit group set through the art framework group cache helpers
+- **captcha**: Tighten the reCAPTCHA v2 request and its error reporting
+- **captcha**: Keep reCAPTCHA v2 failures free of warnings on malformed codes and a failed cURL request
+- **captcha**: Leave remoteip out of the reCAPTCHA v2 request when the client address is unparseable
+- **hooks**: A ternary on the read is a read; scan language files with a plain define() as cover
+- **hooks**: A by-reference typed parameter is a declaration
+- **hooks**: A ':' after a read ends a ternary branch unless the read starts a label
+- **hooks**: Aliases, enum cases and const lists are not reads
+- **hooks**: Declaration names are not reads; tokenize a file once per run
+- **hooks**: See a split or trailing-comma constant() read
+- **hooks**: End an arrow function's scope at its sibling comma or closing delimiter
+- **hooks**: Case labels, arrow-function nesting and signatures in the rule-18 whitelist
+- **hooks**: A semicolon inside parentheses ends no statement
+- **hooks**: Named arguments and arrow functions in the rule-18 whitelist
+- **hooks**: Count a define() with a named constant_name argument
+- **hooks**: Close five parser gaps in the rule-18 whitelist
+- **admin**: Refuse a zero rank id before loading the rank
+- **admin**: Stop the user-rank and avatar deletes on a missing record
+- **admin**: Remove smiley, rank and avatar images through the containment helper
+- **hardening**: Probe the path directly before trusting the directory listing
+- **hardening**: Keep scandir's own warning out of the absence check
+- **hardening**: Confirm a path is absent before treating a removal as done
+- **protector**: Refuse to replace a symlink; give the test fixture the standard header
+- **protector**: Create the temporary file private before copying the target's mode
+- **protector**: Refuse to replace an existing file PHP cannot write
+- **protector**: Keep the old file when a temporary file cannot be opened in a writable directory
+- **protector**: Write the ban-list and .htaccess files completely and atomically
+- **images**: Contain image deletes and check database-stored uploads
+
+### Compatibility
+- **php85**: Drop the curl_close() reintroduced in the reCAPTCHA v2 fallback
+
+### Documentation
+- Rewrap the RC 2 introduction in README
+- **cache**: Note that concurrent key repairs are not atomic in xoops_groupCacheKey()
+- **protector**: Say that a GTicket is no longer scoped by area
+- **xoops_lib**: State the Apache 2.4 failure mode correctly; assert the .htaccess exists
+- **xoops_lib**: Name nginx and IIS as the servers that reach the helper
+- **maintenance**: State that nothing about the dump directory is verified on Windows
+
+### Miscellaneous
+- **ci**: Exclude bundled libraries, theme docs and disabled Protector filters from Scrutinizer
+- **protector**: Mark the intentional unused GTicket parameters and the deprecated global for Scrutinizer
+- **hooks**: Warn on new language constants read outside a canonical guard
+- **database**: Let isResultSet() narrow the result for static analysis
+- **hooks**: Require both copyright tags in new PHP files
+- **hardening**: Replace the error-suppressed calls Scrutinizer flagged
+- **hooks**: Require the copyright tags in new PHP files
+- **hooks**: Require the standard file header in new test files
+- **snyk**: Exclude third-party packages from Snyk Code
+
+### Other
+- Fix typos in htdocs directory
+- Update docs/install.html
+- Fixing typos in docs directory
+
+### Performance
+- **hardening**: List the directory only when unlink() failed
+
+### Refactor
+- **preferences**: Drop the dead template-set branch that wrote image-set files into the cache
+
+### Security
+- **lib**: Update the bundled XMF library to 1.3.2
+- **install**: Let only the authorized wizard session reach the finish page
+- **install**: Give the external cleanup script a 128-bit random name
+- **cache**: Keep the key file path out of warnings raised while loading the cacheid key
+- **cache**: Fail closed when no usable cacheid key exists instead of caching under a per-request key
+- **cache**: Repair a cacheid key file that fails to include, not only one with the wrong shape
+- **install**: Let cleanup.php rename the installer only for the suffix issued to the installing session
+- **admin**: Render feed links as text when the URL is not http(s), on every feed rendering path
+- **cache,install,admin**: Accept the new installer suffix in cleanup.php, verify the cache-id key shape, and limit feed links to http(s)
+- **cache**: Fail closed when the cacheid key cannot be read
+- **admin**: Escape the news-feed fetch error before printing it on the admin home page
+- **cache**: Key the group segment of cache ids with a stored site key instead of the database credentials
+- **install**: Take the installer rename suffix and the cleanup-script name from random_bytes()
+- **protector**: Map only a zero GTicket timeout; let negatives stay expired
+- **protector**: Keep a zero GTicket timeout short; describe the ticket lifetime correctly
+- **protector**: Keep GTicket failures out of the shared XoopsSecurity error list
+- **protector**: Keep the GTicket time-out message in the adapter
+- **protector**: Check admin forms with the core CSRF token; make XoopsGTicket an adapter
+- **xoops_lib**: Deny web access to the trust path in Apache 2.4 syntax
+- **csrf**: Read the legacy User-Agent through Xmf\Request; tidy the tests
+- **xoops_lib**: Remove PHPMailer's OAuth helper script and keep it out of vendor
+- **csrf**: Give new token entries a random legacy id, not an empty one
+- **csrf**: Stop binding the session token to the User-Agent header
+- **captcha**: Verify reCAPTCHA v2 with a POST, the secret in the body
+- **maintenance**: Fail the dump guard check on legacy access rules inside a section
+- **maintenance**: Refuse a dump directory open to other users instead of tightening it
+- **maintenance**: Join .htaccess continuation lines the way Apache does
+- **maintenance**: Read the dump guard the way Apache does
+- **maintenance**: Verify dump directory ownership without ext-posix too
+- **maintenance**: Reject AuthMerging in the dump guard check; state the web-root caveat
+- **maintenance**: Version-specific dump guard, staged dump write, lang_diff entries
+- **maintenance**: Write dumps only under a private, configured data directory
+- **maintenance**: Refuse to write a database dump into an unguarded directory
+- **protector**: Reject upload images that cannot be inspected
+- **redirect**: Send the post-login redirect through the shared same-site policy
+- **sql**: Quote legacy tree, topic and block-rebuild SQL
+- **confirm**: Escape confirmation form fields and HTML error lists
+- **redirect**: One same-site policy for login, profile and theme redirects
+- **sceditor**: Cast the emoticon display flag to int in the smiles INSERT
+- **cookies**: Keep raw setcookie calls visible past escaped quotes and inline block comments
+- **cookies**: Make the raw setcookie sniff case-insensitive and skip strings and the helper
+- **cookies**: Route the editor sample through xoops_setcookie and sniff raw calls
+- **system**: Harden file-tree loading message and workflow permissions
+
+### Styling
+- PSR-12 multiline if in common.php; reword a test docblock
+
+### Testing
+- **protector**: Pin the core CSRF guard and token fields on the admin pages
+- **protector**: Run the GTicket adapter on the real XoopsSecurity; restore globals exactly
+- **captcha**: Pin a POST reCAPTCHA v2 verification with the secret in the body
+- **hooks**: Pin the arrow-function scope edges; count #[ as a bracket
+- **hooks**: Pin the canonical guard forms of pre-commit rule 18
+- **database**: Pin the isResultSet() assertion and XoopsTree's handling of non-mysqli results
+- **admin**: Pin the missing-record guards on the user-rank and avatar deletes
+- **admin**: Pin contained image removal on the smilies, user-rank and avatar pages
+- **hardening**: Pin the conversion of the error-suppressed calls Scrutinizer flagged
+- **protector**: Pin complete, atomic writes of Protector's files
+- **maintenance**: Create dump directory fixtures as 0700
+- **maintenance**: Detect a root runner without ext-posix in the ownership fallback test
+- **maintenance**: Pin a fail-closed dump directory
+- **images**: Pin contained deletes and checked database storage in the image manager
+- **protector**: Pin the rejection of upload images that cannot be inspected
+- **redirect**: Pin the post-login redirect to the shared same-site policy
+- **style**: Put the file header before declare() in SystemMenusTreeTest
+- **style**: Add the standard file header and class tags to the redirect, confirm and notification tests
+- **sql**: Pin quoting in XoopsTopic, XoopsTree and the module-update block SQL
+- **confirm**: Pin field escaping for xoops_confirm(), getHtmlErrors() and their callers
+- **redirect**: Pin backslash, encoded-separator and control-character redirect targets
+
+## [v2.7.4-RC1] - 2026-09-26
+
+### Bug Fixes
+- **core**: Load the downloaders and XML-RPC parser on PHP 8 (#224)
+- **upgrade**: Translate the 2.7.4 patch messages; open the RC 1 logs (#223)
+- **upgrade**: Contain and report cache-loader failures in cleanCaches()
+- **upgrade**: Require the three distinct canonical notification options
+- **upgrade**: Stop the wizard re-queueing the 2.5.11 patch on every run
+- Fix isadmin display problem
+- **theme/modern**: Make jgrowl overrides independent of load order
+- **theme/modern**: Size close-all and propagate text direction
+- **theme/modern**: Preserve jGrowl corners and CSS precedence
+- **theme/modern**: Restore visible jGrowl notifications
+
+### Documentation
+- Update README for 2.7.4 RC 1; mark a new file in lang_diff
+
+### Features
+- **editor**: Central editor support with Markdown and SCEditor (#218)
+
+### Miscellaneous
+- **language**: Normalize quoting in English language files (#222)
+
+### Other
+- Suggestions AI
+- Re-added XOOPS Version to System Info
+
+### Styling
+- **theme/modern**: Add standard header to regression test
+
+## [v2.7.4-Beta2] - 2026-09-13
+
+### Bug Fixes
+- **2fa**: Tell a wrong mailed code apart from a setup that cannot finish
+- **2fa**: Issue mailed codes under an account lock and only when one can be used
+- **2fa**: Keep the no-store and frame headers on the themed pages
+- **2fa**: Issue mailed codes under a lock, keep label markup on Tailwind, cut the harness at a marker
+- **2fa**: Keep a throwing diagnostic handler from replacing a failed escape-hatch restore
+- **2fa**: Fill a partial translation of the two-factor strings from English
+- **2fa**: Count a skewed code as a failure when the notice handler throws
+- **2fa**: Keep committed actions from failing on a throwing diagnostic handler
+- **2fa**: Keep every escape-hatch path out of warnings and complete the review contracts
+- **2fa**: Keep the file paths out of a failed escape-hatch restore
+- **member**: Log a security event while the visitor is still a guest
+- **2fa**: Keep the stored hash when the rehash write fails and complete the test contracts
+- **2fa**: Keep the setup visible, render before registration and complete the contracts
+- **2fa**: Guard the remaining language fallbacks and cover the step collision
+- **2fa**: Guard the profile link label and complete the contracts
+- **2fa**: Tighten enrolment retries, notices and the escape hatch
+- **2fa**: Harden the management round against review findings
+- **2fa**: Load the user language before the challenge renders on a closed site
+- **2fa**: Keep the key file path out of a failed write and scope the preference lookup to the core category
+- **2fa**: Roll back a refused commit and keep an unreadable config table from being taken as absent
+- **upgrade**: Look before creating the user_2fa table and resume the twofactor_mode options row by row
+- **profile**: Fall back to a built-in message when a translated pack lacks the new constant
+- **profile**: Cast the account name passed to the delete-failure message
+- **profile**: Report a refused account delete with a message when the object carries no error
+- **profile**: Delete the account before its profile row in the users admin
+- **token**: Write the largest expires_at for a ttl past the column range
+- **login**: Keep the empty() reading of the remember-me field and scope the cookie-path temporaries
+
+### Documentation
+- **2fa**: Say that an admin reset keeps the session like a disable
+- **token**: Document the mysqli exception contract of deleteByUid()
+- **login**: State the authenticate helper contract as no session or login-state writes
+
+### Features
+- **2fa**: Build the two-factor forms through the theme's form renderer
+- **2fa**: Add e-mail codes as a second method and render the pages in the theme
+- **2fa**: Add management and database integration coverage
+- **2fa**: Challenge a login whose account carries a factor, on the open and the closed site
+- **2fa**: Add the second-factor challenge page
+- **2fa**: Add the challenge page template and its language constants
+- **2fa**: Park a login behind the second factor and bind the session and cookie to the factor generation
+- **2fa**: Add the policy predicate, a row-to-state mapper and the operator escape hatch
+- **upgrade**: Create the user_2fa table and the twofactor_mode preference on upgrade
+- **install**: Add the user_2fa table and the twofactor_mode preference
+- **2fa**: Add the factor handler with atomic acceptance, throttle and recovery codes
+- **2fa**: Add the site key file and secret cipher
+- **totp**: Add an RFC 6238 helper with base32 and a monotonic step window
+- **token**: Accept a caller-supplied token, a no-expiry ttl, report the revoke outcome, delete by uid
+
+### Miscellaneous
+- **lib**: Declare ext-sodium in the library pack for two-factor authentication
+
+### Performance
+- **2fa**: Stop opening the secret on session restore and complete the harness contracts
+
+### Refactor
+- **login**: Split password login into authenticate and establish-session helpers
+
+### Security
+- **2fa**: Give the mailed-code MAC a subkey of its own
+- **2fa**: Keep a mailed code out of reach of a database reader
+- **2fa**: Treat a dangling reset marker as used and name the reset file in the wizard refusal
+- **2fa**: Fail closed on the installed signal, not the row set
+- **2fa**: Clear the popup session when rotation fails
+- **2fa**: Fail closed on a lost configuration and register the templates
+- **2fa**: Refuse failed authentication session rotation
+- **2fa**: Preserve protection across failure paths
+- **2fa**: Complete challenges and separate storage failures
+- **2fa**: Fail closed on unknown factor rows and harden the challenge
+- **2fa**: Refuse an account that must present its factor on the wizard, XML-RPC and popup logins
+- **2fa**: Bind every authenticated request and the remember-me cookie to the factor generation
+- **2fa**: Refuse every operation on a connection whose rollback did not go through, and reset the method when a disabled row re-enrols
+- **2fa**: Bind acceptance to the method, refuse to overwrite an unknown row, and replace only a malformed key that nothing depends on
+- **2fa**: Fail closed on an unknown factor row and keep a connection whose rollback was refused out of transactions
+- **2fa**: Treat a failed configuration read as installed and guard transactions per connection
+- **member**: Delete an account's factor row with its tokens and capture the 2FA installed signal
+- **member**: Stop the account delete when the membership delete does not run
+- **member**: Delete an account's tokens before its memberships and user row
+- **session**: Load the account before seeding the session from a remember-me cookie
+
+### Testing
+- **2fa**: Match the handler doubles to the production contract and cover refusals
+- **2fa**: Run the language fallback test in a fresh process so the gap is real
+- **2fa**: Add the source header to the harness scripts and the remaining new tests
+- **2fa**: Read the account file only when no hash was supplied to the harness
+- **2fa**: Leave the temp directory alone when a skipped setUp never created it
+- **member**: Exercise the token-handler wiring without the database factory
+- **login**: Execute the login helpers with spies instead of matching their source
+
+## [v2.7.4-Beta1] - 2026-09-10
+
+### Bug Fixes
+- **profile**: Guard the logout cookie name in the profile module's own logout too
+- **user**: Clear the remember-me cookie on logout only when a cookie name is configured
+- **system**: Define _AM_SYSTEM_USERS_NO_SUCH_USER for the users admin page (#190)
+- **upgrade**: Report stalled patch tasks instead of re-queuing silently (#184)
+
+### Miscellaneous
+- **tinymce**: Update TinyMCE 7 from 7.9.2 to 7.9.3 (#193)
+- **tinymce**: Update TinyMCE 7 from 7.9.2 to 7.9.3
+
+### Refactor
+- **system**: Move front-end MENUS_* labels out of the admin language file (#185)
+
+### Security
+- **comment**: Require a posted or deleted comment to belong to the requesting module (#196)
+- **session**: Revoke remember-me tokens when the stored password hash changes (#194)
+- Tighten the upgrade gate, directory TLS and the comment edit form (#189)
+- **session**: End restored sessions for inactive accounts and refresh groups per request (#188)
+- **profile**: Validate a new account at the save step, not only at step 1 (#187)
+- **imagemanager**: Check category permissions in the editor plugin and pass insert codes as data (#186)
+
+## [v2.7.3b] - 2026-08-28
+
+### Other
+- Version correction
+
+## [v2.7.3] - 2026-08-24
+
+### Bug Fixes
+- **xswatch5**: Align the inner pagination guards with the outer one
+- **xswatch5**: Guard the optional search values in the theme override
+- **search**: Cast the required row fields to string in the normaliser
+- **search**: Write the row uid back to the row in the show-all loop
+- **browse**: Send a valid max-age cache directive
+- **system**: Restore the show-all guard in system_search.tpl
+
+### Compatibility
+- **php86**: Report the strict-mode refusal once, fix docs and changelog
+- **php86**: Warn on every strict-mode refusal path
+- **php86**: Complete the session save-handler contract
+- **php86**: Record the constructor-return fix in the changelog
+- **php86**: Use bare returns in the four early-exit constructors
+
+### Miscellaneous
+- **github**: Add a pull request template with the review checklist (#175)
+
+### Other
+- Fix/273 hardening (#179)
+- Adding 2.7.x versions to issue template
+- Deprecate XOBJ_DTYPE_UNICODE_* datatypes (2.7.3)- #164
+- Drop stray @deprecated tag from DEPRECATED_UNICODE_DATATYPES docblock
+- Address review: dedupe deprecated-type list, shorten notice, suppress internal usages
+- Deprecate XOBJ_DTYPE_UNICODE_* datatypes (2.7.3)
+
+### Refactor
+- **system**: Extract the tplsets path contract into PathGuard (#178)
+- **search**: Normalise the row uid once, in the row normaliser
+- **search**: Validate the show-all request before rendering the header
+
+### Security
+- **session**: Keep the no-resurrect gate across the validateId/read race
+- **session**: Gate the timestamp upsert on a read miss
+
+### Testing
+- **quality**: Widen the constructor-return pin repository-wide (#177)
+- **php86**: Cover exec() failure on the timestamp-only UPDATE branch
+- **php86**: Pin the race gate and harden three tests' isolation
+- **php86**: Pin the no-resurrect gate on updateTimestamp()
+- **php86**: Exercise the constructor's strict-mode wiring
+- **php86**: Filter for the helper's warning in the headers-sent branch
+- **php86**: Assert the warnings, restore REMOTE_ADDR, cover mid-session
+- **php86**: Cover create_sid, the strict-mode pin, and the timestamp upsert
+- **php86**: Harden the constructor pin per review
+- **php86**: Pin that the early-exit constructor yields no value
+- **php86**: Drop setAccessible() ahead of its PHP 8.5 deprecation
+- **php86**: Pin the parse_url shield on pre-8.6 runtimes too
+- **php86**: Pin NUL-byte behavior at the parse_str and stat boundaries
+- **php86**: Record the is_long()->is_int() sweep in the changelog
+- **php86**: Replace deprecated is_long() with is_int()
+- **search**: Read the guard contracts through named helpers
+- **search**: Cover the uid write and the strict results-branch check
+- **search**: Match the guard conditions loosely
+- **browse**: Bind the cache-lifetime assertion to browse.php
+
+## [v2.7.3-RC1] - 2026-08-11
+
+### Bug Fixes
+- Fix/debug-gate-on-upgraded-sites
+- **db**: Let the legacy-IN diagnostic be switched on from debug.php
+- **debugconfig**: Guard XOOPS_ROOT_PATH in vendor discovery
+- **file**: Treat drive-letter and UNC paths as absolute
+- **debug**: Keep debug-runtime.json an object when its last key is removed
+- **debug**: Repair the guard chain, the constants and the reporting channel
+- **debug**: Survive a missing or truncated debugconfig.php through the boot
+- **system**: Guard getByDirname() on the uninstall and update confirm screens
+- **textsanitizer**: Degrade invalid UTF-8 in button JS instead of throwing
+- **editor**: Tighten toolbar rendering paths from second review pass
+- **editor**: Harden toolbar override handling and attribute output
+- **imagemanager**: Use the core form renderer and enforce authorization
+- **xoopsform**: Escape element values in all renderer output contexts
+- **editor**: Repair the dhtml toolbar's no-selection actions
+- **php85**: Drop deprecated curl_close() calls
+- **textsanitizer**: Keep code whitespace and scope the break trim to our own boxes
+- **textsanitizer**: Trim the break after an unhighlighted code block too
+- **textsanitizer**: Repair [code] and [quote] rendering on PHP 8.3+
+- **criteria**: Render empty IN lists as a constant and convert core callers (#154)
+
+### Features
+- **debug**: Add the error-screen provider seam
+- **debug**: The error screen is file-configured, and says so when it is not
+- **debug**: File-based debug configuration for 2.7.3
+- **editor**: Add SCEditor as an optional BBCode editor (#152)
+
+### Other
+- Updated changelog
+- 2.7.3 RC1
+
+### Refactor
+- **editor**: Render one shared dhtml toolbar for every renderer
+
+### Security
+- **system**: Harden module admin log output and testdata path (#155)
+
+### Testing
+- **debug**: One case per term of the developer gate
+- **errorscreen**: Answer the coverage job and close two review gaps
+- **bootstrap**: Drop ReflectionProperty::setAccessible(), a no-op since 8.1
+- **debug**: Cover the error-screen seam, contested detectors included
+- **lostpass**: Purge the rate-limit cache around the class, not never
+- **sanitizer**: Pop only the handler frames this test actually installed
+- **xoopsform**: Cover attribute contexts on pinned methods and renderer uniqueness
+
+## [v2.7.3-Beta1] - 2026-07-28
+
+### Bug Fixes
+- **profile**: Escape with ENT_SUBSTITUTE and correct the comment tense
+- **profile**: Assign redirect_page so the default theme's login form is clean
+- **core**: Stop the login redirect accumulating escaped ampersands (#145)
+- **database**: Return the documented failure value for a non-result argument (#143)
+
+### Compatibility
+- PHP 8.5 hardening and who-is-online tracking for 2.7.3-Beta1 (#130)
+
+### Features
+- **logger**: Make debug.log readable at a glance (#144)
+- **debug**: Central debug config and a rotating file logger (#139)
+
+### Miscellaneous
+- **ci**: Stop proposing Tailwind and DaisyUI major bumps
+- **ci**: Let Dependabot track the npm build tooling, not just actions
+
+### Security
+- **logger**: Cast the error line, hoist the escaped SQL
+- **logger**: Redact paths before escaping, unify escape charset
+- **logger**: Escape untrusted values in the debug panel
+
+## [v2.7.2] - 2026-07-24
+
+### Bug Fixes
+- **installer**: Repair fresh install and re-install on PHP 8.1+ (2.7.2) (#128)
+
+## [v2.7.1] - 2026-07-22
+
+### Bug Fixes
+- **moduleadmin**: Render safe-subset HTML in About changelog (#119)
+
+### Other
+- Standardizing prefixes (#122)
+- JQuery UI  1.14.2 (2026-01-29)
+- Removing Debugbar module from Core (#121)
+
+## [v2.7.1-RC1] - 2026-07-03
+
+### Other
+- Improvements and hardening (#114)
+- Guard optional function calls that fatal on PHP 8.2 +  dependabot[bot] (#113)
+- No buttons area if there are no buttons (#108)
+- Starting 2.7.1 Beta2 cycle (#109)
+
+### Security
+- **upgrade**: Require admin group for the upgrade wizard login (#116)
+
+## [v2.7.1-beta1] - 2026-06-13
+
+### Bug Fixes
+- **theme/default**: Keep inline rich text baseline aligned (#84)
+- **editor**: Map XOOPS locale to TinyMCE 7 pack code (#76) (#78)
+- **system**: Hydrate module fields when cloning a block (#73) (#77)
+- Preserve TinyMCE 7 language locale casing
+
+### Features
+- **form**: Add XoopsFormTabTray tabbed widget + themed renderers (#87)
+
+### Miscellaneous
+- **coderabbit**: Align test review instruction with PHPUnit ^11.2 (#104)
+- **phpstan**: Mark gitignored vendor excludePaths as optional (#103)
+- **codecov**: Make patch coverage informational (#99)
+- **sonar**: Scope S115/S3011 out of test sources
+
+### Other
+- Medium/low defence-in-depth hardening (pass 3) (#105)
+- Medium-tier hardening pass (pass 2) (#102)
+- Chore/security tooling (#101)
+- Dark-mode for xbootstrap5/xswatch5/xtailwind2 + register smartyextensions (#100)
+- Fix/profile search active filter (#98)
+- Add SmartyExtensions (#97)
+- Upgrade tool: Smarty 4→5 readiness gate, 2.7.0→2.7.1 step, and hardening (#96)
+- Security/hardening pass (#92)
+- 2.7.1 updates (#82)
+- **core**: Consolidate theme-config normalisation across runtime readers (#81)
+
+### Refactor
+- **form**: Adopt XoopsFormContainerInterface in XoopsForm + foreach-by-ref container iteration (#91)
+- **form**: Introduce XoopsFormContainerInterface for container contract (#90)
+
+### Testing
+- **editor**: Isolate the TinyMCE7 language test (#75)
+
+## [2.7.0] - 2026-05-15
+
+### Bug Fixes
+- **ci**: Changelog workflow must open a PR, not push to protected master (#68)
+- **ci**: Actually commit a newly generated CHANGELOG.md
+- **installer**: Guard optional function calls that fatal on PHP 8.2
+- **mailer**: Harden constructor for missing mailer config (#50)
+- **pm**: Harden readpmsg save/delete flow (#49)
+- **system**: Defensive fallback when theme_set config rows are missing (#44)
+- **profile**: Handler-based avatar save with rollback; null guards; strip_tags cast (#47)
+- **locale**: Document @throws; align money_format intl branch with fail-fast
+- **locale**: Only cast numeric strings; let other types fail fast
+- **locale**: Cast $number to float before passing to PHP's number_format()
+- **system**: Drop deprecated by-reference form on uploader error fetches
+- **protector**: Tighten admin output and module entry-point checks (#42)
+- Fix(pm): tighten admin form handling and template output (#41)
+- Fix(system): module update preserves mid + catid; users.php exec/isResultSet bug (#40)
+- **locale**: Number_format() defaults now come from locale, not hardc… (#37)
+- Fix(system): preserve theme switch context safely (#33)
+
+### Miscellaneous
+- **ci**: Bump actions/checkout to v6 (Node 24) in changelog workflow
+- **changelog**: Set up git-cliff for a generated CHANGELOG.md (#66)
+- Add .githooks/ pre-commit + commit-msg sniffs for documented antipatterns (#48)
+
+### Other
+- Translation info
+- Fix/installer required extensions gate (#62)
+- Update Debugbar version
+- Update readme.txt
+- Final updates for XOOPS 2.7.0 (#54)
+- Helper-based atomic-write cleanup; replace @unlink/@chmod (#52)
+- Strip leading space before <?php in language index files
+- Remove Qodana, disable XML-RPC (#39)
+- Update examples
+- TinyMCE 3.x removed due to unpatched security vulnerabilities
+- Non-expand section System in the menu (#34)
+- Update XOOPS version to 2.7.0-RC5 (#32)
+
+### Styling
+- **installer**: Drop redundant @ now guarded by function_exists
+
+### Testing
+- **installer**: Cover required-extension helpers (stacked on #62) (#63)
+- **file-safety**: Pin null-byte contract for cleanup helpers (#53)
+
+## [v2.7.0-RC5] - 2026-04-22
+
+### Bug Fixes
+- **xbootstrap5**: Load runtime scripts in the right order (#31)
+- Fix for skipping index normalisation on profile_field.field_name, if column is wider than 64 chars.
+- **install**: Add menusitems FK during fresh install for schema parity (#9) (#27)
+
+### Other
+- Setting utf8mb4 as a default (#30)
+- RC-scoped 3.6.4 fixes for PHP 8, dblayertrap, and filter loading (#28)
+- SonarQube settings update (#26)
+- The /install folder is deleted after installation, so we can't call d… (#25)
+- TinyMCE default config was not actually loading the full plugin set. (#24)
+- Normalize profile and session indexes for 2.7.0 (#23)
+- Show section for system services always, after controlpanel (#21)
+
+## [v2.7.0-RC4] - 2026-04-14
+
+### Bug Fixes
+- **installer**: Remove XMF dependency from all pre-autoloader install… (#19)
+
+### Other
+- Update XOOPS version to 2.7.0-RC4
+
+## [v2.7.0-RC3] - 2026-04-14
+
+### Bug Fixes
+- **upgrade**: Skip stale patch directories and fix System module update URL (#17)
+- **installer**: Prevent column-shift corruption and autoloader failure on fresh install (#16)
+
+### Other
+- Update modern theme (#14)
+
+## [v2.7.0-RC2] - 2026-04-13
+
+### Bug Fixes
+- Fix for missing htdocs/modules/system/constants.php
+
+### Other
+- Revise note in README for XOOPS Core 2.7.x
+
+## [v2.7.0-RC1] - 2026-04-11
+
+### Bug Fixes
+- **system-menus**: Create and seed menu tables during fresh install (#8)
+- **modulesadmin**: Add CSRF token to module admin AJAX requests (#1685)
+- **pm**: Delete confirmation UX, centered popups, xbootstrap5 templates (#1684)
+- **browse**: Serve source maps for proxied JS/CSS files (#805) (#1682)
+- **pm**: Filter recipients by PM module access permission (#831) (#1680)
+- **system**: Menu table creation and xbootstrap5 dropdown styling (#1676)
+- Fixed problems with * for required (#1673)
+- **installer**: Fix broken Next button on non-form pages (#1668)
+- Fix for xoopsutility
+- Fix smarty variable error
+- Fix for modules\system\language\english\admin\modulesadmin.php
+- Fix for XoopsCache::delete() casting
+- Fix for potential "Cannot use a scalar value as an array" error
+- Fix Using null as an array offset is deprecated, use an empty string instead
+- Fix bug when running upgrade
+- Fix for https://github.com/XOOPS/XoopsCore25/issues/1588
+- Fix for Cannot use bool as array
+- Restore Legacy IN Behavior in Criteria and Add Safe Array-Based Handling
+- Fix for xoops_setcookie()
+- Fix the N+1 query pattern issue reported by Copilot
+- Fix for XOOPS_COOKIE_DOMAIN
+- Fixes
+- Fixes
+- Fix for empty $modversion['adminmenu'] = '';
+- Fix for Admin users search
+- Fix Admin help toggle
+- Fix for PathController, cosmetics
+- Fix for waiting block deprecated messages
+- Fix for https://github.com/XOOPS/XoopsCore25/issues/1519
+- Fix for Admin themes icons
+- Fix for https://github.com/XOOPS/XoopsCore25/issues/1515
+- Fix in xbootstrap5 is system_siteclosed.tpl
+- Fix https://github.com/XOOPS/XoopsCore25/issues/1335
+- Https://github.com/XOOPS/XoopsCore25/issues/1464
+- Fix workflows/pr_tests.yml
+- Fix workflows/pr_tests.yml
+- Fix for folder location
+- Fix for Smarty deprecated strtime()
+- Fixed bug in search tpl
+- Fixing bug with button cancel
+- Fix for theme conf file
+- Fix for https://github.com/XOOPS/XoopsCore25/issues/1468 and https://github.com/XOOPS/XoopsCore25/issues/1470
+- Fix for https://github.com/XOOPS/XoopsCore25/issues/1468
+- Fix for https://github.com/XOOPS/XoopsCore25/issues/1259
+- Fix for Search of users in Admin
+- Fix for https://github.com/XOOPS/XoopsCore25/issues/1451
+- Fix dropdown in XoopsFormRendererBootstrap5
+- Fix typo
+- Fix for multi-image upload
+- Fix for email templates in Notifications
+- Fix for prepared statement result
+- Fix for installation issues
+- Fix templates
+- Fix for template
+- Fixes, language
+- Fix for search
+- Fix for wrong user variable naming
+- Fixed wrong quotation mark
+- Fix for <{xoUserInfo
+- Fix silly bugs, Scrutinizer
+- Fix for multiple varname cases is one file
+- Fix for missing system_confirm.tpl
+- Fix empty quotation marks
+- Fixes
+- Fix for {$wizard->language}/english/global.php"
+- Fix smarty 3
+- Fixed smarty default errors for module extcal
+- Fix installation and update of the modules with smarty3
+- Fix for a wrong parenthesis
+- Fix for Break in Install #1318
+- Https://github.com/XOOPS/XoopsCore25/issues/1315
+- Fix php8.2 error
+- Setcookie(): Passing null to parameter #2 ($value) of type string is deprecated
+- Fix error by ref.
+- Fix "preg_split(): Passing null to parameter #3 ($limit) of type int is deprecated" error in php 8.1
+- Fixing conflicts
+- Fix in template
+- Fix install table modules (version)
+- Fix in XoopsOnlineHandler
+- Fix for https://github.com/XOOPS/XoopsCore25/issues/1284
+- Fix https://github.com/XOOPS/XoopsCore25/issues/1269
+- Fix for accidently deleted line
+- Fixed type error
+- Https://github.com/XOOPS/XoopsCore25/issues/1144
+- Fix for function.block.php
+- Fix path to new XoopsBlock
+- Fixe height
+- Fix display image
+- Fixes for Scrutinizer
+- Fix for  "array to string conversion error"
+- Fix for version number as string
+- Fix php8 (Warning: Undefined array key "blocks" in file /xoops_data/caches/smarty_compile/ca10e9d0-system-xbootstrap-default^%%F7^F76^F76DDF41%%db%3Asystem_blocks.tpl.php line 64)
+- Fix errors with xmsocial
+- Fix xmdoc
+- Fix search
+- Fix calandar
+- Fix https://github.com/XOOPS/XoopsCore25/issues/719
+- Fix $op
+- Fix Xbootstrap and xswatch notification display
+- Fix error with getimagesize and allow_url_fopen =
+- Fix error by ref
+- Fix system_images.html
+- Fixes for Publisher:
+- Fixes
+- Fix for pre-uninstall
+- Fix for https://github.com/XOOPS/XoopsCore25/issues/90#issuecomment-216917263
+- Fix for mailer
+- Fixing tabs
+- Fix profile/search (cesag/slider84)
+- Fix for class name in function definition
+- Fixed bug in __construct
+- Fixing name problem
+- Fixed
+- Fixed bug in install, uninstall, update
+- Fix "setExtra" in moduleadmin.php, Admin buttons can now use "onClick" assignments (mamba)
+- Fixing wrong directory
+- Fixed small error
+- Fixed huge amount of small bugs
+- Fixes for Footer blocks, incl. Default theme
+- Fix for mismatched parameters in -moz-linear-gradient(
+- Fixing table names (missing underscore)
+- Fixed bug when updating from xNewsletter to xnewsletter on linux/unix servers
+- Fixed bug in var names, standardize var names
+- Fixing a bug (wrong name of Criteria)
+- Fixed bugs
+- Fixed bug
+- Fixing links to module after its installation
+- Fixing Help issues
+- Fixed bugs: wrong url for images folder, renamed html links to tpl links, replacing (!result) with (!$result), deleting obsolete bookmarks (cesag)
+- Fix folder error,
+- Fix for Update setting Template import date to 0
+- Fix for array issue in pm/viempmsg.php (Roby73/mamba)
+- Fixed disappearing link when edited
+- Fixed bug to create a new logo because moving images folder and js folder in assets
+
+### Compatibility
+- Compatibility for Apache 2.2 and 2.4
+
+### Features
+- **moduleadmin**: Add renderFooterInfo and displayFooterInfo methods… (#1679)
+
+### Miscellaneous
+- **tinymce**: Update TinyMCE 7 from 7.7.2 to 7.9.2
+- Add jquery.jgrowl source map (#805)
+
+### Other
+- Add theme screenshots for installation (#7)
+- Add theme screenshots for installation
+- Feature/upgrade 270 (#5)
+- Update htdocs/class/xoopseditor/tinymce7/js/tinymce/CHANGELOG.md
+- Update htdocs/class/xoopseditor/tinymce7/js/tinymce/CHANGELOG.md
+- Update htdocs/class/xoopseditor/tinymce7/js/tinymce/CHANGELOG.md
+- Add xtailwind and xtailwind2 themes
+- Delete xbootstrap and xswatch4
+- Update README for XOOPS Core version change to 2.7.x
+- Files required for Tailwind CSS based themes (#1687)
+- Xswatch5 (#1686)
+- [ImgBot] Optimize images (#1678)
+- Feature/change order for all modules (#1677)
+- Delete obsolety pda.php (#1675)
+- Clean-room system menu administration (#1666)
+- Fix CI to run real XOOPS test suite instead of placeholder, enable Co… (#1664)
+- Add system menu management (downport from XOOPS 2.7.0)
+- Fixes two issues on PR #1663:
+- Addresses feedback on PR #1663:
+- Addresses 4 deferred items from the RC review:
+- Fixes two issues on PR #1662:
+- Fix SonarCloud blocker XSS vulnerabilities: escape all reflected user data
+- Fix unserialize trailing newline, require Protector class in oninstall, catch prefix exceptions
+- Fix Protector badips file handling, replace die() with exception in validatePrefix
+- Remove dead $secure assignment, harden upgrade with scoped queries and duplicate prevention
+- Fix Secure flag regression, make upgrade task idempotent with error handling
+- Add configurable session cookie SameSite and Secure preferences (#1501)
+- Render blank date as empty field when value is 0 in all four renderers
+- Allow empty/blank dates in XoopsFormTextDateSelect (#1163)
+- Use strict regex for image width validation instead of parseInt
+- Fix DHTML editor image width defaulting to 300px
+- Dispatch raw messages to sub-loggers, let consumers format from context
+- Addresses Copilot and CodeRabbit review feedback on PR #1655:
+- Add fallback to default icon when requested PNG does not exist
+- Sanitize errfile path before storing and dispatching to sub-loggers
+- Address review feedback: activation gating, message format, type safety
+- Add composite logger pattern to XoopsLogger and fix Protector module icon
+- Fix custom block c_type lowercase regression from getCmd()
+- Use strict comparison for passwords, pin uname Request to POST
+- Validate prefix input instead of silently rewriting to prevent wrong-table targeting
+- Use PREFIX_INVALID_CHAR_PATTERN constant in sanitization to avoid regex drift
+- Fix prefix sanitization to allow hyphens, matching PREFIX_INVALID_CHAR_PATTERN
+- Fix admin page correctness: null guards, password validation, multi-select, prefix case
+- Fix AJAX toggle handlers to read IDs from POST, not GET
+- Clamp search limit to prevent unbounded queries, harden test file reads
+- Pin explicit hash argument on all remaining Request::getXxx() calls
+- Remove legacy @package/@subpackage/@category tags per PSR-12, update tests to assert absence
+- Abort avatar delete on failed UID query, restore @category/@package in proxy docblock
+- Flatten nested if statements in avatar delete with short-circuit evaluation
+- Fix reversed assertions, align docblock conventions, fix compensating restore scope
+- Fix avatar delete restore to target exact UIDs instead of all blank.gif users;
+- Updates
+- Fix avatar delete atomicity, localize FK error strings, complete proxy PHPDoc
+- Remove unused $previousHandler variable in exec() tests
+- Fix test warnings, add error logging, clean up imports and PHPDoc
+- Harden Protector exec() against dblayertrap bypass and check delete failures
+- Consolidate convention tests into single method to fix SonarCloud duplication gate
+- Reduce test duplication for SonarCloud gate, remove legacy @package tags per PSR-12
+- Fix instanceof operator precedence in isResultSet guards
+- Fix instanceof precedence bug, broaden suppression check, update test patterns
+- Consolidate module script convention tests into single data-driven class
+- Fix missing isResultSet() guard and remove @ error suppression in module update scripts
+- Rate-limit legacy block log to once per request, fix missing return after markTestSkipped
+- Fix static warning state, scope error handlers, add T_EVAL assertions and require_once
+- Downgrade trigger_error to E_USER_DEPRECATED, trap in tests with error handler
+- Fix test section header and docblock to match actual implementation
+- Restore eval() in Protector lifecycle for D3-clone compatibility
+- Use regex for near-miss detection to handle whitespace and case variants
+- Remove eval() from protector lifecycle files, use literal function names
+- Clarify near-miss warning: differentiate filename vs function_name rules
+- Fix near-miss detection, add trigger_error warnings, add test docblock tags
+- Address Scrutinizer, CodeRabbit, and Copilot review feedback
+- Restore eval() for D3 clone support, fix docblocks and test assertions
+- Address reviewer feedback: registry dirname, fix warning text, use tokenizer
+- Remove eval() from PHP blocks and protector lifecycle callbacks
+- Tighten hash_equals assertions to target actkey comparison specifically
+- Remove dead generateSecureToken() and broaden no-regeneration assertions
+- Use whitespace-tolerant regexes in activation hardening tests
+- Fix activation tests: align with cleared actkey and address review feedback
+- Clear actkey after activation for one-time-use tokens
+- Fix instanceof operator precedence in result set guards
+- Fix instanceof operator precedence in result set guards
+- Address reviewer feedback: fix test metadata, assertion order, and IDOR messages
+- Add column-length guard to admin save, fix algo check for PHP 8.2+
+- Fix banner password schema, session fixation, and admin hash exposure
+- Fix banner client password storage and XSS vulnerabilities
+- Add type guard, readSourceFile helper, and try/finally test isolation
+- Guard displayTables return type for static analysis
+- Tighten CSRF test, extract constants helper, add type guard
+- Fix delete UI, harden prefix validation, and improve test coverage
+- Fix SQL injection in maintenance dump and add CSRF protection to profile visibility
+- Move null guard before handler type checks in XoopsUtility::recursive
+- Match default query log mode to config and fix mail click bubbling
+- Fix invalid multiple thead in SQL widget, add openhandler guard
+- Fix missing valueTd append in SQL widget and add legacy asset paths
+- Fix clear-storage CSRF, mail preview remote loading, and template XSS
+- Disable dist bundle and fix SQL filter composability bug
+- Fix XSS, falsy-value bug, and spurious return values in debugbar JS
+- Fix method filter placeholder and remove dead code in openhandler
+- Replace require/include with require_once/include_once in debugbar admin
+- Fix JS bugs in debugbar widgets flagged by reviewers
+- Update debugbar module assets and admin files
+- Fix bugs found in PR review comments
+- Updates #2
+- Fix critical review issues in debugbar JS: XSS, null crashes, missing event param
+- Debugbar updates
+- Address review feedback: headers, docblock, and legacy warning method
+- Assert all remaining file_put_contents calls in tests
+- Assert spoof file write, guard removeTempBlockFile with is_writable
+- Improve error diagnostics, harden test filesystem ops, remove test eval()
+- Fix stale docblock, soften direct SQL wording in tutorial
+- Reduce runtime noise, isolate tests, harden examples
+- Harden file-based block validation and refine pipe guard
+- Promote handler-first patterns, add getCustomBlocksDir(), document eval deprecation roadmap
+- Apply reviewer feedback: markdownlint fixes, PSR-12 imports, BC docblock
+- Fix double-encoding in example blocks, add trigger_error to block warnings
+- Reduce complexity: extract helpers, add caching, fix PHP 8.x trim() warning
+- Strengthen routing tests, add function-origin regression test, fix style
+- Address PR review round 3: fix BC regression, harden security, add docstrings
+- Updates
+- Harden file-based PHP blocks: realpath validation, OB safety, comment handler
+- Address PR review: type casts, HTML escaping, output buffering, test cleanup
+- Add tests for file-based PHP blocks and fix logger/type issues
+- Add file-based PHP custom blocks (no eval) with backward compatibility
+- Use existing language constants for invalid module error messages
+- Use redirect_header for invalid module guards, validate uninstall/update against installed modules
+- Validate module dirname against installed modules list
+- Fix undefined variable $module in install_ok case
+- Regenerate composer artifacts with --no-dev for production
+- Downgrade symfony/var-dumper v8.0.6 to v7.4.6 for PHP 8.2 compatibility
+- Updating XMF and  vendor/composer/library
+- Fix function_exists() type strictness in XoopsUtility::recursive()
+- Require valid identifiers to prevent PCRE backreference corruption
+- Use strict fwrite comparison, rename short variable for clarity
+- Fix nested scope detection to handle any foreach attribute order
+- Broaden foreach varname scanner/repair to handle all valid Smarty syntax
+- Widen replacement boundary, skip malformed blocks, respect nested scope
+- Fix foreach varname repair to handle all Smarty variable forms
+- Add autofix for Smarty's foreach() with identical varnames
+- Fix syntax error from missing if-condition parentheses in banners.php
+- Fix proxy method docblock, clean up banners.php redundancies
+- Abort avatar delete on reset failure, use raw getVar, fix proxy docblock
+- Reorder avatar delete flow, update proxy docblocks, charset consistency
+- Guard avatar realpath failure, add explicit instanceof parentheses
+- Fix avatar path traversal check, init created_tables, clean unused vars
+- Harden avatar deletion, protector log cleanup, and misc review fixes
+- Add explicit UTF-8 charset to htmlspecialchars calls in modulesadmin
+- Normalize 0 to null in proxy query() to preserve legacy pagination semantics
+- Remove unsafe WITH CTE allowlist from proxy, escape remaining raw db error
+- Tighten proxy WITH rule, escape db error output in admin HTML
+- Guard remaining fetchRow() calls in banners.php before destructuring
+- Use hash_equals() for timing-safe banner credential comparisons
+- Fix predictable actkey fallback, guard fetchRow, append DB errors
+- Append db error to FK messages, fail-closed actkey, complete FK logging
+- Fix SESSION bug, curly quotes, FK logging, actkey fallback strength
+- Fix smart-quote regression, guard fetchRow, improve error logging
+- Trigger CI review
+- Clarify eval() comments in protector lifecycle files
+- Enable SSL verification in Snoopy, clean up test warnings
+- Propagate _httpsrequest failure to fetch/submit, add .html template migration on upgrade
+- Address PR review: restore eval with var_export for protector clone support, fix Snoopy curl_exec type safety and SSL comments
+- Address PR review feedback: fix Snoopy, Zipfile, unserialize, tests
+- Add comprehensive tests for security audit phase 2 changes
+- Remove security remediation doc from repository
+- Remove eval() from Snoopy, zipfile, art framework, and protector lifecycle
+- Remove legacy .html template registrations containing {php} blocks
+- Harden activation keys (CSPRNG + strict compare) and fix unserialize
+- Polish review feedback: charset consistency, path disclosure, FK logging
+- Harden upgrader error handling, fix avatar deletion, improve security
+- Fix proxy regression, upgrader logic errors, and security issues from PR review
+- Replace deprecated queryF() with query()/exec(), fix runtime errors and @ suppression
+- Improve remediation doc: add finding counts, full paths, generic cache path
+- Mark remediation record as final
+- Add password reset caveat to upgrade notes
+- Address latest Copilot review feedback
+- Updates #2
+- Updates #1
+- Use defined/constant pattern for XOOPS_ALLOW_PHP_BLOCKS
+- Fix 13 security and correctness issues from audit
+- Add explicit GET source to Request::getCmd('op') in imagemanager
+- Updates #1
+- Improve imagemanager: deduplicate stylesheet lookup, sanitize path, add empty-state message
+- Fix Smarty variable error if there are no categories
+- <php> tags are no longer supported by Smarty for security reasons.
+- Toggle from stored value, use $obj->getVar() for delete confirm IDs
+- Use raw+no-trim getVar() for password fields in profile/admin/user.php
+- Updates #24
+- Use getText() for password fields, add test docstrings
+- Rename step toggle params to camelCase with type hints
+- Add explicit POST hashes in edituser.php, fix groups null guards
+- Updates #23
+- Add null guard after getGroup()/get() in groups edit case
+- Updates #22
+- Updates #21
+- Updates #20
+- Update #19
+- Update #18
+- Updates #17
+- Update # 16
+- Fix getCmd lowercasing, explicit hashes, and zero-valid ?: patterns
+- Fix ?: operator for zero-valid values and mids GET/POST handling
+- Updates #15
+- Updates #14
+- Updates #13
+- Fix CodeRabbit review issues: fatal errors, null checks, fopen handling
+- Updates #12
+- Updates #11
+- Fix PR #1633 review issues: security, functional bugs, and incomplete migration
+- Updates #10
+- Updates #9
+- Updates #8
+- Updates #7
+- Updates #6
+- Updates #5
+- Updates #4
+- Updates #3
+- Updates 2
+- Updates
+- Superglobal Migration to Xmf\Request
+- Updates #3
+- Updates #2
+- Updates
+- Fix uid enumeration on GET and use exec() for mutating SQL
+- Reverting actkey back to VARCHAR(8)
+- Apply Kevin's feedback: UNIQUE KEY, countRecent index, success message, reword expandactkey
+- Address CodeRabbit, Copilot, and SonarQube review findings on PR #1627
+- Apply remaining Kevin review suggestions
+- Fix camelCase naming in RFC (ActKey, LostPass per Kevin's review)
+- Add XoopsTokenHandler, refactor lostpass to use token table
+- Add RFC: Generic Token Handler for XOOPS
+- Coderabbitai fixed wrong colspan
+- Removed unused code
+- Guard file_get_contents() return before assigning to typed property
+- Address CodeRabbit review feedback on test files
+- Extract shared setUp() into SourceFileTestTrait to fix SonarQube duplication
+- Add unit tests for module admin controller and confirm template
+- Clarify !important usage policy in xoops.css header comment
+- Fix remaining review nits: markdown heading order, CSS button spacing, logger sidebar
+- Address remaining review comments on PR #1629
+- Address CodeRabbit and Copilot review feedback on PR #1629
+- Address CodeRabbit review: use Xmf\Request for cookie, fix DB query conventions
+- Fix SonarCloud issues: commented-out code and contrast ratio
+- Suppress SonarQube include_once false positive in menu.php
+- Fix review issues in Modern theme: critical bugs + docs cleanup
+- Added customization of Modern theme
+- Address remaining CodeRabbit review items
+- Address CodeRabbit review feedback
+- Add EasyMDE Markdown editor to XoopsEditor
+- Add class PHPDoc tags and assert storePayload return value
+- Add XOOPS copyright header to LostpassSecurityTest
+- Fix test mocks for instanceof guard, add @throws tag
+- Add instanceof guard on fetchArray to satisfy static analysis
+- Fix SonarCloud quality gate: duplication and reliability
+- Extract lostpass form rendering to Smarty template
+- Address CodeRabbit review feedback
+- Use $result naming and guard fetchArray with isResultSet
+- Fix static analysis issues flagged by SonarCloud
+- Fix SonarCloud quality gate issues
+- Update install schema: actkey varchar(8) to varchar(100)
+- Harden lostpass.php: secure token-based password recovery
+- Update copyright year to 2026
+- Fix unserialize() extra data warning in Protector
+- Fix first-class callable syntax attribution and add type hints
+- Address CodeRabbit review feedback
+- Update all PHP version references from 7.4 to 8.2 minimum
+- Make engine() $name parameter nullable to preserve backward compatibility
+- Fix Scrutinizer issues in XoopsCache
+- Check init() return value in prepareEngine(), handle uninitialized engine in config re-init
+- Add @deprecated tag to XoopsCacheEngineInterface
+- Extract prepareEngine() helper to reduce code duplication
+- Address review feedback: fix clear() init order, validate engine config, harden loadEngine
+- Remove extra blank lines in xoopscache.php
+- Updates
+- Updates (Round 8)
+- Updates (Round 6)
+- Updates (Round 5)
+- More updates
+- Updates
+- Updates
+- Adding XoopsCacheEngineInterface, improvements, cosmetics
+- Minor improvements
+- Cleanup
+- Use mb_strtolower() for password/username comparison
+- Gate password!=username check on pass2 being non-empty
+- Address review feedback: admin language constant, strict empty check
+- Add password!=username check to admin user create/edit, fix PSR-12 cast spacing
+- Address review feedback for #387 password validation
+- Fix #387: Prevent password from matching username
+- Address CodeRabbit review: fix column type mismatch and unused vars
+- Clean up write model: remove dead code and $queryFunc indirection
+- Increase primary key columns from smallint to int
+- Improve installation
+- Fix #1134: Increase image_name field from varchar(30) to varchar(191)
+- Update htdocs/themes/xbootstrap5/theme.ini
+- Update xBootstrap
+- Added case list
+- Added case list
+- Inlined nested if
+- Moved xoops_cp_header to top
+- Go back on step
+- Sonarqube
+- Replaced deprecated xoops_getModuleOption
+- Coderabbitai
+- Breadcrumbs in system administration adjusted and standardized
+- Update changelog for PHP 8.2 minimum version changes
+- Raise minimum PHP version to 8.2 across CI, analysis tools, and runtime checks
+- Update XMF
+- Adjusting defined('XOOPS_ROOT_PATH')
+- Feature #529: Add $secure parameter to formatURL()
+- Address review feedback for #1291 deprecated code fix
+- Fix #1291: Remove PHP 8.x deprecated functions
+- Address review feedback for #1215 money_format fix
+- Fix #1215: Replace removed money_format() with NumberFormatter
+- RTL improvements
+- Add _TEXT_DIRECTION and _RTL
+- Fix Copilot round 2 review comments on PR #1613
+- Add browser requirements FAQ entry to User Guide
+- Fix CodeRabbit and Copilot review comments on PR #1613
+- Add 10 new Mermaid diagrams to Developer Guide
+- Add component interaction sequence diagram to Developer Guide
+- Replace ASCII diagrams with Mermaid in Developer Guide
+- Add user guide and developer/designer guide for Modern theme
+- Use include_once instead of include per SonarQube rule
+- Harden menu.php include path and fix chart rebuild after empty selection
+- Fix Scrutinizer, CodeRabbit, and Copilot round 2 review issues
+- Address PR #1612 review comments from Copilot and CodeRabbit
+- Modern Admin Theme
+- Address review feedback: regex fix, dead code, test cleanup
+- Comprehensive PHPUnit test suite for XOOPS 2.5.x
+- Update user notifications in lang_diff.txt
+- Update htdocs/language/english/user.php
+- Revise user-related language definitions
+- Refactor email confirmation message output
+- Refactor email confirmation message output
+- Update user error messages for clarity
+- Update htdocs/language/english/user.php
+- Update htdocs/language/english/user.php
+- Modified lostpass.php and user.php to avoid a username leak when using the reset password function.
+- Address CodeRabbit review: vendor paths, path leak, XSS hardening, tabnab
+- Use HTML table for admin Module Status two-column layout
+- Use information type for admin info box lines to preserve HTML
+- Fix two-column layout in admin Module Status panel
+- Use two-column layout for admin Module Status panel
+- Extract hardcoded English strings into language constants
+- Improve error messages in install.php and fix PSR-12 variable naming
+- Address CodeRabbit review: paths, naming, caching, and docs
+- Address CodeRabbit review: security, XSS, and hardening fixes
+- Use require_once/include_once for consistency and double-include safety
+- Refactor ray_context Smarty plugin to reduce cognitive complexity
+- Add generic font family fallback to PhpDebugbarFontAwesome declarations
+- Fix nonstandard CSS gradient direction in debugbar.css
+- Address CodeRabbit review feedback (round 3)
+- Address CodeRabbit review feedback (round 2)
+- Address CodeRabbit review and Scrutinizer issues for Debugbar/Monolog
+- Add Debugbar and Monolog
+- Address CodeRabbit review feedback (round 4)
+- Fix SemVer URL to use HTTPS
+- Fix PHP matrix, remove duplicate workflow, pin runners, add vendor exclusions
+- Consolidate CONTRIBUTING.md into single source of truth
+- Add concurrency control and timeout to sonarcloud.yml
+- Address CodeRabbit review feedback (round 3)
+- Address Copilot and CodeRabbit review feedback
+- Modernize CI/CD config files and add .github/ infrastructure
+- XMF & RegDom update
+- Simplification
+- Updates
+- Improve versionCompare()
+- Add Font Awesome 7.1.0
+- Update htdocs/kernel/session80.php
+- Update htdocs/kernel/session80.php
+- Update htdocs/kernel/session80.php
+- Update htdocs/kernel/session80.php
+- Update htdocs/kernel/session.php
+- Update htdocs/kernel/session74.php
+- Update htdocs/kernel/session74.php
+- Update htdocs/kernel/session74.php
+- Update htdocs/kernel/session74.php
+- Update htdocs/kernel/session74.php
+- Remove trans-SID (url SID appending)
+- Update htdocs/include/functions.legacy.php
+- Update htdocs/include/functions.legacy.php
+- Update htdocs/include/cp_functions.php
+- Update htdocs/class/xoopscomments.php
+- Scrutinizer
+- Co-pilot cosmetics
+- Apply suggestion from @Copilot
+- Add PhpDoc @deprecated
+- Reverting the condition logic $db->isResultSet($result)
+- Update docs/lang_diff.txt
+- Rearranging
+- Remove hardcoded language constants
+- Update htdocs/class/auth/auth_ldap.php
+- Update htdocs/class/auth/auth_provisionning.php
+- Update htdocs/themes/xbootstrap5/theme_autorun.php
+- Update htdocs/class/criteria.php
+- Update htdocs/class/criteria.php
+- Cosmetics
+- Update min MySQL
+- Bootstrap 5.3.8
+- Update htdocs/class/criteria.php
+- Update htdocs/class/criteria.php
+- Update htdocs/class/criteria.php
+- More updates
+- More updates
+- Add XOOPS_DEBUG and XOOPS_DB_LEGACY_LOG
+- Few extra changes
+- Set $domain to string
+- Remove exit()
+- GitHub didn't properly remove the extra code
+- Update htdocs/modules/system/templates/admin/system_users.tpl
+- Apply suggestion from @Copilot
+- Update htdocs/modules/system/admin/users/main.php
+- Updates concerning suggestion ihackcode
+- Numeric/associative indexing
+- Handle null cases
+- Get handler only on time
+- Added break
+- Added group list to member information
+- Reverse back to query()
+- Update htdocs/class/database/mysqldatabase.php
+- Update htdocs/class/logger/xoopslogger.php
+- Update htdocs/class/logger/xoopslogger.php
+- Update htdocs/class/database/mysqldatabase.php
+- Replace query() & queryF() with exec()
+- Replace quote() and quoteF() with exec()
+- Update htdocs/include/xoopssetcookie.php
+- Improve Validating $_SERVER['HTTP_HOST']
+- RegDom 2.0.2 Beta 2
+- Beta 9
+- Add _AM_SYSTEM_USERS_UNKNOWN_GROUP
+- 2.5.12 Beta 8
+- Update XMF
+- Update htdocs/class/mail/phpmailerException.php
+- Update htdocs/class/mail/xoopsmultimailer.php
+- Cleanup mailer
+- Updates
+- Simplifying
+- Replace deprecated quoteString()
+- Copilot fixes
+- Add quote() to XoopsDatabase
+- Criteria cleanup
+- Cosmetics
+- Scrutinizer
+- Copilot suggestions
+- Add abstract queryF() and exec()
+- Add abstract methods for error(), errorno(), query() to XoopsDatabase
+- Scrutinizer suggestions
+- Copilot suggestion
+- Update
+- Updates
+- Update htdocs/kernel/member.php
+- Update htdocs/kernel/member.php
+- Update htdocs/kernel/member.php
+- Updates
+- Updates
+- Updates
+- Updates
+- Updates
+- //github.com/XOOPS/XoopsCore25/issues/1559
+- Updates
+- Update htdocs/kernel/member.php
+- Update htdocs/kernel/member.php
+- Update htdocs/kernel/member.php
+- Updates
+- Updates
+- Updates
+- Updates
+- Updates
+- //github.com/XOOPS/XoopsCore25/issues/1559
+- Hide empty userinfo value (Fix:https://github.com/XOOPS/XoopsCore25/issues/1561)
+- Deprecate addSlashes method in module.textsanitizer
+- Update htdocs/class/module.textsanitizer.php
+- Fix: https://github.com/XOOPS/XoopsCore25/issues/1564
+- Fix Deprecated addSlashes
+- Xbootstrap5 and templates
+- (string)
+- TinyMCE
+- Set version to 'XOOPS 2.5.12-Beta8'
+- Rename to blockHandler
+- Remove Debug
+- Convert defined('XOOPS_ROOT_PATH') || exit('Restricted access'); to throw RuntimeException
+- Scrutinizer:
+- Tabs
+- PhpDoc
+- Bootstrap5 for TinyMCE7
+- Cleanup of TinyMCE 5 and 7
+- Keeping original API
+- TinyMCE 7
+- TinyMCE 5 updates
+- TinyMCE 5 updates
+- PhpDocs
+- Themes cosmetics
+- Renamed _OXYGEN_Server_API to _OXYGEN_SERVER_API
+- Require_once for mainfile.php
+- Replace null with 0 in getInt()
+- Cosmetics
+- Improve render() in Criteria
+- Register the `file_exists` function as a custom modifier
+- Language diff
+- Bootstrap 5.3.7
+- Update main.php
+- More cleanup
+- Replace more addSlashes() and $_REQUEST and $_GET with Request
+- Extra parentheses
+- Update htdocs/modules/system/admin/users/main.php
+- Convert more addSlashes()
+- Updates based on Copilot feedback
+- Copyright update
+- Language fixes
+- Cosmetics, updates
+- Beta7 updates
+- TinyMCE 5.10.9
+- Update welcome.php
+- Updating minimum requirements
+- Adding "id" to sublinks for custom menu icons
+- New feature: menu icons for modules
+- Missing forward slash.
+- Bootstrap 5.3.4
+- Bootstrap 5.3.4
+- Extracting module CSS
+- Remove flash
+- Bootstrap 5.3.3 in xBootstrap 5, refactoring
+- $ctrl renamed to $pathController, updates
+- Updated install, Bootstrap 5.3.3
+- Remove $index (not used anymore)
+- Improvements from Goffy
+- PR#1511 introduced a new bug: when calling: ```$GLOBALS['xoopsSecurity']->check()```
+- Missed conversion to fa-solid
+- Upgrade
+- Removing all.min.css, updating icon names
+- Updates for Font Awesome 6
+- Version updates
+- Composer updates
+- Template cosmetics
+- Http is default
+- Update main.php
+- Updates to Font Awesome 6.7.2
+- Adding Font Awesome 6.7.2
+- Update bug-report.yml
+- Update bug-report.yml
+- Update bug-report.yml
+- Update ComposerInfo.php
+- Fix problem with admin save preference
+- Fix Theme change after editing profile
+- Update newbb_index.tpl
+- Fix subforum not expanding
+- Removed Warning: Undefined array key "subforum"
+- Fix tag.tpl always loading in modules/news
+- New path for composer files in install file
+- Legacy placeholder for backward compatibility with PHPMailer < 6.x
+- Typo
+- Changelog update
+- Move composer files to /xoops_lib, move phpmailer and HTML Purifier to composer
+- XBootstrap5 theme
+- JQuery plugins update
+- JQuery UI 1.14.1
+- Added explanation to new variable
+- Version update
+- HTMLPurifier 4.18.0
+- Add type
+- Cosmetics
+- Replace addSlashes() with escape()
+- 'SID' deprecated
+- Protector changes
+- Smarty
+- Lax
+- Change samesite to Lax
+- Replace trigger_error with \Exception
+- Wideimage
+- Kint
+- XMF 1.2.31
+- Remove qodana_code_quality.yml
+- Qodana
+- Update workflows/pr_tests.yml
+- Workflows/pr_tests.yml
+- Templates for bug reporting and feature requests
+- Reverse change in Criteria
+- Cleanup
+- Upgrade changes for Smarty4
+- Cosmetics
+- Prepared statements with placeholders
+- Set default to https://
+- Break lines in trace
+- Suggestion mamba
+- Beta 3
+- Vendor updates
+- Smarty 4.5.4
+- Delete composer.lock
+- Update composer.dist.lock
+- Scrutinizer update
+- Scrutinizer update
+- Scrutinizer update
+- Scrutinizer update
+- Scrutinizer update
+- Scrutinizer update
+- Scrutinizer update
+- Scrutinizer update
+- Scrutinizer updates
+- HTMLPurifier updates
+- HTMLPurifier updates
+- Update .scrutinizer.yml
+- Removing files
+- Libraries
+- Update changelog.250.txt
+- Delete \xoops_lib\modules\protector\library\README.md
+- Composer updates
+- Use $sess_handler in session_set_save_handler()
+- Scrutinizer adding PHP versions
+- Type casting
+- Change from \Geekwright\RegDom to \Xoops\RegDom
+- Missing parenthesis
+- Smarty 4: Register the count and strstr functions
+- Implement SessionHandlerInterface
+- PHP 8.4 Implicitly nullable parameter declarations deprecated
+- Update MyTextSanitizerExtensionTest.php
+- Updates for ComposerInfo
+- Remove extra "<"
+- Page coding
+- Updates to makeClickable()
+- HTML Purifier 4.17
+- Updates, Yoda, short arrays, cosmetics
+- .travis.yml
+- Updates .gitignore, .scrutinizer.yml, qodana.yaml
+- Pass parameter by reference
+- Yoda
+- Unnecessary double quotes
+- Static method called as dynamic
+- Unsupported string offset operations
+- Only variables can be passed/returned by reference
+- Type casting
+- Short list syntax
+- Null coalescing operator
+- Cascading dirname(...) calls
+- Remove extra comma
+- :class
+- PER-CS formatting
+- PSR-12 Else if
+- Obsolete rand(), use random_int()
+- Unreachable statement
+- The assignment to $myts is dead and can be removed.
+- Removing stripSlashesGPC(), magic_quotes
+- 'isset' can be replaced with coalesce
+- Double quotes
+- Short array
+- Composer Info: remove obsolete functions
+- Docs updates
+- Composer info refactoring
+- Scrutinizer update
+- More refactoring
+- Composer Package info refactoring
+- Adding in Admin overview of Composer packages
+- Update XOOPS version
+- Update for XOOPS 2.5.12
+- See https://github.com/XOOPS/XoopsCore25/issues/1463
+- Add Smarty version
+- Fix for https://github.com/XOOPS/XoopsCore25/issues/1458
+- Typo in lang_php_vesion
+- Updates for wggallery in theme xswatch4
+- Replace obsolete <{year}>
+- Release updates
+- Template updates
+- Set false to uniqid()
+- More Bootstrap5 tweaks
+- Update for makeClickableCallbackEmailAddress()
+- Update regex for makeClickable($text)
+- Cosmetics
+- Smarty 4 compatibility (backticks)
+- Cosmetics, template updates
+- Cosmetics, template updates
+- Add ENT_HTML5
+- Making sure that $cached_image is array
+- Missing $temp
+- Cosmetics
+- @ggoffy's feedback
+- Update
+- Patch for loadLanguage issue
+- Tabs to spaces
+- Fix rendering caption required icon2
+- Case insensitive path check
+- Update to xmf v1.2.29
+- Parameterized Query
+- Make  $addtoken = true
+- Eliminating error notices in PHP 7.4+
+- Replace |is_array modifier
+- Updating versions, fix for versionCompare()
+- Load modinfo language in /system/xoops_version.php, after upgrade
+- Missing quotations
+- Fixes for templates
+- Set  variable
+- Dynamic fields are not allowed in PHP 8.2
+- No message
+- Path traversal
+- Change to bool
+- Reverse adding more entropy (image_name field size in DB is too small
+- Typo in \modules\system\admin\users\main.php
+- Correct error handling in rewriting template
+- Bug Fix - incorrect lower PHP version specified
+- Updated version to 2.1.7
+- Reverse quotations
+- Fix issues with upd-2.0.18-to-2.3.0 step
+- Clean up upgrade/preflight.php
+- Remove duplicated code
+- PhpDoc updates
+- Language updates
+- Language changes
+- Add entries to Install and Upgrade
+- Added an option to set the default notification method for users.
+- Xmf to 1.2.28
+- PhpDocs
+- PHpDocs
+- Update deprecated is_cached()
+- Few more cosmetics
+- Formatting
+- Delete duplicate closedir($handler);
+- Typecasting to integer
+- No need to check for isResultSet()
+- Update maintenance
+- Delete duplicate $renderer
+- Version update
+- Fix protector oninstall issue
+- Update uploader.php
+- Update mimetypes.inc.php
+- Update image.php
+- HandleException() adds trace when calling handleError()
+- Checking if template variables are set
+- Replace @ for PHP 8
+- Lang_diff.txt
+- Revert "Only the first call returns the proper/expected result. Subsequent calls will return 'true'."
+- Scrutinizer
+- Standardization on addDeprecated()
+- Unreachable statement
+- Undefined variable
+- Undefined variable
+- Only variables can be passed by reference
+- Only the first call returns the proper/expected result. Subsequent calls will return 'true'.
+- Array and string offset validity
+- Making sure that it is integer
+- Reduce repetitive calls
+- 'array_merge(...)' is used in a loop and is a resources greedy construction.
+- Accept token for valid users only
+- Update image.php
+- Template fixes
+- Types, exceptions
+- Scrutinizer
+- Adding POST to Request
+- 'array_merge(...)' is used in a loop and is a resources greedy construction.
+- Isset()
+- More convert |default:  to !empty() check
+- More convert |default:false to !empty() check
+- Convert |default:false to !empty() check
+- Isset
+- Templates cleanup
+- Update system_block_mainmenu.tpl
+- Update system_block_mainmenu.tpl
+- Update system_block_mainmenu.tpl
+- Update system_block_mainmenu.tpl
+- Update xo_page.tpl
+- Update xo_metas.tpl
+- Update xo_page.tpl
+- Update xo_metas.tpl
+- Update system_modules.tpl
+- Update system_header.tpl
+- Update system_header.tpl
+- Update system_header.tpl
+- Update gui.php
+- Update xo_metas.tpl
+- Update xo_globalnav.tpl
+- Update compiler.xoAppUrl.php
+- Synch with current changes in Core
+- Outdated Inline.php for PHP 8.2
+- Config file doesn't exist.
+- Isset()
+- English
+- Passing null to parameter #2 ($value) of type string is deprecated
+- Undefined array key 1, if separator not found
+- Check if file_exists() before unlink
+- Isset()
+- PHP 8.2 creation of dynamic property
+- Undefined array key 1
+- Update media.js
+- Made XoopsNotificationHandler::subscribe() return true rather than null.
+- Better check for renderWhere()
+- Reverting footer.php
+- Revert "Reverting footer.php"
+- Reverting styles.css and footer.php
+- Reverting footer.php
+- More checks of the return value
+- Check for integer
+- Check for XOOPS_USE_MULTIBYTES
+- Consistency in dealing with deprecated in PHP 8.2 utf8_encode() and utf8_decode()
+- Updates
+- Updates
+- Delete files
+- Updates
+- Https, single quotes, PhpDocs
+- Cosmetics
+- Fix incompatible return
+- The safe_mode directive was deprecated in PHP 5.3 and removed in PHP 5.4.
+- Scrutinizer fixes
+- Scrutinizer fixes
+- The variable $var seems to never exist and therefore isset should always be false.
+- It seems like $value can also be of type array and array; however, parameter $value of XoopsFormRadio::__construct() does only seem to accept null|string
+- Scrutinizer
+- The variable $rev_ip does not seem to be defined for all execution paths leading up to this point.
+- Scrutinizer fix
+- Scrutinizer fixes:
+- Scrutinizer fixes
+- PHP 5.3.9 compatibility
+- Single quotes handling is not specified
+- Single quotes handling is not specified
+- Moving MAX_FILE_SIZE up
+- Update XoopsFormRendererBootstrap5.php
+- Add admin .tpl templates
+- Add missing  AUTO_INCREMENT
+- Regex updates for "="
+- Regex adjustments, PHP8
+- Update .htaccess
+- Scrutinizer check for empty array
+- Update system_block_mainmenu.tpl
+- Update system_block_mainmenu.tpl
+- Update system_siteclosed.tpl
+- Update system_siteclosed.html
+- Update system_block_mainmenu.tpl
+- Scrutinizer
+- Cosmetics
+- Obsolete code
+- Various fixes
+- Language Constants  already defined
+- Fixing paths in Protector
+- //github.com/XOOPS/XoopsCore25/issues/1367
+- Update main.php
+- Update main.php
+- Update image.php
+- Update xoopsemotions.php
+- Update lostpass.php
+- Scrutinizer fixes
+- Conversion to Xmf\Request
+- Mismatched parameters
+- More updates
+- Updates with https://github.com/postcss/
+- CSS and template issues
+- Proper preg_quote(...) usage
+- Update postcommon_register_insert_js_check.php
+- Update postcommon_register_insert_js_check.php
+- Insufficient Entropy Vulnerability with 'uniqid(...)' usage
+- Insufficient entropy for security
+- Zero Width Unicode Character
+- The expression return bool returns the type true which is incompatible with the documented return type array.
+- The expression return $imgcat returns the type false which is incompatible with the documented return type XoopsImageCategory.
+- The expression return false returns the type false which is incompatible with the documented return type XoopsObjectHandler.
+- The expression return false returns the type false which is incompatible with the documented return type null.
+- The expression return false returns the type false which is incompatible with the documented return type null.
+- The method getObjects() does not exist on XoopsObjectHandler.
+- The method loadConfig() does not exist on XoopsObjectHandler.
+- The constant _FAILGETIMG was not found.
+- The method getObjects() does not exist on XoopsObjectHandler
+- The expression return mysqli_affected_rows($this->conn) also could return the type string which is incompatible with the documented return type integer.
+- The expression return @mysqli_num_rows($result) also could return the type string which is incompatible with the documented return type integer.
+- The method getByDirname() does not exist on XoopsObjectHandler.
+- XOOPS_URL was hardcoded with "http://"
+- Changed to RC3
+- Delete obsolete Smarty files
+- Smarty 3 Preflight in Upgrade
+- JQuery 3.7.1
+- JQuery to 3.7.0
+- JQuery to 3.7.1  #1361
+- Placeholders in <{xoAppUrl ''}>
+- Undefined_array_key_in_xoopskernel #1368
+- Standardized check for array
+- Add |default:null to <{foreach
+- PHP 8.0: @ Error Suppression operator does not silent, fatal errors
+- Wrong tag
+- Update jquery.php
+- Fix 1365 and php8
+- Fix uncaught exception during upgrade login
+- Add core language/*/user.php for login
+- Update system_siteclosed.tpl
+- Update system_siteclosed.tpl
+- Missing quotes
+- Adjust sanitization on exception
+- Replace smarty/xoops_plugins with smarty3_plugins
+- Incorrect language checking in install tablesfill step
+- Release Prep
+- Sanitize fatal exception message
+- Correcting paths in upgrade
+- Correcting paths in install
+- Update libraries encore
+- Freshen libraries
+- Fix include paths in install
+- Add makeSet()
+- Fixes to bugs reported by Geekwright
+- Untrusted files inclusion, not guaranteed to load the right file, using __DIR__
+- Using empty check instead of default
+- PHP 8.2: Dynamic Properties are deprecated
+- Xoops_getUserTimestamp has to return integer
+- Rawurlencode requires string
+- Removed xm-modules
+- Removed temporary theme
+- Added a warning message for obsolete smarty functions.
+- Get_template_vars() becomes getTemplateVars()
+- Template_exists() becomes templateExists()
+- Clear_compiled_tpl() becomes clearCompiledTemplate()
+- Is_cached() becomes isCached()
+- Clear_cache() becomes clearCache()
+- Assign_by_ref() becomes assignByRef()
+- Append_by_ref() becomes appendByRef()
+- Updating lang_diff.txt
+- Reversing wrong changes
+- More updates
+- System_module.tpl wrong quotations
+- //github.com/XOOPS/XoopsCore25/issues/1330
+- //github.com/XOOPS/XoopsCore25/issues/1327
+- 2.5.11 RC1 prep
+- Update libraries
+- Update build to fix yaml
+- Sync html templates with tpl
+- Correct form action
+- Remove debug code
+- Undeprecate getByModule
+- Function name error
+- Smarty 3 compatibility
+- Remove XOOPS specific foreachq and includeq compiler plugins
+- Remove Smarty2
+- Update xswatch4 to use Smarty3 configuration files
+- Update XoopsTpl to Smarty3
+- Updated templates for Smarty3
+- Update custom plugins for Smarty3
+- Add Smarty3
+- Quote smarty custom plugin arguments
+- Convert and cleanup Smarty securityToken plugin
+- Replace XOOPS specific block function plugin with xoBlock
+- Update to a base-requires with Smarty
+- Remove all Smarty php tags from core
+- Additional suppression operators
+- PHP 8.0: @ Error Suppression operator does not silent fatal errors
+- Reverse isResultSet() changes to XMF
+- Could provoke a PHP 7 Fatal error ([] operator not supported for strings).
+- Update visibility.php
+- Update profile.php
+- Php8.2 dynamic_fields
+- Php8.2 dynamic_fields
+- Php8.2 dynamic_fields
+- Removing commented code
+- Upgrade adjustmetns
+- Add _DB_QUERY_ERROR, replace trigger with exception
+- Remove duplicate
+- Add missing fields in PM
+- Https://github.com/XOOPS/XoopsCore25/issues/1299
+- Error in help.php
+- Update docs/lang_diff.txt
+- Small adjustments to arrays in xoopscaptcha
+- Update system_block_siteinfo.tpl
+- Update system_block_siteinfo.tpl
+- Update system_block_siteinfo.tpl
+- Update system_block_siteinfo.tpl
+- Update siteinfo bloc and 1 question
+- JQuery 3.6.3, jQuery UI 1.13.2
+- Updated user info buttons to use recognised op values.
+- Removed unused admin system users constants.
+- Set to only send notifications to activated users.
+- Wording tweaks based on mambax7's feedback.
+- Changed to use gender-neutral pronouns
+- Used notification_constants in XoopsUser
+- Https://github.com/XOOPS/XoopsCore25/issues/1304
+- Typos
+- Scrutinizer
+- Scrutinizer
+- Updates
+- $this->db doesn't exist
+- The @ operator no longer silences fatal errors
+- Template defaults
+- Removal of templates from XM modules
+- Update date
+- Cleaning up old code, this fixes the issue here: https://github.com/XOOPS/XoopsCore25/pull/1289
+- Https://github.com/XOOPS/XoopsCore25/pull/1297#issuecomment-1384354195
+- Added security with the "install" folder.
+- PHP 8.2 Partially Supported Callables are deprecated
+- Change utf8 to utf8mb4
+- Update main.php
+- Updates
+- Template defaults
+- Wrong return
+- Fix issues in moving captcha configuration files
+- Adding the link on the name as in (XoopsUserUtility::getUnameFromId).
+- Adding divider
+- Fix templates php 8
+- Restrict paths to inside XOOPS_THEME_PATH
+- Remove "deprecated" for censorString()
+- $myts name consistencies, cleanup
+- Updates
+- Update mysqldatabase.php
+- Mysqli_fetch_object() requires mysqli_result
+- - change folder sorting in Installation Issue #1248 (alain01/mamba)
+- PHP 8.2: Dynamic Properties are deprecated
+- Protector isResultSet()
+- Check isResultSet()
+- PHP 8.2: Dynamic Properties are deprecated
+- Undefined array key 0 in file protector.php
+- HTML Purifier 4.15
+- Improvements, logic fixes
+- Variable name consistency
+- FreeRecordSet()
+- GetRowsNum()
+- FetchRow()
+- FetchArray()
+- Disallow classes in unserialize
+- Correct \MyTextSanitizer::makeClickable()
+- Remove xswatch theme
+- Changes requested by Geekwright
+- Index column size too large for utf8mb4_unicode_ci
+- Add prism library for XoopsCode plugin
+- Add prism plugin for display code
+- Update Mage version to the lastest version 5.8.2
+- Check if $_REQUEST['modules'] is set and if it's an array
+- JQuery UI 1.13.1
+- JQuery 3.6.1
+- Add logging
+- Add phar wrapper check to protector
+- Remove /thadmin
+- Update changelog.php
+- Changelog 2.5.11 Beta 2
+- Missing files from 1227
+- Update to XMF 1.2.26
+- Formatting
+- Smarty defaults
+- Fix module admin breadcrumb
+- Correction
+- Implement new module version in system module install
+- Unknown: preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated in file /class/file/folder.php line 291
+- Trim() expects a string, null given
+- Changes requested by Geekwright
+- In PHP 8.1, the default error handling is set to throw an exception
+- Fix misplaced paren
+- Review regex
+- Protector unserialize review
+- Corrections after scrutinizer scan
+- Convert comment posting to use Xmf\Request
+- Patching Snoopy for PHP 8
+- Removing deprecated Cookie class
+- Passing null to parameter #1 ($string) of type string is deprecated in file /class/xoopsform/formelement.php line 160
+- Avatar display in misc.php should respect avatar_display
+- Null is not string error in Criteria
+- Null is not string error in XoopsObject
+- Null is not string errors in messaging programs
+- Clear PHP 8.1 error
+- Clear PHP 8.1 errors
+- Fix most encountered errors under PHP8.1
+- Add a 'year' function as Smarty plugin
+- Propagate recent default theme changes to dark and transition
+- Add .tpl extension option for module_index help file #482
+- Trim() expects parameter 1 to be string,
+- Varchar(12) to varchar(32) version
+- Parameter $string of trim() does only accept string,
+- Strpos() returns int|false
+- $tpl_id of type string is incompatible with the type integer expected by parameter $id of XoopsObjectHandler::get()
+- System semvar
+- Protector semvar
+- Profile semver
+- Pm semver
+- Adding the script for updating the database
+- The version was not the one registered in the database but that of xoopversion.php. It is not logical. Now the information is from the database.
+- Cosmetic
+- Update XMF and moduladmin for new version system for modules
+- New version system for modules
+- All modules are using 'id", and this is causing issues in PHP8.1: signatures have to be the same
+- Cleanup pass
+- Mini stats Smarty plugin xoStats
+- The method getCount() does not exist on XoopsObjectHandler (line 182)
+- The method getCount() does not exist on XoopsObjectHandler (line 56)
+- Typo
+- The condition null === $format is always false.
+- Xoops_loadLanguage() accepts only strings
+- Add /** @var \XoopsImageHandler $image_handler */
+- Null to string issue in xoAppUrl
+- Make sure \XoopsModule::$adminmenu is an array
+- Always initialize \XoopsModule::$adminmenu
+- Remove reference to map file
+- Fix duplicate id errors from com_mode and com_order
+- Remove id="not_list[]" from templates
+- Respect method arguments $start and $limit
+- Use string not object
+- Cleanup in \XoopsSecurity::checkBadips()
+- Passing null to parameter of type string
+- PhpDoc change to mixed
+- Add missing \XoopsConfigOptionHandler::getCount() method
+- :getByItemId() uses wrong column info
+- Fix Passing null to parameter ... of type string errors
+- Fix issues with Bad IP list in Protector Center
+- Https://github.com/XOOPS/XoopsCore25/issues/1119
+- Fix return value in deprecated XoopsBlock::store()
+- Fix xoops_getHandler() calls flagged by corrected dockblock
+- Correct docblock for getHandler and getModuleHandler
+- Remove unused composer files from phpmailer directory
+- Fix non-conforming id elements in module menu tabs
+- Revert "adding sorting to default theme"
+- Adding sorting to default theme
+- Add trailing end of line
+- Fix bug issue #1114
+- Less agressive \MyTextSanitizer::makeClickable()
+- Replacing includeq and foreachq
+- Add explicit orientation declaration in XoopsFormElementTray
+- Added transparent images
+- Hack for proper displaying of fom element trays is bootstrap 4 and 5
+- Skip prettified protector log if not supported
+- Delete xcache.php
+- Add link to image of an activated module
+- Add warning message in admin
+- Update theme.tpl
+- HTML Purifier 4.14.0
+- Xoops.css url "/image/"
+- Update xoops.css
+- Undefined constant "next"
+- Smarty v2.6.32
+- Fix doc block
+- Review filter and escape in findusers
+- Copy of branch 'feature/request_findusers' of https://github.com/mambax7/XoopsCore25
+- Request_findusers
+- Add version number to module name in toolbar, similar to what we have in the Default theme
+- Bt4 search for xswatch4
+- Bootstrap V4.6.0 to 4.6.1 for xSwatch4
+- Removing extra "|"
+- Link for 'This Module Admin' after module install
+- The index.php file is deleted and created after a cache delete operation
+- Update lx_rss.tpl
+- Update lexikon_rss.tpl
+- Https
+- PHP8.0 Smarty defaults
+- Double quotes
+- Updated XM module templates
+- Elimination of version_compare to keep the code cleaner.
+- Change mcrypt_create_iv() to random_bytes()
+- Add missing argument
+- Add \XoopsDatabase::isResultSet()
+- Change define in the system module
+- Add dirname in block title
+- Remove Google Swiffy references
+- Update SECURITY.md
+- Create SECURITY.md
+- Display warning if xml extension not available
+- Add default for xo_sys_breadcrumb
+- Add admin.css
+- Replace hardcoded english text in protector stats graph
+- Update theme.tpl
+- Dark and light/unique css customisation files
+- Customize css definitions in css/my_xoops.css
+- Check Bootstrap grid
+- Cosmetic changes in theme.tpl - xswatch4 theme
+- Check for correct object type
+- Ensure variable is defined
+- Force array for groups XoopsMemberHandler::getUserCountByGroupLink()
+- Return of ints in XoopsModelStats::getCount() and getCounts()
+- Fix incorrect variable for GroupMembership object
+- Fix incorrect name for XoopsConfigCategory object variable
+- Ensure $ret is defined
+- Missed file
+- Tablesorter CSS files
+- Tablesorter widgets and blue theme
+- Missed js file
+- Boostrap V4.5.2 to 4.6.0
+- Replace foreachq with foreach in Smarty templates
+- Replace includeq with include in Smarty
+- Updated lang_diff.txt
+- No message
+- Additional global language variables
+- Calendar div needs z-index in order to be shown on highest level
+- Label content should have also id (for 'label_for')
+- Adding defaults for PHP8
+- Dim form inputs
+- Numerous display issues, reverting to default rendered form
+- Forced pixel width wreaks havoc in timezone field display
+- Misplaced {\if}
+- Fix incorrect path names
+- New icon
+- Add xoopsformrendererbootstrap5 to XoopsLoad
+- Create XoopsFormRendererBootstrap5.php
+- Update xoops/xmf v1.2.25
+- Update less, css
+- Remove unused scripts
+- Override templates
+- Missing quotes on title attributes
+- Add id to xoops news panel
+- Add override template for system_users.tpl
+- Remove styleswitch.js
+- Lowercase LESS directory
+- PHP8 newbb template update
+- Remove unused artifacts
+- Retesting revealed fresh fixes
+- Rebuild
+- Rebuild
+- Remove dead code from original hack
+- Tame bright white ui dialogs
+- Help panel readability
+- Better antialiased reload icon
+- Dark admin theme update
+- Fix php8
+- Handle the timezone field properly
+- Do not assign permissions for old messenger fields
+- Exit after sending location header
+- Explicitly set default mysqli_report(MYSQLI_REPORT_OFF)
+- Supply default value for variable
+- Tweak php session cookie handling
+- Update bootstrap and jquery assets
+- Set appropriate options for install session cookie PHP 7.3+
+- Conform name to current interface definition
+- Small patches
+- Changes on testing fresh install on PHP 5.3
+- Updates for session cookie handling in PHP 7.3+
+- Replace cookie storage with session
+- Use xoops_setcookie instead of setcookie
+- Add xoops_setcookie() function
+- Add samesite to javascript document.cookie uses
+- Skip scan if directory is not present
+- Update system_misc_avatars.tpl
+- Bootstrap4 templates from misc.php
+- Update template for xmdoc V1.2 final
+- Update function.block.php
+- Reset
+- Check for $result
+- THEME_FORUM_REPLY
+- Null
+- Default for $xoops_language
+- Bootstrap 4 online templates for xswatch4
+- Darken form entry fields
+- Respect smilies table display column
+- Add uploads/files directory to writable list
+- Some adjustments based on review
+- Prototype admin dark mode theme
+- Delete phantom anonymous entry in online left when user logs in
+- Revert "Fix bug with bloc on-line."
+- Show theme description in Select Theme install dialog
+- Same IP
+- Fix bug with bloc on-line.
+- Remove FILTER_SANITIZE_MAGIC_QUOTES in system_CleanVars()
+- Remove FILTER_SANITIZE_MAGIC_QUOTES in system_CleanVars()
+- New screenshot and thumbnails
+- Add dark mode support to system_siteclosed.tpl override
+- Library updates
+- Short array syntax regressions
+- Update theme.tpl
+- Introduce prefers-color-scheme media queries
+- Add templates to misc.php
+- Now the form is responsive
+- Block 'Waiting Contents' is deprecated
+- Remove redundant index.html files during upgrade
+- Validate directory using index.php instead of index.html
+- Stop check on index.html
+- Change xoops_write_index_file to use index.php
+- Fix pagenav in protector center
+- Cannot use method return in write context error
+- Improve performance of admin users page
+- Cpanel aware smarty compile id's
+- Remove .html
+- Add templates admin system_pagenav.tpl
+- Fix css
+- Add template bt3 for xswatch and xbootstrap
+- Add template bt4 for xswatch4
+- Add template for pageNav
+- Https://github.com/XOOPS/XoopsCore25/issues/986 Comment text is now required
+- Incorrect template specified
+- * fix for version number as string
+- Allow for override of any template in admin themes
+- Update templates for xmcontent 1.5
+- Add default for $xoops_logdump
+- Fix https://github.com/GregMage/xmnews/issues/41
+- Errors using XOOPS_VAR_PATH early in install
+- JQuery 3.6.0
+- Fix composer config platform php
+- Unify XoopsBlock definition
+- Missing array in 2.5.11 upgrade
+- Update Zipper.php
+- Reverse changes
+- Updates
+- Typos
+- Unnecessary semicolon
+- Dynamic methods invocation via '::'
+- Order of modifiers
+- Case mismatch in method call or class usage
+- Remove index.php files
+- Missing index.php files
+- It makes it easier to recognize users by their full name
+- Responsive blocks
+- Updates from testing and review
+- Updates from testing
+- Update changelog
+- Migrate config files to xoops_data/configs on upgrade
+- Install config files from .dist.php files
+- Look for config files in xoops_data/configs/captcha
+- Look for config files in xoops_data/configs/textsanitizer
+- Add define for error in installing config files
+- Create .dist.php textsanitizer config file versions
+- Fix naming of .dist.php files
+- De-HTMLize comments
+- Create xoopsconfig.php.dist
+- Create .dist versions of config files
+- PHP 8 fix for issue discovered in testing
+- Follow standard with index.html to index.php changes
+- Extra XOOPS Links in Admin (Themes and Modules)
+- Change a few remaining index.html to index.php
+- Now the admin menu only displays useful links:
+- Fix failing updates to banner table
+- Fix a few template errors
+- Wrong default for debugLevel configuration
+- Make $redirect_message available in system_siteclosed.tpl
+- Add sort on step_order, fix form
+- Protector config cache for htmlpurifier written to xoops_lib
+- Standardize user.php functions
+- Bad form in profile_userinfo.tpl
+- Updated docs/lang_diff.txt
+- Reversing PhpDoc in image.php
+- Reversing PhpDoc
+- Reverse self()
+- Reverse [] in list
+- Reverse [] in list
+- Scrutinizer2
+- PhpDoc
+- Recognize error return from db->query()
+- Update xmf
+- Add core.class.template.new event
+- Add core.include.common.auth.success event
+- Library refresh
+- Remove phpthumb library
+- Simplify load of modinfo
+- Fix unclosed comment
+- Add {X_SITEURL} and {X_YEAR} to site closed page
+- Require fileinfo PHP extension during install
+- Update system_images.html
+- Update system_images.tpl
+- Mark deleted PM as read
+- NewbbPHP8_xbootstrap
+- Fix issues in DHTMLTextArea support
+- Responsive xswatch4
+- Update config.php
+- Update lang
+- Add {X_NAME} tag for mailusers
+- Diff for 906 update
+- Bug with captcha
+- Check if array
+- Update Lang_diff
+- Define optimization
+- Add description for register form (profile)
+- Add description for register form (xoops)
+- Add alert bt3 and bt4
+- Defaults
+- Updates
+- Lexikon
+- Update htdocs/themes/xbootstrap/modules/system/blocks/system_block_siteinfo.tpl
+- Update htdocs/themes/xswatch4/modules/publisher/blocks/publisher_items_spot.tpl
+- Update htdocs/themes/xswatch/modules/publisher/publisher_footer.tpl
+- Update htdocs/themes/xswatch4/modules/pm/pm_readpmsg.tpl
+- Update htdocs/themes/xswatch4/modules/publisher/blocks/publisher_search_block.tpl
+- Update htdocs/themes/xswatch4/modules/publisher/publisher_footer.tpl
+- Update htdocs/themes/xswatch4/modules/system/system_comment.tpl
+- Update htdocs/themes/xswatch4/modules/publisher/publisher_item.tpl
+- Update htdocs/themes/xbootstrap/modules/publisher/blocks/publisher_search_block.tpl
+- Update htdocs/modules/system/themes/default/xotpl/xo_globalnav.tpl
+- Update htdocs/modules/system/templates/system_block_dummy.tpl
+- Update htdocs/modules/system/templates/admin/system_index.tpl
+- Update htdocs/modules/system/templates/admin/system_index.html
+- Updates
+- Https
+- Update main.php
+- Countable
+- Php8 xmdoc
+- New template
+- Php8
+- Oubli
+- Add new templates
+- Update php8
+- Update xmnews templates for php8
+- Add PHP8 defaults in templates
+- Update preferences.php
+- Class css for captcha text
+- Update for using index.php
+- Clean up image manager display
+- Fix system breadcrumbs
+- Restore xoops_data/protector directory
+- Add default for undefined template variables
+- Restore some visual order in admin breadcrumb bar
+- Quiet lightBox error message
+- PHP 8 issue
+- Malformed constant __MINWIDTHIMAGEERROR
+- Restore missing xoops_data/caches direcories
+- Exclude index.php in preload
+- Replacing index.html with index.php
+- Revert "replacing index.html with index.php"
+- Short array push syntax on a string
+- Replacing index.html with index.php
+- Add author info
+- Customized Smarty debug.tpl
+- Add map file to quiet Chrome error
+- Fix errors in user avatar templates
+- Remove debugging code
+- Update xswatch4 to bootswatch 4.5.2
+- Template fixes user and profile for php8
+- Fix template errors on php8
+- Use integer for XoopsFormRadioYN value
+- Remove debug info
+- Magic __wakeup() method must be public
+- Fix errors seen in PHP 8 in pm module templates
+- Library updates for XMF 1.2.20
+- Add all selected users in XoopsFormSelectUser
+- Resolve addition errors in system admin templates
+- Resolve errors in default admin theme
+- Remove __autoload() from PHPMailer
+- Resolve error in Frameworks moduleadmin
+- Resolve errors in transition theme templates
+- Resolve errors in system module templates
+- Resolve errors in install
+- Case mismatch
+- Update to tablesorter-2.31.3
+- JQuery Form 4.3
+- PHPMailer 5.2.28
+- Changelog updates
+- HTML Purifier 4.13.0
+- Latest changes from https://github.com/JamesHeinrich/phpThumb
+- Https://github.com/smarty-php/smarty/pull/544
+- Upstream patch for dropdown text contrast issue
+- Patch a few issues when using PHP 8
+- Restore/Add copyright meta tag to Bootstrap themes
+- Add {X_YEAR} macro in 'footer' and 'meta_copyright' on install
+- Add macro substitutions for {X_SITEURL} and {X_YEAR}
+- Update help
+- Return proper null value for integer columns
+- Update user.php
+- Avertissement: count(): Parameter must be an array or an object that implements Countable dans le fichier /search.php
+- Add options text editing to profile field edit
+- Modal Comment Options
+- Match *box icons sizes in pm_viewpmsg.tpl
+- Incorrect responsive behavior in renderThemeForm
+- Eliminate smarty <{php}> tag use
+- Template cleanups
+- Restore confirm appearance in admin
+- Comment template tweaks
+- Expose template for use by caller
+- Fix default
+- Remove light and dark css sets
+- Rename flaty to flatly
+- Do not depend on default shortcut icon
+- Adjust templates which are not wrapped by theme.tpl
+- Add tpl/xswatchCss.tpl and document use
+- Add themePath variable to xoops_header()
+- Smarty plugin xoUserInfo
+- Avatar cleanup
+- Remove smarty php tags
+- Undo inadvertent class change
+- Bootstrap-Bootswatch-4.5.0
+- Implement pm_pmlite.tpl
+- Modify to match existing style
+- Implement Xmf\Request
+- Restore pm_pmlite.tpl
+- New modern templates for PM
+- Template patches for Newbb 5.0 Final
+- //github.com/XOOPS/XoopsCore25/issues/837
+- Security update jquery 3.5.1
+- Xmcontact
+- Add xmdocmanager
+- Update xmdoc
+- Update_xmdocs
+- Update xmnews
+- Update to official tagged phpthumb 1.7.15
+- Admin user sync
+- Fix Profile Index Template
+- Convert to English
+- PhpThumb 1.7.15-202002130926
+- Some fix
+- Cosmetic bt4 modification
+- Xmdoc remove truncatHtml
+- Update xmsocial
+- Last update xmnews
+- Revert "Sourcegraph"
+- Sourcegraph
+- Match other module templates in xswatch4
+- Add meaningful default page
+- Js security update bootstrap 3.4.1
+- Error when no modules installed
+- Update xmdoc
+- Update xmcontact
+- Update xmnews
+- Update style.css
+- Update README.md
+- Cloning of all xswatch derivatives
+- ExtCal updates
+- Fix docblock \XoopsNotificationHandler::triggerEvent()
+- The message as an error was annoying  :)
+- Remove unreferenced templates
+- Suggest XoopsHttpGet in deprecation notice
+- Add check for curl_init failing
+- Deprecate the Snoopy class
+- Use XoopsHttpGet to fetch rss feeds
+- Add XoopsHttpGet
+- Add edit btn for xmcontent
+- Allways schow cat xmdoc
+- Optimisation xmnews
+- Update tpl for bt4 and fix error author in block
+- Tweak feeds used in XOOPS News in admin.php
+- Https://github.com/XOOPS/XoopsCore25/issues/783
+- Use mixed case constants in DHTML editor controls
+- Add missing "dropdown-item" class on list items
+- New clean favicon.ico
+- Fix NEWBB_NOTOPIC error
+- Update xmdoc and xmnews
+- Add xmsocial bt4
+- Select category is alway display
+- Add options
+- Update bt4 (blocs)
+- Version 2.5.11-Beta1 prep
+- Tweaks to xswatch templates
+- Tweaks to xbootstrap templates
+- Libraries update
+- Add xmsocial rating for xmnews bt4
+- Mv xswatch to new home
+- Remove unneeded important
+- Dark mode tweaks
+- Documentation review
+- Tweaking tpl's for awesome xmnews
+- Match breadcrumb style
+- Fix btn-default
+- Publisher table cleanup
+- Notification cleanup
+- PM cleanup
+- Adjust image display
+- Remove unused assets
+- Readme and images
+- Fix publisher slider for multiple images
+- Move cookie consent to separate template
+- Add vertical slide option for slider
+- Update
+- Update tag templates
+- Droping news and extgallery templates
+- Revert to previous version
+- Cleanup pagnav and assorted php errors
+- Collection templates
+- Disabled link
+- Form-control-sm
+- Modification breadcrumb
+- Fix image crop in album image
+- Fix untranslated prompt
+- As requested
+- Add wggallery
+- Tweak jumbotron
+- Cleanup pass on extcal templates
+- Replace foreachq with foreach
+- Restore intended configuration for navbar
+- Fix typo
+- Publisher template cleanup
+- Button and select cleanup
+- Adding defines
+- Add classes for media object image sizing
+- Minor layout adjustment
+- Semantic buttons
+- Minor layout adjustments
+- Remove extra # in bgcolor
+- Add event and location templates
+- Add .nav-item and directly use constants
+- Add direct navigation to debug settings
+- Incorrect Breadcrumbs
+- Handle Activate Banners? = No
+- Disable slider
+- Update cookie consent js
+- Update main theme.tpl
+- Minor template updates
+- Rework slider to use bootstrap v4.4 carousel
+- Updating tdmdownloads templates
+- Error if nothome is not defined
+- Update obituaries templates
+- Add xmcontact bt4
+- Update index
+- Main contact form
+- Delete old template unrelated to the module
+- Responsive behavior in subforum list
+- Fix onhashchange behavior
+- Standardize on badge-pill
+- Rework xoopsfaq templates
+- Adjust margins in footer blocks
+- Refine inboxAlert
+- Converting publisher templates
+- PM Alert experiment
+- Style jumpbox
+- Update js-cookie to v2.1.2
+- Match default version
+- Fix duplicate element ids
+- Reworking newbb templates
+- Tweak theme select block
+- Fix stream of error messages
+- Newbb templates
+- Misaligned Home menu item
+- Tweak responsive layout
+- Add img-fluid to logo
+- Update templates
+- Xmdoc
+- Add xmnews
+- Update userform
+- Match related views with btn-info
+- Add system_confirm.tpl
+- Change redirect with alert-primary boostrap
+- Profile bt4
+- Add visible message alert to navbar
+- Update to bootstrap v4
+- Remove includeq
+- Update visible
+- Bootstrap 4
+- Essais
+- Best for responsive
+- Xmcontent
+- WIP bootstrap v4.4.1 conversion
+- Initial commit
+- Update class docblock
+- Remove locale specific date format for calendar.js
+- Typo
+- Update Help page for blocks admin
+- Allow comment instead of blank title
+- Don't backtick a function call
+- Do not load jquery.js if already loaded
+- Escaping issue
+- Remove dead list type
+- Fix ProtectorMysqlDatabase::query() return types
+- Type fixes in XoopsMySQLDatabase
+- Include global.php in template.php (PHP 7.4 complained about missing _LANGCODE and _CHARSET)
+- Add system_confirm.tpl to xswatch
+- Use smarty in xoops_confirm()
+- Skip nl2Br() if html detected in MyTextSanitizer::displayTarea()
+- Workaround for Bootstrap4 button classes
+- Add value attribute to rendered button
+- Remove debug statement
+- Refresh inbox count cache when using pm programs
+- Smooth some rough edges in Bootstrap v4 support
+- Get description for edit
+- Add qmail as valid mailmethod
+- Add qmail as valid mailmethod
+- XoopsMultiMailer should call parent::__construct()
+- Remove broken caching
+- Handle special case of admin themes in checks
+- Get 'sel' vars from GET explicitly
+- Attempt graceful failure on missing theme
+- Library updates
+- Add docs and example of proxy_env
+- Silence magic quotes
+- Silence deprecation notice
+- Identify XOOPS patches
+- Patch curly array access in phpthumb
+- Simplify tooltips
+- Replace glyphicon based controls with font-awesome
+- Phpmailer to 5.2.27
+- Fix the errors related to this modification https://github.com/XOOPS/XoopsCore25/pull/714
+- Filter input
+- Add smarty "xoops_modulepage"
+- HTML Purifier 4.12
+- Fix https://github.com/XOOPS/XoopsCore25/issues/713
+- Move xswatch templates to NewBB V5
+- Incorrect tooltip in image manager category list
+- Reset Typography Controls when focus lost
+- Fix https://github.com/XOOPS/XoopsCore25/issues/704
+- Use cleaned input
+- Remove zetadigme admin theme
+- Fix issue with image_display and permissions
+- Handle negative ini sizes
+- Fix attribution
+- Remove text style in tooltips
+- Escape tooltip output
+- System_CleanVars is deprecated since XOOPS 2.5.11
+- Delete system_CleanVars users
+- Delete system_CleanVars tplsets
+- Delete system_CleanVars preferences
+- Delete system_CleanVars modulesadmin
+- Delete system_CleanVars maintenance
+- Delete system_CleanVars mailusers
+- Delete system_CleanVars groups
+- Delete system_CleanVars comments
+- Delete system_CleanVars blocksadmin
+- Banners admin Securing forms
+- Banners admin Securing forms
+- Banners admin Securing forms
+- Code optimization (image manager)
+- Vulnerability with image manager (admin) CVE-2019-16683 and CVE-2019-16684
+- Fixed #695 issue with synchronize in admin->users
+- 2.5.11 Alpha cycle
+- 2.5.11-Beta1 version
+- Templates missing apostrophes
+- Removed uneeded ucfirst
+- Simplify code caught in curly bracket array check
+- Fix trying to access array offset on value of type null
+- Remove array access with curly brackets
+- Htmlpurifier-4.11.0
+- Update admin.php
+- Update xoopsload.php
+- Create XoopsFormRendererBootstrap4.php
+- JQuery 3.4.1
+- Fix https://github.com/XOOPS/XoopsCore25/issues/686
+- Add noopener rel attribute to external links in TextSanitizer
+- Fix upgrade error under MySQL in ANSI mode
+- Fix install error under MySQL in ANSI mode
+- Implement Xmf\Request for input
+- Unneeded by reference
+- Unneeded by reference
+- Deprecate \XoopsObject::setFormVars()
+- Fix date
+- Prep for 2.5.10 final
+- Update changelogs for RC
+- XMF 1.2.17
+- Non-canonical order
+- Typo
+- :loadConfig
+- GetAll
+- [ImgBot] Optimize images
+- Index.html files
+- Update gitbook links
+- ModuleAdmin Footer Link
+- Typo
+- Changelog and lang_diff updates
+- Update changelog
+- Add notes on SELinux and MySQL8
+- Module version bumps
+- Minor tweaks and corrections
+- Updating the protector changelog
+- Update lang_diff.txt
+- Gif version of logo.png
+- Increase resolution
+- Deny direct access to libraries
+- Remove unwanted space in links
+- The prefix setting is now in secure.php
+- Add strtolower()
+- Missing space
+- Workaround for new Criteria(1,1)
+- Hide ICQ, AIM, YIM, MSNM fields on new installs
+- Library updates
+- Release prep for 2.5.10 BETA
+- Check for variable
+- Remove unneeded mt_srand() calls
+- Add warning for old PHP versions
+- Add getFileListByExtension() method
+- [ImgBot] Optimize images
+- Recognize jpeg extension in getImgListAsArray()
+- Update form.php
+- Minor fixes
+- Minor fixes
+- Fineuploader review
+- Tweak notifications template
+- Cycle values="odd,even"
+- Update info
+- Update uploader.php
+- NewBB tpl array check
+- Revert iconv requirement
+- Update class/libraries
+- Remove recaptcha
+- Tweak comment templates in xswatch
+- Ensure default collation is presented by default
+- Add backtick quote to criteria column name
+- Quote reserved word `rank`
+- PhpThumb 1.7.15-201810050741
+- Typo fetchRow
+- Compile less
+- Tablesorter 1.31.0
+- Return to the div
+- Fix https://github.com/XOOPS/XoopsCore25/issues/600
+- Changes css
+- HtmlSpecialChars
+- ENT_QUOTES
+- Update to XMF v1.2.25
+- Catch up changelogs
+- Update uploader.php
+- Update uploader.php
+- Add PHP checks
+- Update scrutinizer config
+- Always redirect to user.php on no permission
+- Protector vs. FineUploader Round 2
+- Update README.md
+- Phpstorm
+- Update name spelling CriteriaElement
+- Sync with .tpl changes
+- Pass JWT for ajaxfineupload in post, not header
+- Properly initialize $exportString
+- Library Refresh
+- Installer updates for 2.5.10
+- Upgrade for 2.5.10
+- PhpThumb 1.7.15-201802181529
+- JQuery & Plugins updates
+- HTML Purifier 4.10.0
+- Use Request to access $_SERVER variable
+- Add Smarty modifier truncateHtml
+- Phpmailer 5.2.26
+- Another hard coded http: to use XOOPS_PROT for URLs
+- Module version in Admin toolbar
+- Reverting
+- Assignment in Condition
+- Change hard coded http: to use XOOPS_PROT for URLs
+- Move protector data to xoops_data
+- Missing space
+- Expose xoTheme and xoopsTpl for theme_autorun.php
+- Use standard xoopsUser check
+- Error in error handling
+- Don't show post comment button unless you can post
+- Fix XOOPS truncate plugin
+- Fix uninitialized variable
+- Add mini-trace to addDeprecated()
+- Not needed comma
+- Consistency
+- Consistency
+- Typo
+- Update image.php
+- UTF-8 ready truncate for Smarty
+- UTF-8 ready truncate for Smarty
+- Fix purgeCookies()
+- Assign by ref error
+- Assignment not comparison
+- PHP 7.1+ non-well formed number error
+- Visual fixes for protector overview
+- Is_set
+- Use semver rules to check min_xoops
+- Use semver rules to check min_xoops
+- Update changelog for 3.60
+- Adding admin/stats.php
+- Tweak some diagnostics in stopforumspam calls
+- Library Updates
+- Add TinyMCE 3.5.12
+- Move MAX_FILE_SIZE element before file element
+- Revert changelog
+- TinyMCE 3.5.12
+- Smarty 2.6.31
+- Array check
+- Array check (PHP 5.7.2
+- ModuleAdmin stylesheet inclusion
+- Escaping issues
+- Updates to *userform.tpl
+- Release Prep XOOPS 2.5.9
+- Release Prep RC3
+- Update Xmf and other libraries
+- Adding paragonie/random_compat
+- Removing ircmaxell/random-lib and security-lib
+- Change iconv requirement
+- Sanitize Mime-Type
+- External URL filtering
+- Fix error with strong tag
+- Cleanup generated archives
+- Changelog and version update
+- Fixing issue in July 04 commits
+- Replace system templates .html with .tpl
+- Added missing tooltip.js
+- HTML Purifier is 4.9.3
+- Set "transition" as default gui theme
+- Fix vertical alignment of elements inside table
+- Add id to help system table
+- Updating styles for admin help section
+- Add missing arguments
+- Remove first time redirect
+- Handle errors accessing site-closed template
+- Provide default value
+- Theme template search order
+- RC1 Prep
+- Deprecate system module Cookie class
+- Fix botched assignment
+- Freshen Links
+- Fix docblock
+- Error in email forward
+- Escape filename
+- Validate file name
+- By ref error
+- Add nonce
+- Update to Xmf 1.2.9
+- Replace .text-muted with .help-block
+- Add XoopsFormElementTray name for WCAG 2.0
+- Only variables should be assigned by reference
+- Assets/images
+- Return integer for XOBJ_DTYPE_INT
+- Missing file update in XMF
+- Fix broken license_url in modules
+- Upstream library updates
+- Serialize before escaping
+- Add simple btn classes
+- Remove stale links
+- Library updates
+- Error by ref in class userutility.php (add user)
+- Newbb bootstrap templates
+- Upstream library updates
+- XBootstrap enable headhesive and submenu demo
+- Release prep Beta3
+- By ref errors
+- Minor error noted in testing
+- Sync xswatch with recent bootstrap changes
+- Sync xbootstrap with Angelo's version
+- Published and Updated Dates #452
+- Add group defines to rewrite data
+- Change to kint-php/kint
+- Updates from upstream
+- JQuery 3.2.1
+- Remove unused define
+- Standardize usage of usercookie
+- Remove store name in cookie for a year
+- Updates for PayPal changes
+- Clear caches on module updates
+- Use XOOPS_GROUP_* defines
+- Include once
+- Typo
+- Guard against external loading
+- Typo
+- Update with shareaholic instructions
+- Clear data-app-id in shareaholic-canvas
+- Update to current API conventions
+- Comment bar missing hidden elements
+- More visibility for added user
+- Doc update
+- Undefined variable in some paths
+- Restore array types
+- Changelog updates
+- Fix #421
+- Handle non-array, set sane defaults
+- Fix issue #410 for profile module: select fields not showing.
+- Normalize paths
+- Handle no theme case
+- Consistent user_avatar on account creation
+- Remove redundant script tags
+- Add user issue
+- Xmf update
+- Fix error link in search.php
+- Fix and standardize exception handling
+- Upgrade and install tweaks
+- Library Updates
+- Match jGrowl to theme in xswatch
+- Add user button
+- Add new user button
+- Cap non-admin multi-file uploads
+- Permit higher traffic for multi-file uploads
+- Missing quotations
+- Fix bug with button
+- Lock text and code on instantiation
+- Issues 381 & 382
+- Change log and version
+- Fix short tag error
+- Bumping module versions
+- Update themes
+- README, remove debug code
+- Refactor and new style
+- Arg is ignored, but already set
+- Initial cleanup
+- Hide links in module install log
+- Add missing .noininstall
+- Typo
+- Credits
+- Cleanup
+- Recognize error condition
+- Update bootstrap.min.css
+- Mobile tweak
+- Cleanup details
+- Assets folder
+- First pass
+- Smarty xoInboxCount plugin enhancement
+- Remove the old filemanager from extras
+- Add lexikon templates from bleek
+- Add rendered form to XoopsForm::assign()
+- Username and avatar in userblock
+- Update textsanitizer Wiki imagery
+- Reset actkey on activation
+- Secure flag on cookies
+- Use SSL by default for recaptcha
+- Define corrections into xBootstrap for XoopsTube module
+- Update system_comments.html
+- Fix error by ref in main.php (comments) and add a link to display comment
+- Update imagemanager
+- Change log
+- Rebuild libraries
+- Recommend Intl extension
+- Suppress old messenger field in profile
+- Method return value in write context
+- Debug option for fine uploader
+- New Additions
+- New Additions
+- Changelog updates
+- Add cookie domain to install
+- Issue with subject icons
+- Text sanitizer cleanup
+- Add fineupload for images (admin)
+- Fix template name
+- Update ajaxfineupload.php
+- Add fineupload for avatar
+- Add css file for fineupload
+- Add new templates for fineupload
+- Revise xBootstrap pm templates
+- Add some language support for the fine-uploader
+- Turn off retry for bad mime type or extension
+- Remove unneeded code
+- Refactor
+- Add check mimetype. does not work
+- Finalise multi images
+- Change name and mimetype
+- Update endpoint.php
+- Unset folder fine-uploader in uploads
+- Change tpl
+- Update fine-uploader
+- Tweaks for issues
+- Add endpoint
+- Add uploads files
+- Changing the size of the window
+- Add fine-uploader in imagemanager
+- Add fine-uploader to Framworks
+- Error in class management
+- Reverting
+- Change default to use custom session
+- Undefined Methods
+- Undefined constant
+- Overridden method compatibility
+- RenderImageNav() to renderNav(4)
+- TestData option
+- Revert "sync"
+- Naming conventions
+- Unnecessary label
+- Missing semicolon
+- Access modifiers shall be defined
+- Case mismatch
+- Sync
+- Html5 style
+- Typo fix
+- Select user buttons
+- Protector tweaks
+- By reference error
+- Add public suffix list support
+- Cleanups
+- HTML Purifier 4.8.0
+- HTML Purifier 4.8.0
+- Add cast for version in XoopsModule
+- Error from protector in PHP 7.1
+- Profile updates
+- Updates
+- Theme and Info block tweaks
+- Remove @version
+- File header updates
+- Add bootstrap compatible template
+- Supress zero post users
+- Replacement subject icons
+- Add missed templates
+- Allow 128x128 avatars by default
+- Visual consistency tweaks
+- Add system_popup_header.tpl
+- Add XOOPS\base-requires25 package
+- Add a trigger error if you use makeSelBox().
+- Removing graphic images with english text
+- Do not include xoops.css on redirect
+- Use XoopsFormSelect in XoopsObjectTree
+- Add template for comment bar
+- Value display in checkbox and radio elements
+- Allow nested trays to work as expected
+- Cleanup pass on bootstrap form renderer
+- Hidden form issue
+- Visual issue in ModuleAdmin::renderIndex()
+- Fix installer notices
+- Remove "legacy" admin theme
+- Add indication on cloned blocks
+- Block admin select color
+- Image folder update
+- Image folder update
+- Add template for search
+- Fix bug with checkbox in XoopsFormRendererLegacy.php
+- Add themed form rendering to RendererInterface
+- Typography dhtml editor tweaks for bootstrap
+- Adapt to XoopsFormRenderer
+- Adapt to XoopsFormRenderer
+- Adapt to XoopsFormRenderer
+- Add theme_autorun.php support
+- Introduce XoopsFormRenderer
+- Add Font-Awesome
+- Bug in admin
+- Improved code to improve display (formelementtray)
+- Clean code
+- Bootstrap formelementtray.php
+- Bootstrap formtextdateselect
+- Bootstrap formtextarea
+- Bootstrap formtext
+- Bootstrap formselect
+- Bootstrap formradio
+- Bootstrap formpassword
+- Bootstrap formlabel
+- Bootstrap formfile
+- Bootstrap formdhtmltextarea
+- Bootstrap formcolorpicker
+- Bootstrap formcheckbox
+- Update theme.php
+- Bootstrap formdhtmltextarea
+- Bootstrap formbutton and formbuttontray
+- Add $GLOBALS['xoopsConfig']['bootstrap']
+- Omission error by ref
+- Fix error by ref in tplsets
+- Upstream Update
+- Update templates
+- Error in userinfo.php
+- Fixed bug banner in admin
+- Add .csv mimetypes
+- Upstream Update
+- Keep consistent use of $error variable
+- Upstream Library Updates
+- Remove glob call in \SystemMaintenance::CleanCache
+- Upstream Updates
+- New Admin Theme - Transition
+- Fix merge error in upgrade/index.php
+- Session IP address issues in upgrade
+- Login over IPV6 fails during upgrade
+- JQuery3.1.1, jQueryUI 1.12.1
+- BC Patch for XoopsObjectTree
+- Typos
+- Handle possible PHP 7.1 session ids
+- Rework curl code
+- Change recaptcha_2 to recaptcha2 in comment
+- Removal array() in the triggerEvent() arguments
+- Add Preload for behavior code
+- Revert to Google supplied reCAPTCHA Library for PHP - v1.11
+- Captcha cosmetics
+- PHP 5.3 regression
+- Drop test file
+- XoopsCaptcha should have protected __construct()
+- PSR2 update
+- UTF-8 conversion
+- Add trigger_error("recaptcha is outdated , use recaptcha_2 in \class\captcha\config.php", E_USER_WARNING);
+- Add recaptcha_2 in config.php
+- Add test_xoopscaptcha.php. It's just for test.
+- Add recaptcha 2
+- Replace xoops_load(captcha') with xoops_load('xoopscaptcha');
+- Add xoopsifyIt banner
+- New Protector Filters
+- Conditional search box in xbootstrap, fix typo
+- Add xoops_search assign
+- By reference error
+- Update formdhtmltextarea.js
+- Update formdhtmltextarea_preview.php
+- Fix bug XoopsFormDhtmlTextArea preview with UTF-8
+- Update readme.txt
+- Safe type comparison, other cleanup
+- Conflict resolved merge of branch 'feature/Globals_xoopsOption' of https://github.com/mambax7/XoopsCore25
+- Type annotation in PhpStorm
+- Callable parameter usage violates definition
+- Reference mismatch
+- Fix bug with theme.html
+- Add $theme_set_allowed = false in XoopsFormSelectTheme
+- Install configuration options
+- Smarty v2.6.30
+- Update system_userform.html
+- PhpThumb to 1.7.14-201608101311
+- Shift toward HTML5
+- Add curl to recommended extensions
+- Localized support site issue
+- Bad links in admin theme localsupport
+- Turn off remember me by default
+- Compatibility in XoopsForm with php4
+- Small issue with symlinks
+- Add $xoops_startpage
+- Use $xoops_page
+- Add $xoops_page
+- Reference mismatch
+- Name update
+- Fix lightbox image sizing
+- JQueryUI theme update
+- Adjust avatars display
+- JQuery UI to 1.12.0
+- Update mimetypes.inc.php
+- Update to XMF 1.1.3
+- Check for existance of language calendar.php file and if
+- Reset and reapply corrected fix
+- Squashed commit of the following:
+- PHP min to 5.3.9
+- Update XMF to v1.1.2
+- Bootstrap 3.7
+- JQuery 3.1
+- Updating version to 2.5.9 and the changelog
+- Highlight Update System Module in upgrade
+- Changing icons for consistency
+- HTML5 syntax
+- Move to HTML5 syntax
+- XoopsFormDateTime - time only option
+- Bug in ProfileProfileHandler::get()
+- Comparison fix
+- PhpThumb 1.7.14-201607141354
+- Tweaks
+- Update style.css
+- Update theme.tpl
+- Add files via upload
+- Update rightBlock.tpl
+- Update leftBlock.tpl
+- Update style.css
+- Xos_kernel_Xoops2 reference issues
+- XoopsObjectTree issues
+- Make clean exit
+- Reference issues
+- Typo
+- Removing jquery-1.10.2
+- JQueryForm 3.51
+- Owl.carousel 1.3.3
+- Tablesorter 2.26.6
+- Masonry 4.1
+- Remove jgrowl.map link
+- Jgrowl.css
+- Misc fixes
+- XMF to v1.1.0
+- Update system_siteclosed for xbootstrap
+- Remove old file
+- JGrowl update
+- //github.com/XOOPS/XoopsCore25/issues/140
+- Correct help/module_index in system
+- Correct protector connection check
+- Missed files
+- Report error on database connection
+- Update help.tpl
+- Missing language constants
+- Fix Bug #141 for smilies
+- Little error
+- Fix Bug #141 for userrank
+- Improved upload class
+- Improved upload class
+- Fix Bug #141 for avatar
+- Docblock fix for getHandler functions
+- Reference mismatch, cosmetics, .tpl
+- Fix occasional issues using xoops_loadLanguage('locale')
+- Fix multiple issues in image.php
+- Add a table property to handlers
+- Backport Smarty securityToken plugin
+- Part 3
+- Part 2
+- Eliminate notice "Only variables should be assigned by reference...."
+- Reference mismatch
+- Changelog update
+- Update makedata.php
+- Bug in PHP < 5.5
+- Update change log
+- Update xmf to version 1.0.2
+- Change set charset behavior for mysqli
+- Replace <br /> with <br>
+- Icons for Edit, Delete, Download (bleekk)
+- Doc updates
+- Assign by reference issues
+- Streamline setup for publisher with xBootstrap
+- PHP4 named constructor shim
+- Tabs 1.2.7
+- Release prep
+- Documentation fix
+- Fix issue if $xoopsModule is set to false
+- JQuery 1.12.4
+- Tweak to work correctly in 'default' theme
+- //github.com/XOOPS/XoopsCore25/issues/102
+- Fix XoopsModelJoint::getCountsByLink keyName_link bug
+- Fixes issue if id column keyName is common to both tables
+- Changelog update
+- Extra banners
+- SWF banners to HTML5
+- JQuery 1.12.3
+- Restore missing help
+- Module update breadcrumb
+- Making  "strong" tag visible in Admin
+- Update main.php
+- Added files via upload
+- Move jGrowl button back to right corner
+- Revert change of .html to .tpl
+- Added codify xoops_session
+- Release prep for RC3
+- Two small fixes
+- Add wideimage to library
+- Point module source links to GitHub
+- Make mb_* call conditional on function exists
+- Update Snoopy to 1.2.5
+- Updating comments
+- Missed bad constructor
+- Unacceptable curl options
+- Remove pointless PHP4 style constructors
+- PhpThumb, jGrowl update
+- Sync with XMF 1.0.1
+- Revert vendor changes
+- Removing @version
+- Removing SVN versioning II
+- Removing SVN versioning
+- Update Libraries
+- Documentation review and link checks
+- Fix issue when posix functions not available
+- Update installer configuration file save
+- Assign by ref issue
+- Change bug and code links in admin
+- Remove HTTP_RAW_POST_DATA use
+- Fixing constructors in phpthumb
+- Add comment for future reference
+- PHP7
+- AddNavigation(basename(__FILE__))
+- Small fixes
+- Improve security by saving after 2nd registration step
+- Updating jQuery to 1.12.2
+- Small fixes
+- Make permission op sticky
+- Replace getAll() in ProfileVisibilityHandler
+- Fix issues noticed in review
+- Merging review changes and conflict resolutions for PR #40
+- Not respecting $force
+- Revert some changes which just complicated things
+- Revert changes to Smarty
+- Revert changes to XMF
+- Unnecessary Double Quotes, unnecessary Parentheses
+- Deprecating some questionable stuff
+- Deprecating ArtObject and ArtObjectHandler
+- Minor cleanup in installer
+- Remove mysql v4 checks
+- Updated template
+- Add missing files
+- Version bump
+- Remove a couple of database setup defaults
+- Small fixes
+- Minor verbage change in installer
+- Underscoring this issue
+- Fix bad constructor call
+- Clean up some stray object assign by reference
+- Add missing scripts
+- Compatibility shim for XoopsObject
+- Smarty patch
+- Review of mysqli calls
+- Fix min_php specifications
+- Return false on end of data
+- Update change log and version
+- Update copyright date
+- Update copyright date
+- Update copyright date
+- Update copyright date
+- Update copyright date
+- Update to XMF RC2
+- Update to XMF RC1
+- Making CONTRIBUTING.md generic
+- Add CONTRIBUTING.md
+- Add Scrutinizer in README.md
+- Remove dead code
+- Error on upgrade check
+- Add needed classes
+- Release Prep
+- Remove execute permissions - chmod -x all files
+- Update Xmf and some fixes
+- Restore Smarty to vendor version 2.6.28
+- Fix missing paren
+- Fix password verify calls
+- Update password hash in profile module
+- IPv6 aware changes
+- Small fix
+- Inheritance issues
+- Session IPv6
+- Ignore generated keys
+- By-reference cleanups
+- IPv6 aware for protector and online handling
+- Update XMF
+- Patch from zyspec
+- Static, object references
+- Cosmetics
+- PHPMailer 5.2.14
+- Cosmetics
+- Fixes for fixes
+- More assign by reference issues
+- Re-enable strict errors
+- Cleanup
+- Review of kernel classes
+- Install rename
+- Fix some type checking issues
+- Restore the .html templates in system module
+- Remove eregi() uses
+- XMF and other supporting libraries
+- Password updates
+- Cosmetics
+- Cosmetics
+- Small fixes
+- Eliminate reference operators
+- Better type-safe comparison
+- Update phpThumb
+- Cosmetics
+- Better type-safe comparison
+- Update phpThumb
+- Cosmetics
+- License link update
+- Upgrade Pass
+- Version adjustment
+- Cosmetics
+- Eliminate PHP 4 style constructor
+- Remove debug code
+- Add token to users page
+- Cosmetics
+- Updating changelog.250.txt
+- Correct issue with FormSelectUser
+- Youtube handling enhancements suggested by xd9527
+- A few fixes to install
+- Ignore some generated files
+- Added image sort order in TinyMCE plugin
+- Line ending issues
+- Enabling both theme.tpl and theme.html
+- PSR CamelCase changes
+- Changes to enable updates in ModuleInstaller
+- Bootstrap 3.3.6
+- Updates
+- HTML Purifier 4.7.0
+- HTML Purifier 4.7.0
+- Small cleanups
+- Template updates
+- Reference mismatches
+- Sync with SVN 13166
+- Sync with SVN 13166
+- Changed minimum image sizes in Image Manager
+- Clean-up
+- PHPMailer 5.2.13
+- Name change
+- Added static
+- Invalid argument supplied for foreach
+- PhpThumb 1.7.14-201507071049
+- Switch from .html to .tpl for templates
+- .tpl extension for Help
+- Formatting
+- Formatting
+- Formatting
+- Add salt
+- Update README.md
+- Update README.md
+- Update
+- Logical operators
+- Logical operators
+- Remove exit()
+- Cleanup
+- Updates
+- Add option to set height of Themes block
+- Moved "count($tagsArray)" and "count($attrArray)" outside of FOR loop
+- Added .tpl option for module Help files
+- Adding "strong { font-weight: bold; }" to reset.css
+- JGrowl 1.4.3
+- TCPDF 6.2.11
+- New language define _AM_SYSTEM_USERS_ACTIVATE
+- XOOPS Theme Complexity - Final Release
+- XOOPS Theme Complexity - Final Release
+- XOOPS Theme Complexity - Final Release
+- Signed 2.2 Release Candidate
+- Cosmetic changes
+- Adding TDMLinks
+- Sexting XOOPS 2.5 Theme - Release Edition First Final Release Release
+- Sexting theme with Full Meta and gradient exporation version 1.2.8
+- Signed 2.1.9 Final Major - Puesdo.legal.binding.v2
+- Signed 2.1.9 Final Major - Puesdo.legal.binding.v2
+- Signed 2.1.9 Final Major - Puesdo.legal.binding.v2
+- Sexting - First Printcd ../../XoopsThemes/sexting/ Gradients Wowcd ../../XoopsThemes/sexting/
+- Signed 2.1.9 - The final signed down! Dod oodoo doood oo didoo doocd php-dev/respository/xoops-svn/XoopsModules/signed/
+- Adding release to archives for historical purposes
+- Please Email Ticketer -- Prealpa2
+- Please Email Ticketer -- Prealpa2
+- Please Email Ticketer -- Prealpa2
+- Added missing branch for archive purposes
+- Adding 2.5.7.1 to Archives
+- Adding 2.5.7 to Archives
+- Adding 2.5.7-rc1 to Archives
+- Adding 2.5.7-beta1 to Archives
+- Adding 2.5.6 to Archives
+- Adding 2.5.6-rc1 to Archives
+- Adding 2.5.5-rc to Archives
+- Adding 2.5.5 to Archives
+- Adding 2.5.5-beta to Archives
+- Adding 2.5.4 to Archives
+- Adding 2.5.4-beta to Archives
+- Adding 2.5.3 to Archives
+- Adding 2.5.2 to Archives
+- Adding 2.5.2-rc to Archives
+- Adding 2.5.1 to Archives
+- Adding 2.5.1-rc to Archives
+- Adding 2.5.1a to Archives
+- Adding 2.5.0 to Archives
+- Adding 2.5.0-rc2 to Archives
+- Adding 2.5.0-rc to Archives
+- Adding 2.5.0-beta to Archives
+- Adding 2.4.5-rc3 to Archives
+- Adding 2.4.5-rc2 to Archives
+- Adding 2.4.5 to Archives
+- Adding 2.4.0-beta1 to Archives
+- Adding 2.4.0 to Archives
+- Adding 2.3.3 to Archives
+- 
+- Adding 2.3.0 to Archives
+- Fixed small bugs
+- Forking luciorota's version
+- Intial planning for Email Ticketter with secondary raise to MantisBT for second level support and faults!
+- Added possibility to include full icon URL in module's menu.php
+- Replacing floatval() with (float)
+- Replacing intval() with (int)
+- Merged modifies (With Goffy)
+- Fix
+- Added morefiles.php and more for extra custom files
+- Fix added more files
+- Added template list
+- Pre-release (dev-in-progress) for new signed 2.07 -- trunk
+- Cleaning for new signed 2.07 -- trunk
+- Updating XOOPS copyright to 2015
+- XOOPS links point to http://xoops.org
+- Added jquery ui tabs
+- Fix
+- Fixed conflict autoload.php
+- Addeds & fix
+- Added alpha 3
+- Alpha 3
+- Fixed display toggle in modules, table & fields list
+- Refactoring
+- Major changes in lists and language
+- Fix missing value type sql/SqlFile.php
+- 1.02 RC-1 for XOOPS 2.5.7.1 (see changelog.txt)
+- 1.02 RC-1 for XOOPS 2.5.7.1 (see changelog.txt)
+- - Fix url logo
+- Fixed field parent & logos/tdmxoops_logo.gif
+- Fixed bugs!
+- Updating jQuery to 1.11.3, UI to 1.11.4
+- Added settings.php for customized module informazions
+- Adding module translations (from Žirafka)
+- Adding 2.5.7.1 from Zirafka
+- Jquery ui tab fixed
+- Fixings and updates
+- Added format date strings
+- Fixings and updates
+- Deleted unnecessaries functions in classes
+- Minor adjustments to classes
+- Updated
+- Added field table_solename in tables to distinguish the singular name from the plural to the singular name.
+- Autoloader for all classes
+- Updated
+- Updated
+- Updated
+- Merged to alpha 2
+- Now you can order tables from the list
+- Updated
+- Added Chechbox all controll
+- Fixed table_order
+- Sortable tables for order menu and icons in admin index.php
+- Fixed issues to creaction folders & files
+- Changed elements index, added more elements
+- Updated
+- Updated
+- Personalized checkbox and radio button form
+- Updated
+- Moving Adminbar to the top
+- Rename from /spanishutf8 to /spanish
+- Fixed path for avatars list
+- Updated
+- Updated
+- 2.5.7.1 files (culex)
+- Branch for 2.5.7.1
+- Revert changes
+- Files for 2.5.7.1 (culex)
+- 
+- 
+- 
+- Updated
+- Updated
+- Updated
+- XOOPS 2.5.7.1: Russian translate added
+- Updated
+- Updated for adaptive assets folder
+- Updated
+- Updated
+- Updated profile module with .tpl extension templates
+- Added CPanel bootnewage theme for xoops 2.5.8 based on bootstrap alpha version
+- Added more jquery ui themes
+- 
+- Added string path of theme
+- Updated
+- Updated
+- Added Breadcrumbs class & smarty plugin
+- New admin theme bootstrap responsive ( dashboard )
+- Updated & added assets folder in default admin theme
+- * require XOOPS 2.5.7+ & PHP 5.3.7+
+- Adding changes from Zyspec
+- * minor PSRx naming convention updates
+- * change to use XOOPS jquery js from Frameworks
+- Updated form elements to bootstrap 3
+- Updated to bootstrap profile and pm modules
+- 1 31_ALPHA6_zyspec
+- Setting up branch for Zyspec
+- Setting up branch for Zyspec
+- 1.11 RC3
+- 1.40 RC1
+- Adding SmartFAQ
+- 2.33 RC 1
+- 2.38 RC 1
+- 4.33 RC8
+- 1.02 RC1
+- Minified xoops css
+- Adding hack for SystemInfo link (pre-Alpha, proof of concept)
+- Pagination with bootstrap 3.3.2 in ul tag and not in div tag
+- Updated
+- Update PHPMailer
+- Code cleanup in templates/wfdownloads_singlefile.tpl
+- Updated cpanel theme
+- Adaptive cpanel theme in admin profile module
+- Updated
+- Added minified css xnewage.min.css file
+- Updated
+- New cpanel theme xnewage in beta tester
+- Sort downloads by weight
+- Changed method of loading XoopsObjectTree in category blocks
+- Create 2 category blocks
+- Updated jquery ui libraries to version 1.10.4 Minimized
+- Updating changelog
+- Reverting Timgno's jQuery updates
+- Updated jquery ui libraries to version 1.10.4
+- Updated jquery libraries to version 1.11.2
+- Branch copy of current trunk to create categories block
+- Added side footer blocks template files for customization
+- Addes assets folder path
+- Xoosp 2.5.7.1 compatible
+- Xoops 2.5.7.1 compatible
+- Changed directory structure
+- New branch
+- New branch
+- Xortify XOOPS 2.5 - Client 5.00
+- * minor code cleanup
+- * fixed syntax error in ./ajax.php (extra apostrophy)
+- Removed unnecessary exit() statement after redirect_header() calls
+- From Xoops 2.5.6 XoopsFormSelectUser is not compatible with some old modules like xNews
+- Branching Zyspec's modules
+- -create copy of trunk for new branch
+- - added breadcrumb display to top of index page
+- 
+- * Improved module update script to add some error reporting on failure(s)
+- I think this should be included in the folder xoops_lib / Frameworks from xoops 2.5.8
+- Update to PHPMailer 5.2.9, remove addrFormat override in XoopsMultiMailer
+- Added field item file template for sortable field
+- Updated
+- Added jquery ui libraries in default admin theme system
+- Code cleanup, adding XoopsRequest in couple of places
+- Adding changes from Zyspec
+- Update for cumulus block
+- Placed in incorrect directory
+- Relocate to proper branches directory
+- * fixed bug where editing menu item put item in 1st menu
+- Newmylinks with tdmcreate v.1.37
+- Branches/mylinks timgno v.3.01
+- Branches/timgno xoopstube v.1.12
+- XBootstrap compatibility
+- Signed 1.15 - Minor Changes to Major Final
+- Signed 1.15 - Minor Changes to Major Final
+- Signed 1.15 - Minor Changes to Major Final
+- Fixing a bug (geekwright)
+- Removing wrong "/"
+- Xortify 4.99.1 for XOOPS 2.5 -- Minor Fixes, new ban window!
+- Database final refactorisation - final model 1.1 SQL92
+- Final Copy of Extreme Super Closest XOOPS 2.5 Theme!
+- Final Copy of Extreme Super Closest XOOPS 2.5 Theme!
+- Final Copy of Extreme Super Closest XOOPS 2.5 Theme!
+- Final Copy of Extreme Super Closest XOOPS 2.5 Theme!
+- Final Copy of Extreme Super Closest XOOPS 2.5 Theme!
+- Commenting out breadcrumb.php, since it was deleted
+- Cosmetic changes
+- Add loading XoopsRequest
+- Use xoops_load
+- Xortify.com & Sexting XOOPS Themes for 2.5
+- 
+- 
+- - include 3 files missing from previous commit
+- - sanitized various ids passed into method/functions to reduce security vulnerability
+- - include file missing from previous commit
+- - updated admin footer to be similar to other modules
+- Improved subscr filter in admin side
+- Fixed PHP version compare on installation
+- Fixed PHP version check on install
+- Min req xoops 2.5.7.1
+- O Upgraded min Xoops version to Xoops 2.5.7.1.
+- Remove old work
+- Administrator can run the cron.php script from administrative tasks page
+- Beta 4 (see changelog)
+- Identity API for Session Handling
+- Subjected API for Conversion to XoopsAPI -- Xoops 2.x
+- Subjected API for Conversion to XoopsAPI -- Xoops 2.x
+- + minor code cleanup
+- **ed**: : Self Signed Version 1.14 ~ MINOR FINAL RELEASE
+- **ed**: : Self Signed Version 1.14 ~ MINOR FINAL RELEASE
+- Self Signed Version 1.14 ~ MINOR FINAL RELEASE
+- Fixing Trunk
+- Fixing Trunk
+- Fixing Trunk
+- Fixing Trunk
+- Include files missing in previous commit for v2.1 Beta 1
+- - Require PHP 5.3 & XOOPS 2.5.7+
+- Updated
+- Added folders for horoscope module in next time
+- Added folders for budget module in next time
+- Added folders for estimate module in next time
+- Added folders for invoices module in next time
+- ! fixed some database fields length
+- Xoops 2.5.7.1+ compatibility
+- Added new folder version 1.91 Alpha 1
+- Added new classes file for autoload
+- To Team Core
+- Adding 2.5.7.1 to /releases
+- Adding 2.5.7.1 patch
+- Creating base for 2.5.7.1
+- - update to latest mamba work
+- Use native XoopsRequest
+- - commit files missing in previous commit
+- - Added ability to require visitors to enter email 2X on form
+- Signed 1.13 (Trunk) - Final Minor Release Versioning
+- Signed 1.13 - Final Minor Release Versioning
+- Updated System Foter Blocks
+- Added classes for autoLoader
+- Alpha 5 (work in progress)
+- Code Cleanup
+- Replacing dirname(__FILE__), replacing WfdownloadsRequest with XoopsRequest
+- Final release of XOOPS Signed 1.12
+- Final release of XOOPS Signed 1.12
+- Fix #1298
+- First English translation with Google
+- Copying French files to English
+- Adjusting folder structure
+- Adjusting folder structure
+- Adding branch
+- Adding Vide by Black_beard
+- Fix for #1297
+- Fix for #1296
+- Added spinner.icon (timgno)
+- Cosmetic changes/updates (mamba)
+- Adding Footer blocks (http://xoops.org/modules/newbb/viewtopic.php?topic_id=76816), updating xBootstrap
+- Add X-Frame-Options header to prevent clickjacking in modern browsers. By default set to 'sameorigin', but can be overridden by setting desired value in 'xFrameOptions' key in xoopsconfig. Resolves #1295
+- 
+- 
+- Branch to update to Xoops 2.5.7. standards
+- Some code cleanup for private messages
+- Remove extra parenthesis introduced in last change
+- Updating for XOOPS 2.5.7 (work in progress)
+- Adding extension to the readme file
+- Adding gnavi module
+- Adding eGuide module
+- Updates for XOOPS 2.5.7 (work in progress)
+- Temporarily re-enable calling update from xoops_version until update block routine can be re-factored.
+- Minor updates
+- Adding missing "/" (zyspec)
+- Adding Zyspec's 0.98 RC1
+- 
+- Adding branch for Zyspec
+- RC1
+- Rename error.php to index.php for compatibility in case of module upgrade
+- Added import from fmContent (zyspec)
+- Moving files to /publisher folder
+- Adding /publisher folder
+- - creating fmcontent import functionality
+- - incorrectly created folder for branch
+- - creating fmcontent import functionality
+- Prelimiary still in developer too you Harold!
+- Add new files
+- Remove unused files
+- Standardize
+- Removing shadow box around icons for new topics/forums
+- XOOPS Rooms Chatting IRC Style Chat all in PHP
+- Cosmetic changes
+- Update Releases from labs.coop ~ Chronolabs Cooperative
+- Code clean-up for consistency
+- Merging eForms into xForms 2.0 Alpha 1
+- Branch for Bosco
+- Branch for Bosco
+- Removing extra "the" (thanks Cesag!)
+- Code formatting, updated changelog
+- Redesigned archives section to have months horizontally, added count of articles
+- Started conversion to PSR-2 coding
+- Updated makepdf.php file for the latest TCPDF
+- Replaced PublisherRequest with calls to XoopsRequest
+- Replaced $i++ with ++$i for consistency/performance
+- Upgrade from montuy337513 (alias black_beard)
+- Adding /themes/xbootstrap/modules with renamed templates to .tpl
+- Replaced "dirname(__FILE__)" with "__DIR__"
+- Use screenshots field instead of screenshot, screentshot1, ... IN PROGRESS
+- Convert to Unix file format 'cause this is the standard for Xoops files
+- Reverting couple of $i++ conversions
+- Converting $i++ to ++$i for improved performance
+- $GLOBALS['...] instead of global $... IN PROGRESS
+- WIN to UNIX file format
+- 
+- Remove 'cause will branch from mamba work
+- This is my latest version, start from here
+- Updating some changes from Luciorota
+- Clean-up of assets, PSR-2, __DIR__, English updates, centering icons in Actions (work in progress)
+- Adding changes by Luciorota
+- Standardize code
+- Standardize code
+- Allowing for "https" URL in YouTube links in Textsanitizer
+- Fixing English typo
+- Replacing relative links with absolute links
+- Added extgallery 1.11 (by Skyppyno)
+- Use include_once dirname(__FILE__)
+- Replaced dirname(__FILE__) with __DIR__
+- Beta 3, work in progress. See changelog.txt
+- Deleting TCPDF library from /Frameworks
+- Adding TDMDownloads
+- Commented out unneeded lines
+- Commit my latest work
+- Delete wfdownloads from my branch
+- Module folder in lowercase
+- 
+- Adding new version (work in progress)
+- Deleting old version
+- Branch for Cesag
+- Adding branch for Cesag
+- Making function getTimeFormatDesc() static
+- Suppression des fichiers .db inutiles et qui prennent de la place
+- Suppression du dossier upload qui n'est pas utile dans cette version puisque créé automatiquement.
+- =========================================================
+- Removing unneeded % sign
+- Updates, work in progress
+- Upgrade to version RC9 (cesag)
+- Updated links to .tpl files (cesag)
+- Renamed forgotten .html Smarty templates to .tpl (cesag)
+- Reverting to revision 1250 (cesag)
+- Renamed forgotten .html Smarty templates to .tpl (cesag)
+- Renamed .htaccess to _htaccess to avoid an error in the installation (cesag)
+- Deleting non english language files (cesag)
+- Adding Cesag branch
+- 
+- 
+- Updating copyrights, adding couple of "isset" checks
+- Adding couple of "isset" checks
+- Upgrading to TinyMCE 4.1.4
+- MyPoints 1.02 Beta 1 English corrections (cesag).
+- Deleting other obsolete bookmarks (cesag)
+- Adding define for Traffic Rank, Web Archive and Google SiteSearch (cesag)
+- Replaced dirname(__FILE__) with __DIR__
+- - Control selectbox item 1 is done by javascript instead of using $action, we use two single quotes as string
+- - Poured code @goffy since the control is done by javascript instead of using 0, we use two single quotes as string
+- - A little bug
+- - Fixed bugs (goffy/timgno)
+- - Updated
+- - Updated
+- 1.02 Beta 1: - added tab for bulk Updates and patches for Core files, required for "bulk Update" to work, located in /extras
+- Updating changelog
+- Adding language constants for Prefix Manager
+- XoopsRequest::getArray($name, $default = array(), $hash = 'default')
+- 
+- Code clean up
+- 
+- RC2
+- Updating phpThumb to latest version
+- Sync with latest changes to geekwright/xmf on GitHub. Include vendor directory in prep for release.
+- Couple more corrections
+- Converting to UTF-8 without BOM
+- Used for system and others modules
+- Improving makepdf with language options (rgriffith)
+- Adding code to .html template entries from the tpl table
+- Adding code to .html template entries from the tpl table
+- Removing unneeded % sign
+- - Updated
+- Fixing typo (Timgno)
+- Fixing typo (Timgno)
+- Fixing typo (Timgno)
+- - Fixed bugs
+- - Fix issues when protector 'id_forceintval' preference is enabled, that manifests as an error when deleting private messages.
+- - updating some copyright notices
+- Repeated code - removed
+- - Fixed important bugs
+- - Reorganized for modules without tables, but always accessible in admin
+- Adding RandomQuote update
+- FIX: Missing translation definitions
+- UTF-8-BOM file formats.
+- Adding missing files
+- Missing files
+- After renamed main folder, updated revision
+- - Renamed directory name from TDMCreate to tdmcreate
+- 
+- - Released 1.91 alpha 1
+- - Fixed bugs
+- - Updated
+- - Updated
+- - Fixed bugs
+- 
+- Fix issues when protector 'id_forceintval' preference is enabled, that manifests as an error when deleting private messages.
+- - Fixed bugs
+- Remove echo (still remained from testing period)
+- Corrected check of right for reading newsletters for the list of newsletters in block
+- - Renamed directory name from TDMCreate to tdmcreate
+- 
+- - Renamed directory name from TDMCreate to tdmcreate
+- - Fixed bug for constant _AM_SYSTEM_MODULES_UNINSTALL
+- - Updated
+- - Fixed bugs
+- Corrected check of right for reading newsletters
+- Corrected check of right for reading newsletters
+- Corrected check of right for reading newsletters
+- - Fixed bugs
+- - Fixed many issues for templates & admin/menu
+- - Fixed several bugs
+- - Fixed bugs
+- - Updated
+- - Fixed bugs
+- - Fixed several bugs
+- - Fixed bugs
+- Added frameworks/moduleclasses/icons/ 32 & 16 folder default.png
+- Normalizing copyright notice
+- Added mod_dirname field in modules to avoid conflicts with the names of the modules
+- Replaced "dirname(__FILE__)" with "__DIR__" (part 2)
+- Replaced "dirname(__FILE__)" with "__DIR__"
+- Added italian language for default theme
+- - Fixed bugs for field_name empty
+- - Fixed bugs
+- - Fixed bugs
+- - Fixed bugs
+- - Fixed bugs
+- Definitions with a single quote and their description with double quote
+- 
+- 
+- 
+- 
+- - Fixed bugs
+- - Fixed bugs
+- - Fixed bugs
+- - Fixed bugs
+- - Fixed bugs
+- - solved issues for modules without tables
+- 
+- 
+- Removed prefix 'mod_' from mysql files
+- If there are any errors, try to comment out lines 80 and 82 of the file class/files/abstract.php
+- Renamed templates files
+- - Is't necessary to uninstall and then reinstall
+- You can test alpha 1 ???
+- Updating docu for the correct version of tablesorter, synch with 2.5.7 changes
+- Updating docu for the correct version of tablesorter
+- - Fixed bugs
+- - Fixed bugs
+- - Fixed bugs
+- Fixing couple of bugs related to blocks, code cosmetics
+- Updated to XOOPS 2.5.7 version of jQuery UI Tabs (noo-b/mamba)
+- Adding clean-up routine for old directories/files
+- Adding Publisher 1.0 to SVN Release Archive
+- - updated to XOOPS 2.5.7 version of jQuery UI Tabs (noo-b/mamba)
+- - Fixed bugs
+- - Fixed bugs
+- - Fixed bugs
+- - Updated
+- Adding 2.5.7 translation for /install/language/english/install.php
+- Fix path specified for include
+- - Updated
+- For use on servers where write to root is not possible.
+- Fix path specified for include
+- - Fixed bugs
+- - Updated
+- - Updated
+- German Update for 2.5.7
+- Setting up 2.5.8
+- Setting up XOOPS 2.5.8 branch, just in case, we need it...
+- Initial commit
+
+### Refactor
+- **upgrade**: Migrate upgrade framework to namespaced classes with DI (#10)
+- **modulesadmin**: Replace $myts->htmlSpecialChars() with native… (#1689)
+- **htdocs**: Use http_response_code(404) for direct-access guards (#1688)
+- Refactoring + optimization
+- Refactoring  convert_encoding() for PHP 8
+- Refactor XoopsRequest to Xmf\Request
+
+### Testing
+- Tests MyTextSanitizerTest.php
+
+<!-- generated by git-cliff; regenerate, do not hand-edit -->

@@ -1,0 +1,404 @@
+<?php
+/**
+ *  Xoops Edit User
+ *
+ * You may not change or alter any portion of this comment or credits
+ * of supporting developers from this source code or any supporting source code
+ * which is considered copyrighted (c) material of the original comment or credit authors.
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ *
+ * @copyright       (c) 2000-2026 XOOPS Project (https://xoops.org)
+ * @license             GNU GPL 2 (https://www.gnu.org/licenses/gpl-2.0.html)
+ * @package             kernel
+ * @since               2.0.0
+ */
+
+/** @var XoopsAvatarHandler $avt_handler */
+
+use Xmf\Request;
+
+include __DIR__ . '/mainfile.php';
+
+$xoopsPreload = XoopsPreload::getInstance();
+$xoopsPreload->triggerEvent('core.edituser.start');
+
+xoops_loadLanguage('user');
+include_once $GLOBALS['xoops']->path('class/xoopsformloader.php');
+require_once $GLOBALS['xoops']->path('include/file_safety.php');
+
+// If not a user, redirect
+if (!is_object($xoopsUser)) {
+    redirect_header('index.php', 3, _US_NOEDITRIGHT);
+}
+
+// initialize $op variable
+$op = Request::hasVar('op', 'POST') ? Request::getCmd('op', 'editprofile', 'POST') : Request::getCmd('op', 'editprofile', 'GET');
+/** @var XoopsConfigHandler $config_handler */
+$config_handler  = xoops_getHandler('config');
+$xoopsConfigUser = $config_handler->getConfigsByCat(XOOPS_CONF_USER);
+$myts            = \MyTextSanitizer::getInstance();
+if ($op === 'saveuser') {
+    if (!$GLOBALS['xoopsSecurity']->check()) {
+        redirect_header('index.php', 3, _US_NOEDITRIGHT . '<br>' . implode('<br>', $GLOBALS['xoopsSecurity']->getErrors()));
+    }
+    $uid = Request::getInt('uid', 0, 'POST');
+    if (empty($uid) || $xoopsUser->getVar('uid') != $uid) {
+        redirect_header('index.php', 3, _US_NOEDITRIGHT);
+    }
+    $errors = [];
+    if ($xoopsConfigUser['allow_chgmail'] == 1) {
+        $email = Request::getEmail('email', '', 'POST');
+        if (empty($email)) {
+            $errors[] = _US_INVALIDMAIL;
+        }
+    }
+    $password = Request::getVar('password', '', 'POST', 'string', Request::MASK_ALLOW_RAW | Request::MASK_NO_TRIM);
+    if (!empty($password)) {
+        if (strlen($password) < $xoopsConfigUser['minpass']) {
+            $errors[] = sprintf(_US_PWDTOOSHORT, $xoopsConfigUser['minpass']);
+        } else {
+            $vpass = Request::getVar('vpass', '', 'POST', 'string', Request::MASK_ALLOW_RAW | Request::MASK_NO_TRIM);
+            if ($password !== $vpass) {
+                $errors[] = _US_PASSNOTSAME;
+            } elseif (mb_strtolower($password, 'UTF-8') === mb_strtolower((string) $xoopsUser->getVar('uname', 'n'), 'UTF-8')) {
+                $errors[] = _US_PWDEQUALSUNAME;
+            } else {
+                xoops_load('XoopsUserUtility');
+                $problem = XoopsUserUtility::passwordProblem($password);
+                if ('' !== $problem) {
+                    $errors[] = $problem;
+                }
+            }
+        }
+    }
+    if (count($errors) > 0) {
+        include $GLOBALS['xoops']->path('header.php');
+        echo '<div>';
+        foreach ($errors as $er) {
+            echo '<span class="red bold">' . $er . '</span><br>';
+        }
+        echo '</div><br>';
+        $op = 'editprofile';
+    } else {
+        /** @var XoopsMemberHandler $member_handler */
+        $member_handler = xoops_getHandler('member');
+        $edituser       = $member_handler->getUser($uid);
+        $edituser->setVar('name', Request::getString('name', '', 'POST'));
+        if ($xoopsConfigUser['allow_chgmail'] == 1) {
+            $edituser->setVar('email', $email, true);
+        }
+        if ($password != '') {
+            $edituser->setVar('pass', password_hash($password, PASSWORD_DEFAULT));
+            //$edituser->setVar('last_pass_change', time());
+        }
+        $edituser->setVar('url', Request::getUrl('url', '', 'POST'));
+        $edituser->setVar('user_icq', Request::getString('user_icq', '', 'POST'));
+        $edituser->setVar('user_from', Request::getString('user_from', '', 'POST'));
+        $edituser->setVar('user_sig', xoops_substr(Request::getText('user_sig', '', 'POST'), 0, 255));
+        $edituser->setVar('user_viewemail', Request::getBool('user_viewemail', 0, 'POST'));
+        $edituser->setVar('user_aim', Request::getString('user_aim', '', 'POST'));
+        $edituser->setVar('user_yim', Request::getString('user_yim', '', 'POST'));
+        $edituser->setVar('user_msnm', Request::getString('user_msnm', '', 'POST'));
+        $edituser->setVar('attachsig', Request::getBool('attachsig', 0, 'POST'));
+        $edituser->setVar('timezone_offset', Request::getFloat('timezone_offset', 0.0, 'POST'));
+        $edituser->setVar('uorder', Request::getInt('uorder', 0, 'POST'));
+        $edituser->setVar('umode', Request::getString('umode', 'flat', 'POST'));
+        $edituser->setVar('notify_method', Request::getInt('notify_method', 1, 'POST'));
+        $edituser->setVar('notify_mode', Request::getInt('notify_mode', 1, 'POST'));
+        $edituser->setVar('bio', xoops_substr(Request::getText('bio', '', 'POST'), 0, 255));
+        $edituser->setVar('user_occ', Request::getString('user_occ', '', 'POST'));
+        $edituser->setVar('user_intrest', Request::getString('user_intrest', '', 'POST'));
+        $edituser->setVar('user_mailok', Request::getBool('user_mailok', 0, 'POST'));
+        if (!$member_handler->insertUser($edituser)) {
+            include $GLOBALS['xoops']->path('header.php');
+            echo $edituser->getHtmlErrors();
+            include $GLOBALS['xoops']->path('footer.php');
+        } else {
+            xoops_load('XoopsUserUtility');
+            XoopsUserUtility::refreshSessionFingerprint($edituser);
+            redirect_header('userinfo.php?uid=' . $uid, 1, _US_PROFUPDATED);
+        }
+        exit();
+    }
+}
+
+if ($op === 'editprofile') {
+    include_once $GLOBALS['xoops']->path('header.php');
+    include_once $GLOBALS['xoops']->path('include/comment_constants.php');
+    include_once $GLOBALS['xoops']->path('include/xoopscodes.php');
+    echo '<a href="userinfo.php?uid=' . $xoopsUser->getVar('uid') . '" title="">' . _US_PROFILE . '</a>&nbsp;<span class="bold">&raquo;</span>&nbsp;' . _US_EDITPROFILE . '<br><br>';
+    $form        = new XoopsThemeForm(_US_EDITPROFILE, 'userinfo', 'edituser.php', 'post', true);
+    $uname_label = new XoopsFormLabel(_US_NICKNAME, $xoopsUser->getVar('uname'));
+    $form->addElement($uname_label);
+    $name_text = new XoopsFormText(_US_REALNAME, 'name', 30, 60, $xoopsUser->getVar('name', 'E'));
+    $form->addElement($name_text);
+    if ($xoopsConfigUser['allow_chgmail'] == 1) {
+        $email_text = new XoopsFormText(_US_EMAIL, 'email', 30, 60, $xoopsUser->getVar('email'));
+        $form->addElement($email_text, true);
+    } else {
+        $email_text = new XoopsFormLabel(_US_EMAIL, $xoopsUser->getVar('email'));
+        $form->addElement($email_text);
+    }
+    $email_cbox_value = $xoopsUser->user_viewemail() ? 1 : 0;
+    $email_cbox       = new XoopsFormCheckBox('', 'user_viewemail', $email_cbox_value);
+    $email_cbox->addOption(1, _US_ALLOWVIEWEMAIL);
+    $form->addElement($email_cbox);
+    $url_text = new XoopsFormText(_US_WEBSITE, 'url', 30, 100, $xoopsUser->getVar('url', 'E'));
+    $form->addElement($url_text);
+
+    $timezone_select = new XoopsFormSelectTimezone(_US_TIMEZONE, 'timezone_offset', $xoopsUser->getVar('timezone_offset'));
+    $icq_text        = new XoopsFormText(_US_ICQ, 'user_icq', 15, 15, $xoopsUser->getVar('user_icq', 'E'));
+    $aim_text        = new XoopsFormText(_US_AIM, 'user_aim', 18, 18, $xoopsUser->getVar('user_aim', 'E'));
+    $yim_text        = new XoopsFormText(_US_YIM, 'user_yim', 25, 25, $xoopsUser->getVar('user_yim', 'E'));
+    $msnm_text       = new XoopsFormText(_US_MSNM, 'user_msnm', 30, 100, $xoopsUser->getVar('user_msnm', 'E'));
+    $location_text   = new XoopsFormText(_US_LOCATION, 'user_from', 30, 100, $xoopsUser->getVar('user_from', 'E'));
+    $occupation_text = new XoopsFormText(_US_OCCUPATION, 'user_occ', 30, 100, $xoopsUser->getVar('user_occ', 'E'));
+    $interest_text   = new XoopsFormText(_US_INTEREST, 'user_intrest', 30, 150, $xoopsUser->getVar('user_intrest', 'E'));
+    $sig_tray        = new XoopsFormElementTray(_US_SIGNATURE, '<br>');
+    $sig_tarea       = new XoopsFormDhtmlTextArea('', 'user_sig', $xoopsUser->getVar('user_sig', 'E'));
+    $sig_tray->addElement($sig_tarea);
+    $sig_cbox_value = $xoopsUser->getVar('attachsig') ? 1 : 0;
+    $sig_cbox       = new XoopsFormCheckBox('', 'attachsig', $sig_cbox_value);
+    $sig_cbox->addOption(1, _US_SHOWSIG);
+    $sig_tray->addElement($sig_cbox);
+    $umode_select = new XoopsFormSelect(_US_CDISPLAYMODE, 'umode', $xoopsUser->getVar('umode'));
+    $umode_select->addOptionArray(
+        [
+            'nest'   => _NESTED,
+            'flat'   => _FLAT,
+            'thread' => _THREADED,
+        ],
+    );
+    $uorder_select = new XoopsFormSelect(_US_CSORTORDER, 'uorder', $xoopsUser->getVar('uorder'));
+    $uorder_select->addOptionArray(
+        [
+            XOOPS_COMMENT_OLD1ST => _OLDESTFIRST,
+            XOOPS_COMMENT_NEW1ST => _NEWESTFIRST,
+        ],
+    );
+    // RMV-NOTIFY
+    // TODO: add this to admin user-edit functions...
+    include_once $GLOBALS['xoops']->path('language/' . $xoopsConfig['language'] . '/notification.php');
+    include_once $GLOBALS['xoops']->path('include/notification_constants.php');
+    $notify_method_select = new XoopsFormSelect(_NOT_NOTIFYMETHOD, 'notify_method', $xoopsUser->getVar('notify_method'));
+    $notify_method_select->addOptionArray(
+        [
+            XOOPS_NOTIFICATION_METHOD_DISABLE => _NOT_METHOD_DISABLE,
+            XOOPS_NOTIFICATION_METHOD_PM      => _NOT_METHOD_PM,
+            XOOPS_NOTIFICATION_METHOD_EMAIL   => _NOT_METHOD_EMAIL,
+        ],
+    );
+    $notify_mode_select = new XoopsFormSelect(_NOT_NOTIFYMODE, 'notify_mode', $xoopsUser->getVar('notify_mode'));
+    $notify_mode_select->addOptionArray(
+        [
+            XOOPS_NOTIFICATION_MODE_SENDALWAYS         => _NOT_MODE_SENDALWAYS,
+            XOOPS_NOTIFICATION_MODE_SENDONCETHENDELETE => _NOT_MODE_SENDONCE,
+            XOOPS_NOTIFICATION_MODE_SENDONCETHENWAIT   => _NOT_MODE_SENDONCEPERLOGIN,
+        ],
+    );
+    $bio_tarea          = new XoopsFormTextArea(_US_EXTRAINFO, 'bio', $xoopsUser->getVar('bio', 'E'));
+    $pwd_text           = new XoopsFormPassword('', 'password', 10, 32);
+    $pwd_text2          = new XoopsFormPassword('', 'vpass', 10, 32);
+    $pwd_tray           = new XoopsFormElementTray(_US_PASSWORD . '<br>' . _US_TYPEPASSTWICE);
+    $pwd_tray->addElement($pwd_text);
+    $pwd_tray->addElement($pwd_text2);
+    $mailok_radio  = new XoopsFormRadioYN(_US_MAILOK, 'user_mailok', $xoopsUser->getVar('user_mailok'));
+    $uid_hidden    = new XoopsFormHidden('uid', $xoopsUser->getVar('uid'));
+    $op_hidden     = new XoopsFormHidden('op', 'saveuser');
+    $submit_button = new XoopsFormButton('', 'submit', _US_SAVECHANGES, 'submit');
+
+    $form->addElement($timezone_select);
+    $form->addElement($icq_text);
+    $form->addElement($aim_text);
+    $form->addElement($yim_text);
+    $form->addElement($msnm_text);
+    $form->addElement($location_text);
+    $form->addElement($occupation_text);
+    $form->addElement($interest_text);
+    $form->addElement($sig_tray);
+    $form->addElement($umode_select);
+    $form->addElement($uorder_select);
+    $form->addElement($notify_method_select);
+    $form->addElement($notify_mode_select);
+    $form->addElement($bio_tarea);
+    $form->addElement($pwd_tray);
+    //$form->addElement($cookie_radio);
+    $form->addElement($mailok_radio);
+    $form->addElement($uid_hidden);
+    $form->addElement($op_hidden);
+    //$form->addElement($token_hidden);
+    if (defined('XOOPS_2FA_INSTALLED') && XOOPS_2FA_INSTALLED) {
+        xoops_loadLanguage('user2famanage');
+        // An incomplete translation pack must not take the profile form down.
+        defined('_US_2FAM_TITLE') || define('_US_2FAM_TITLE', 'Two-factor authentication');
+        $form->addElement(new XoopsFormLabel(_US_2FAM_TITLE, '<a href="' . htmlspecialchars(XOOPS_URL . '/user.php?op=2fa_manage', ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars(_US_2FAM_TITLE, ENT_QUOTES, 'UTF-8') . '</a>'));
+    }
+    xoops_load('XoopsUserUtility');
+    if ('' !== XoopsUserUtility::rememberCookieName()) {
+        defined('_US_FORGETDEVICES') || define('_US_FORGETDEVICES', 'Forget remembered devices');
+        $form->addElement(new XoopsFormLabel(_US_FORGETDEVICES, '<a href="' . htmlspecialchars(XOOPS_URL . '/user.php?op=forgetall', ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars(_US_FORGETDEVICES, ENT_QUOTES, 'UTF-8') . '</a>'));
+    }
+    $form->addElement($submit_button);
+    $form->display();
+    include $GLOBALS['xoops']->path('footer.php');
+}
+
+if ($op === 'avatarform') {
+    include $GLOBALS['xoops']->path('header.php');
+    echo '<a href="userinfo.php?uid=' . $xoopsUser->getVar('uid') . '">' . _US_PROFILE . '</a>&nbsp;<span class="bold">&raquo;</span>&nbsp;' . _US_UPLOADMYAVATAR . '<br><br>';
+    $oldavatar = $xoopsUser->getVar('user_avatar');
+    if (!empty($oldavatar) && $oldavatar !== 'blank.gif') {
+        echo '<div class="pad10 txtcenter floatcenter0"><h4 class="red bold">' . _US_OLDDELETED . '</h4>';
+        echo '<img src="' . XOOPS_UPLOAD_URL . '/' . $oldavatar . '" alt="" /></div>';
+    }
+    if ($xoopsConfigUser['avatar_allow_upload'] == 1 && $xoopsUser->getVar('posts') >= $xoopsConfigUser['avatar_minposts']) {
+        include_once $GLOBALS['xoops']->path('class/xoopsformloader.php');
+        $form = new XoopsThemeForm(_US_UPLOADMYAVATAR, 'uploadavatar', 'edituser.php', 'post', true);
+        $form->setExtra('enctype="multipart/form-data"');
+        $form->addElement(new XoopsFormLabel(_US_MAXPIXEL, $xoopsConfigUser['avatar_width'] . ' x ' . $xoopsConfigUser['avatar_height']));
+        $form->addElement(new XoopsFormLabel(_US_MAXIMGSZ, $xoopsConfigUser['avatar_maxsize']));
+        $form->addElement(new XoopsFormFile(_US_SELFILE, 'avatarfile', $xoopsConfigUser['avatar_maxsize']), true);
+        $form->addElement(new XoopsFormHidden('op', 'avatarupload'));
+        $form->addElement(new XoopsFormHidden('uid', $xoopsUser->getVar('uid')));
+        $form->addElement(new XoopsFormButton('', 'submit', _SUBMIT, 'submit'));
+        $form->display();
+    }
+    /** @var \XoopsAvatarHandler $avatar_handler */
+    $avatar_handler  = xoops_getHandler('avatar');
+    $form2           = new XoopsThemeForm(_US_CHOOSEAVT, 'uploadavatar', 'edituser.php', 'post', true);
+    $avatar_select   = new XoopsFormSelect('', 'user_avatar', $xoopsUser->getVar('user_avatar'));
+    $avatar_list     = $avatar_handler->getList('S', true);
+    $avatar_selected = $xoopsUser->getVar('user_avatar', 'E');
+//    $avatar_selected = in_array($avatar_selected, array_keys($avatar_list)) ? $avatar_selected : "blank.gif";
+    $avatar_selected = array_key_exists($avatar_selected, $avatar_list) ? $avatar_selected : 'blank.gif';
+    $avatar_select->addOptionArray($avatar_list);
+    $avatar_select->setExtra("onchange='showImgSelected(\"avatar\", \"user_avatar\", \"uploads\", \"\", \"" . XOOPS_URL . "\")'");
+    $avatar_tray = new XoopsFormElementTray(_US_AVATAR, '&nbsp;');
+    $avatar_tray->addElement($avatar_select);
+    $avatar_tray->addElement(new XoopsFormLabel('', "<a href=\"javascript:openWithSelfMain('" . XOOPS_URL . "/misc.php?action=showpopups&amp;type=avatars','avatars',600,400);\">" . _LIST . '</a><br>'));
+    $avatar_tray->addElement(new XoopsFormLabel('', "<br><img src='" . XOOPS_UPLOAD_URL . '/' . $avatar_selected . "' name='avatar' id='avatar' alt='' />"));
+    $form2->addElement($avatar_tray);
+    $form2->addElement(new XoopsFormHidden('uid', $xoopsUser->getVar('uid')));
+    $form2->addElement(new XoopsFormHidden('op', 'avatarchoose'));
+    $form2->addElement(new XoopsFormButton('', 'submit2', _SUBMIT, 'submit'));
+    $form2->display();
+    include $GLOBALS['xoops']->path('footer.php');
+}
+
+if ($op === 'avatarupload') {
+    if (!$GLOBALS['xoopsSecurity']->check()) {
+        redirect_header('index.php', 3, _US_NOEDITRIGHT . '<br>' . implode('<br>', $GLOBALS['xoopsSecurity']->getErrors()));
+    }
+    $xoops_upload_file = Request::getArray('xoops_upload_file', [], 'POST');
+    $uid               = Request::getInt('uid', 0, 'POST');
+    if (empty($uid) || $xoopsUser->getVar('uid') != $uid) {
+        redirect_header('index.php', 3, _US_NOEDITRIGHT);
+    }
+    if ($xoopsConfigUser['avatar_allow_upload'] == 1 && $xoopsUser->getVar('posts') >= $xoopsConfigUser['avatar_minposts']) {
+        include_once $GLOBALS['xoops']->path('class/uploader.php');
+        $uploader = new XoopsMediaUploader(XOOPS_UPLOAD_PATH . '/avatars', [
+            'image/gif',
+            'image/jpeg',
+            'image/pjpeg',
+            'image/x-png',
+            'image/png',
+        ], $xoopsConfigUser['avatar_maxsize'], $xoopsConfigUser['avatar_width'], $xoopsConfigUser['avatar_height']);
+        if ($uploader->fetchMedia($xoops_upload_file[0] ?? '')) {
+            $uploader->setPrefix('cavt');
+            if ($uploader->upload()) {
+                /** @var \XoopsAvatarHandler $avt_handler */
+                $avt_handler = xoops_getHandler('avatar');
+                $avatar      = $avt_handler->create();
+                $avatar->setVar('avatar_file', 'avatars/' . $uploader->getSavedFileName());
+                $avatar->setVar('avatar_name', $xoopsUser->getVar('uname'));
+                $avatar->setVar('avatar_mimetype', $uploader->getMediaType());
+                $avatar->setVar('avatar_display', 1);
+                $avatar->setVar('avatar_type', 'C');
+                if (!$avt_handler->insert($avatar)) {
+                    require_once XOOPS_ROOT_PATH . '/include/file_safety.php';
+                    xoops_remove_file_quietly($uploader->getSavedDestination(), 'avatar upload');
+                } else {
+                    // Save the new avatar first; the previous custom avatar
+                    // (record + file) is removed only once that has succeeded.
+                    $oldavatar = $xoopsUser->getVar('user_avatar');
+                    /** @var XoopsMemberHandler $member_handler */
+                    $member_handler = xoops_getHandler('member');
+                    if (!$member_handler->updateUserByField($xoopsUser, 'user_avatar', 'avatars/' . $uploader->getSavedFileName())) {
+                        $avt_handler->delete($avatar);
+                        require_once XOOPS_ROOT_PATH . '/include/file_safety.php';
+                        xoops_remove_file_quietly($uploader->getSavedDestination(), 'avatar upload');
+                        redirect_header('edituser.php?op=avatarform', 3, _ERRORS);
+                    }
+                    if (!empty($oldavatar) && false !== strpos(strtolower($oldavatar), 'cavt')) {
+                        $avatars = $avt_handler->getObjects(new Criteria('avatar_file', $oldavatar));
+                        if (!empty($avatars) && count($avatars) == 1 && is_object($avatars[0])) {
+                            $avt_handler->delete($avatars[0]);
+                            $oldavatar_path = xoops_resolveFileWithin(XOOPS_UPLOAD_PATH, $oldavatar);
+                            if ('' !== $oldavatar_path) {
+                                unlink($oldavatar_path);
+                            }
+                        }
+                    }
+                    $avt_handler->addUser($avatar->getVar('avatar_id'), $xoopsUser->getVar('uid'));
+                    redirect_header('userinfo.php?t=' . time() . '&amp;uid=' . $xoopsUser->getVar('uid'), 3, _US_PROFUPDATED);
+                }
+            }
+        }
+        redirect_header('edituser.php?op=avatarform', 3, $uploader->getErrors());
+    }
+}
+
+if ($op === 'avatarchoose') {
+    if (!$GLOBALS['xoopsSecurity']->check()) {
+        redirect_header('index.php', 3, _US_NOEDITRIGHT . '<br>' . implode('<br>', $GLOBALS['xoopsSecurity']->getErrors()));
+    }
+    $uid = Request::getInt('uid', 0, 'POST');
+    if (empty($uid) || $xoopsUser->getVar('uid') != $uid) {
+        redirect_header('index.php', 3, _US_NOEDITRIGHT);
+    }
+    $user_avatar = '';
+    /** @var \XoopsAvatarHandler $avt_handler */
+    $avt_handler = xoops_getHandler('avatar');
+    if (Request::hasVar('user_avatar', 'POST')) {
+        $user_avatar     = trim(Request::getString('user_avatar', '', 'POST'));
+        $criteria_avatar = new CriteriaCompo(new Criteria('avatar_file', $user_avatar));
+        $criteria_avatar->add(new Criteria('avatar_type', 'S'));
+        $avatars = $avt_handler->getObjects($criteria_avatar);
+        if (!is_array($avatars) || !count($avatars)) {
+            $user_avatar = 'avatars/blank.gif';
+        }
+        unset($avatars, $criteria_avatar);
+    }
+    if ('' !== xoops_resolveFileWithin(XOOPS_UPLOAD_PATH, $user_avatar)) {
+        $oldavatar = $xoopsUser->getVar('user_avatar');
+        $xoopsUser->setVar('user_avatar', $user_avatar);
+        /** @var XoopsMemberHandler $member_handler */
+        $member_handler = xoops_getHandler('member');
+        if (!$member_handler->insertUser($xoopsUser)) {
+            include $GLOBALS['xoops']->path('header.php');
+            echo $xoopsUser->getHtmlErrors();
+            include $GLOBALS['xoops']->path('footer.php');
+            exit();
+        }
+//        if ($oldavatar && preg_match("/^cavt/", strtolower(substr($oldavatar, 8)))) {
+        if ($oldavatar && 0 === strpos(strtolower(substr($oldavatar, 8)), 'cavt')) {
+            $avatars = $avt_handler->getObjects(new Criteria('avatar_file', $oldavatar));
+            if (!empty($avatars) && count($avatars) == 1 && is_object($avatars[0])) {
+                $avt_handler->delete($avatars[0]);
+                $oldavatar_path = xoops_resolveFileWithin(XOOPS_UPLOAD_PATH, $oldavatar);
+                if ('' !== $oldavatar_path) {
+                    unlink($oldavatar_path);
+                }
+            }
+        }
+        if ($user_avatar !== 'avatars/blank.gif') {
+            $avatars = $avt_handler->getObjects(new Criteria('avatar_file', $user_avatar));
+            if (is_object($avatars[0])) {
+                $avt_handler->addUser($avatars[0]->getVar('avatar_id'), $xoopsUser->getVar('uid'));
+            }
+        }
+    }
+    redirect_header('userinfo.php?uid=' . $uid, 0, _US_PROFUPDATED);
+}

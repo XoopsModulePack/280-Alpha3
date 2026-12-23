@@ -1,0 +1,277 @@
+<?php
+/**
+ * Extended User Profile
+ *
+ * You may not change or alter any portion of this comment or credits
+ * of supporting developers from this source code or any supporting source code
+ * which is considered copyrighted (c) material of the original comment or credit authors.
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ *
+ * @copyright       (c) 2000-2026 XOOPS Project (https://xoops.org)
+ * @license             GNU GPL 2 (https://www.gnu.org/licenses/gpl-2.0.html)
+ * @since               2.3.0
+ * @author              Taiwen Jiang <phppp@users.sourceforge.net>
+ */
+
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
+/**
+ * @param XoopsModule $module
+ * @param string|null $oldversion
+ * @return bool
+ */
+function xoops_module_update_profile(XoopsModule $module, $oldversion = null)
+{
+    if ($oldversion < '1.6.2') {
+        $GLOBALS['xoopsDB']->exec('UPDATE `' . $GLOBALS['xoopsDB']->prefix('profile_field') . ' SET field_valuetype=2 WHERE field_name=umode');
+    }
+
+    if ($oldversion < '1.0.0') {
+
+        // Drop old category table
+        $sql = 'DROP TABLE ' . $GLOBALS['xoopsDB']->prefix('profile_category');
+        $GLOBALS['xoopsDB']->exec($sql);
+
+        // Drop old field-category link table
+        $sql = 'DROP TABLE ' . $GLOBALS['xoopsDB']->prefix('profile_fieldcategory');
+        $GLOBALS['xoopsDB']->exec($sql);
+
+        // Create new tables for new profile module
+        $GLOBALS['xoopsDB']->queryFromFile(XOOPS_ROOT_PATH . '/modules/' . $module->getVar('dirname', 'n') . '/sql/mysql.sql');
+
+        include_once __DIR__ . '/install.php';
+        xoops_module_install_profile($module);
+        /** @var XoopsGroupPermHandler $goupperm_handler */
+        $goupperm_handler = xoops_getHandler('groupperm');
+
+        $field_handler = xoops_getModuleHandler('field', $module->getVar('dirname', 'n'));
+        $skip_fields   = $field_handler->getUserVars();
+        $skip_fields[] = 'newemail';
+        $skip_fields[] = 'pm_link';
+        $sql           = 'SELECT * FROM `' . $GLOBALS['xoopsDB']->prefix('user_profile_field') . "` WHERE `field_name` NOT IN ('" . implode("', '", $skip_fields) . "')";
+        $result = $GLOBALS['xoopsDB']->query($sql);
+        if (!$GLOBALS['xoopsDB']->isResultSet($result) || !($result instanceof \mysqli_result)) {
+            throw new \RuntimeException(
+                \sprintf(_DB_QUERY_ERROR, $sql) . $GLOBALS['xoopsDB']->error(),
+                E_USER_ERROR,
+            );
+        }
+        $fields        = [];
+        while (false !== ($myrow = $GLOBALS['xoopsDB']->fetchArray($result))) {
+            $fields[] = $myrow['field_name'];
+            $object   = $field_handler->create();
+            $object->setVars($myrow, true);
+            $object->setVar('cat_id', 1);
+            if (!empty($myrow['field_register'])) {
+                $object->setVar('step_id', 2);
+            }
+            if (!empty($myrow['field_options'])) {
+                $object->setVar('field_options', unserialize($myrow['field_options'], ['allowed_classes' => false]));
+            }
+            $field_handler->insert($object, true);
+
+            $gperm_itemid = $object->getVar('field_id');
+            $sql          = 'UPDATE ' . $GLOBALS['xoopsDB']->prefix('group_permission') . ' SET gperm_itemid = ' . $gperm_itemid . '   WHERE gperm_itemid = ' . $myrow['fieldid'] . '       AND gperm_modid = ' . $module->getVar('mid') . "       AND gperm_name IN ('profile_edit', 'profile_search')";
+            $GLOBALS['xoopsDB']->exec($sql);
+
+            $groups_visible = $goupperm_handler->getGroupIds('profile_visible', $myrow['fieldid'], $module->getVar('mid'));
+            $groups_show    = $goupperm_handler->getGroupIds('profile_show', $myrow['fieldid'], $module->getVar('mid'));
+            foreach ($groups_visible as $ugid) {
+                foreach ($groups_show as $pgid) {
+                    $sql = 'INSERT INTO ' . $GLOBALS['xoopsDB']->prefix('profile_visibility') . ' (field_id, user_group, profile_group) ' . ' VALUES ' . " ({$gperm_itemid}, {$ugid}, {$pgid})";
+                    $GLOBALS['xoopsDB']->exec($sql);
+                }
+            }
+
+            //profile_install_setPermissions($object->getVar('field_id'), $module->getVar('mid'), $canedit, $visible);
+            unset($object);
+        }
+
+        // Copy data from profile table
+        foreach ($fields as $field) {
+            $GLOBALS['xoopsDB']->exec('UPDATE `' . $GLOBALS['xoopsDB']->prefix('profile_profile') . '` u, `' . $GLOBALS['xoopsDB']->prefix('user_profile') . "` p SET u.{$field} = p.{$field} WHERE u.profile_id=p.profileid");
+        }
+
+        // Drop old profile table
+        $sql = 'DROP TABLE ' . $GLOBALS['xoopsDB']->prefix('user_profile');
+        $GLOBALS['xoopsDB']->exec($sql);
+
+        // Drop old field module
+        $sql = 'DROP TABLE ' . $GLOBALS['xoopsDB']->prefix('user_profile_field');
+        $GLOBALS['xoopsDB']->exec($sql);
+
+        // Remove not used items
+        $sql = 'DELETE FROM ' . $GLOBALS['xoopsDB']->prefix('group_permission') . '   WHERE `gperm_modid` = ' . $module->getVar('mid') . " AND `gperm_name` IN ('profile_show', 'profile_visible')";
+        $GLOBALS['xoopsDB']->exec($sql);
+    }
+
+    if ($oldversion < '1.6.2') {
+        $GLOBALS['xoopsDB']->exec('UPDATE `' . $GLOBALS['xoopsDB']->prefix('profile_field') . "` SET `field_valuetype`=1 WHERE `field_name`='umode'");
+    }
+
+    if ($oldversion < '1.8.6') {
+        // delete old html template files
+        $templateDirectory = XOOPS_ROOT_PATH . '/modules/' . $module->getVar('dirname', 'n') . '/templates/';
+        $template_list     = array_diff(scandir($templateDirectory), ['..', '.']);
+        foreach ($template_list as $k => $v) {
+            $fileinfo = new SplFileInfo($templateDirectory . $v);
+            if ($fileinfo->getExtension() === 'html' && $fileinfo->getFilename() !== 'index.html') {
+                $filePath = $templateDirectory . $v;
+                if (is_file($filePath)) {
+                    unlink($filePath);
+                }
+            }
+        }
+
+        xoops_load('xoopsfile');
+        //delete /images directory
+        $imagesDirectory = XOOPS_ROOT_PATH . '/modules/' . $module->getVar('dirname', 'n') . '/images/';
+        $folderHandler   = XoopsFile::getHandler('folder', $imagesDirectory);
+        $folderHandler->delete($imagesDirectory);
+        //delete /templates/style.css file
+        $cssFile       = XOOPS_ROOT_PATH . '/modules/' . $module->getVar('dirname', 'n') . '/templates/style.css';
+        $folderHandler = XoopsFile::getHandler('file', $cssFile);
+        $folderHandler->delete($cssFile);
+        //delete .html entries from the tpl table
+        $sql = 'DELETE FROM ' . $GLOBALS['xoopsDB']->prefix('tplfile') . " WHERE `tpl_module` = '" . $module->getVar('dirname', 'n') . "' AND `tpl_file` LIKE '%.html%'";
+        $GLOBALS['xoopsDB']->exec($sql);
+    }
+
+    if ($oldversion < '1.8.8') {
+        // update user_sig field to use dhtml editor
+        $tables = new Xmf\Database\Tables();
+        $tables->useTable('profile_field');
+        $criteria = new Criteria('field_name', 'user_sig', '=');
+        $tables->update('profile_field', ['field_type' => 'dhtml'], $criteria);
+        $tables->executeQueue(true);
+    }
+
+    if ($oldversion < '1.9.2') {
+        // decrease field_name field's size from 200 to 64
+        $sql          = 'ALTER TABLE ' . $GLOBALS['xoopsDB']->prefix('profile_field') . " CHANGE `field_name` `field_name` VARCHAR(64) NOT NULL DEFAULT ''";
+        $GLOBALS['xoopsDB']->exec($sql);
+
+    }
+
+    $profile_handler = xoops_getModuleHandler('profile', $module->getVar('dirname', 'n'));
+    $profile_handler->cleanOrphan($GLOBALS['xoopsDB']->prefix('users'), 'uid', 'profile_id');
+    $field_handler = xoops_getModuleHandler('field', $module->getVar('dirname', 'n'));
+    $user_fields   = $field_handler->getUserVars();
+    $criteria      = new Criteria('field_name', array_values($user_fields), 'IN');
+    $field_handler->updateAll('field_config', 0, $criteria);
+
+    profile_update_multilingual_fields($module);
+
+    return $module->getErrors() === [];
+}
+
+/**
+ * Add the per-user language selector and normalize stock labels to constant names.
+ *
+ * The routine is intentionally idempotent so it can repair installations that
+ * were upgraded through an intermediate 2.8 development build.
+ */
+function profile_update_multilingual_fields(XoopsModule $module): int
+{
+    $changes = 0;
+
+    /** @var ProfileFieldHandler $fieldHandler */
+    $fieldHandler = xoops_getModuleHandler('field', 'profile');
+    $languageCriteria = new Criteria('field_name', 'user_language');
+    $languageFields = $fieldHandler->getObjects($languageCriteria);
+
+    if ($languageFields === []) {
+        /** @var ProfileCategoryHandler $categoryHandler */
+        $categoryHandler = xoops_getModuleHandler('category', 'profile');
+        $settingsCategories = $categoryHandler->getObjects(new Criteria('cat_weight', 3));
+        $settingsCategoryId = $settingsCategories === []
+            ? 3
+            : (int) reset($settingsCategories)->getVar('cat_id');
+
+        $languageField = $fieldHandler->create();
+        $languageField->setVar('cat_id', $settingsCategoryId);
+        $languageField->setVar('field_type', 'language');
+        $languageField->setVar('field_valuetype', XOBJ_DTYPE_TXTBOX);
+        $languageField->setVar('field_name', 'user_language');
+        $languageField->setVar('field_title', '_US_LANGUAGE');
+        $languageField->setVar('field_description', '_US_LANGUAGE_DESC');
+        $languageField->setVar('field_maxlength', 35);
+        $languageField->setVar('field_weight', 5);
+        $languageField->setVar('field_show', 0);
+        $languageField->setVar('field_edit', 1);
+        $languageField->setVar('field_config', 0);
+        $languageField->setVar('field_options', []);
+
+        $weightSql = 'UPDATE ' . $GLOBALS['xoopsDB']->prefix('profile_field')
+            . ' SET field_weight = field_weight + 1'
+            . ' WHERE cat_id = ' . $settingsCategoryId . ' AND field_weight >= 5';
+        if (!$GLOBALS['xoopsDB']->exec($weightSql)) {
+            $module->setErrors('Unable to adjust Profile language field ordering.');
+
+            return $changes;
+        }
+
+        $inserted = false;
+        try {
+            $inserted = (bool) $fieldHandler->insert($languageField, true);
+        } finally {
+            // A failed attempt must not shift every later field again on retry.
+            if (!$inserted) {
+                $restoreSql = 'UPDATE ' . $GLOBALS['xoopsDB']->prefix('profile_field')
+                    . ' SET field_weight = field_weight - 1'
+                    . ' WHERE cat_id = ' . $settingsCategoryId . ' AND field_weight >= 6';
+                if (!$GLOBALS['xoopsDB']->exec($restoreSql)) {
+                    $module->setErrors('Unable to restore Profile field ordering after failed language field creation.');
+                }
+            }
+        }
+        if (!$inserted) {
+            $module->setErrors('Unable to create the Profile language field.');
+
+            return $changes;
+        }
+        ++$changes;
+    }
+
+    // Repair edit permissions even when an earlier development upgrade added
+    // the field but stopped before completing its permission rows.
+    $languageFields = $fieldHandler->getObjects($languageCriteria);
+    if ($languageFields !== []) {
+        $languageField = reset($languageFields);
+        /** @var XoopsGroupPermHandler $groupPermHandler */
+        $groupPermHandler = xoops_getHandler('groupperm');
+        $assignedGroups = array_map('intval', $groupPermHandler->getGroupIds(
+            'profile_edit',
+            (int) $languageField->getVar('field_id'),
+            (int) $module->getVar('mid'),
+        ));
+        foreach ([XOOPS_GROUP_ADMIN, XOOPS_GROUP_USERS] as $groupId) {
+            if (!in_array((int) $groupId, $assignedGroups, true)) {
+                if ($groupPermHandler->addRight(
+                    'profile_edit',
+                    (int) $languageField->getVar('field_id'),
+                    (int) $groupId,
+                    (int) $module->getVar('mid'),
+                )) {
+                    ++$changes;
+                } else {
+                    $module->setErrors('Unable to grant Profile language edit permission.');
+                }
+            }
+        }
+    }
+
+    require_once XOOPS_ROOT_PATH . '/class/language/LabelResolver.php';
+    require_once XOOPS_ROOT_PATH . '/class/language/DatabaseLabelMigrator.php';
+    $migrator = new DatabaseLabelMigrator(XoopsDatabaseFactory::getDatabaseConnection());
+    if (!$migrator->migrateProfileLabels()) {
+        foreach ($migrator->errors() as $error) {
+            $module->setErrors($error);
+        }
+    }
+    $changes += $migrator->changes();
+
+    return $changes;
+}

@@ -1,0 +1,579 @@
+<?php declare(strict_types=1);
+/*
+ You may not change or alter any portion of this comment or credits
+ of supporting developers from this source code or any supporting source code
+ which is considered copyrighted (c) material of the original comment or credit authors.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
+
+/**
+ * @copyright       2000-2026 XOOPS Project (https://xoops.org)
+ * @license         https://www.fsf.org/copyleft/gpl.html GNU public license
+ * @since           1.0
+ * @author          trabis <lusopoemas@gmail.com>
+ * @author          The SmartFactory <www.smartfactory.ca>
+ */
+
+use Xmf\Request;
+use XoopsModules\Publisher\{
+    CategoryHandler,
+    Constants,
+    Helper,
+    Item,
+    Utility
+};
+
+require_once __DIR__ . '/admin_header.php';
+
+$helper = Helper::getInstance();
+
+$itemId = Request::getInt('itemid', Request::getInt('itemid', 0, 'POST'), 'GET');
+$op     = ($itemId > 0 || Request::getString('editor', '', 'POST')) ? 'mod' : '';
+//$op     = Request::getString('op', $op, 'GET');
+
+$op = Request::getString('op', Request::getString('op', $op, 'POST'), 'GET');
+
+$op = Request::getString('additem', '', 'POST') ? 'additem' : (Request::getString('del', '', 'POST') ? 'del' : $op);
+$isPost = 'POST' === Request::getMethod();
+$tokenError = false;
+if ($isPost && 'additem' === $op) {
+    if (!Utility::verifyFormToken()) {
+        $op = 'mod';
+        $tokenError = true;
+    }
+} elseif ($isPost || 'additem' === $op) {
+    Utility::requireFormToken();
+}
+
+// Where shall we start ?
+$submittedstartitem = Request::getInt('submittedstartitem', Request::getInt('submittedstartitem', 0, 'GET'), 'POST');
+$publishedstartitem = Request::getInt('publishedstartitem', Request::getInt('publishedstartitem', 0, 'GET'), 'POST');
+$expiredstartitem   = Request::getInt('publishedstartitem', Request::getInt('expiredstartitem', 0, 'GET'), 'POST');
+$offlinestartitem   = Request::getInt('offlinestartitem', Request::getInt('offlinestartitem', 0, 'GET'), 'POST');
+$rejectedstartitem  = Request::getInt('rejectedstartitem', Request::getInt('submittedstartitem', 0, 'GET'), 'POST');
+
+/** @var CategoryHandler $categoryHandler */
+$categoryHandler = $helper->getHandler('Category');
+
+switch ($op) {
+    case 'clone':
+        if (0 == $itemId) {
+            $totalcategories = $categoryHandler->getCategoriesCount(-1);
+            if (0 == $totalcategories) {
+                redirect_header('category.php?op=mod', 3, _AM_PUBLISHER_NEED_CATEGORY_ITEM);
+            }
+        }
+        Utility::cpHeader();
+        publisher_editItem(true, $itemId, true);
+        break;
+    case 'mod':
+        if (0 == $itemId) {
+            $totalcategories = $categoryHandler->getCategoriesCount(-1);
+            if (0 == $totalcategories) {
+                redirect_header('category.php?op=mod', 3, _AM_PUBLISHER_NEED_CATEGORY_ITEM);
+            }
+        }
+
+        Utility::cpHeader();
+        publisher_editItem(true, $itemId, false, $tokenError);
+        break;
+    case 'additem':
+        $redirectMsg = $errorMsg = '';
+        $notifToDo = [];
+        // Creating the item object
+        /** @var Item $itemObj */
+        if (0 != $itemId) {
+            $itemObj = $helper->getHandler('Item')
+                              ->get($itemId);
+        } else {
+            $itemObj = $helper->getHandler('Item')
+                              ->create();
+        }
+
+        $itemObj->setVarsFromRequest();
+
+        $oldStatus = $itemObj->status();
+        $newStatus = Request::getInt('status', Constants::PUBLISHER_STATUS_PUBLISHED); //_PUBLISHER_STATUS_NOTSET;
+
+        switch ($newStatus) {
+            case Constants::PUBLISHER_STATUS_SUBMITTED:
+                $errorMsg = _AM_PUBLISHER_ITEMNOTCREATED;
+                if (Constants::PUBLISHER_STATUS_NOTSET == $oldStatus) {
+                    $errorMsg = _AM_PUBLISHER_ITEMNOTUPDATED;
+                }
+                $redirectMsg = _AM_PUBLISHER_ITEM_RECEIVED_NEED_APPROVAL;
+                break;
+            case Constants::PUBLISHER_STATUS_PUBLISHED:
+                if ((Constants::PUBLISHER_STATUS_NOTSET == $oldStatus) || (Constants::PUBLISHER_STATUS_SUBMITTED == $oldStatus)) {
+                    $redirectMsg = _AM_PUBLISHER_SUBMITTED_APPROVE_SUCCESS;
+                    $notifToDo   = [Constants::PUBLISHER_NOTIFY_ITEM_PUBLISHED];
+                } else {
+                    $redirectMsg = _AM_PUBLISHER_PUBLISHED_MOD_SUCCESS;
+                }
+                $errorMsg = _AM_PUBLISHER_ITEMNOTUPDATED;
+                break;
+            case Constants::PUBLISHER_STATUS_OFFLINE:
+                $redirectMsg = _AM_PUBLISHER_OFFLINE_MOD_SUCCESS;
+                if (Constants::PUBLISHER_STATUS_NOTSET == $oldStatus) {
+                    $redirectMsg = _AM_PUBLISHER_OFFLINE_CREATED_SUCCESS;
+                }
+                $errorMsg = _AM_PUBLISHER_ITEMNOTUPDATED;
+                break;
+            case Constants::PUBLISHER_STATUS_REJECTED:
+                $errorMsg = _AM_PUBLISHER_ITEMNOTCREATED;
+                if (Constants::PUBLISHER_STATUS_NOTSET == $oldStatus) {
+                    $errorMsg = _AM_PUBLISHER_ITEMNOTUPDATED;
+                }
+                $redirectMsg = _AM_PUBLISHER_ITEM_REJECTED;
+                break;
+        }
+        $itemObj->setVar('status', $newStatus);
+
+        // Storing the item
+        if (!$itemObj->store()) {
+            redirect_header('<script>javascript:history.go(-1)</script>', 3, $errorMsg . Utility::formatErrors($itemObj->getErrors()));
+        }
+
+        // attach file if any
+        if (($item_upload_file = Request::getArray('item_upload_file', '', 'FILES')) && '' !== $item_upload_file['name']) {
+            $file_upload_result = Utility::uploadFile(false, false, $itemObj);
+            if (true !== $file_upload_result) {
+                redirect_header('<script>javascript:history.go(-1)</script>', 3, $file_upload_result);
+            }
+        }
+
+        // Send notifications
+        if ($notifToDo) {
+            $itemObj->sendNotifications($notifToDo);
+        }
+
+        redirect_header('item.php', 2, $redirectMsg);
+
+        break;
+    case 'del':
+        $itemObj = $helper->getHandler('Item')
+                          ->get($itemId);
+        $confirm = Request::getInt('confirm', 0, 'POST');
+
+        if ($confirm) {
+            if (!$helper->getHandler('Item')
+                        ->delete($itemObj)) {
+                redirect_header('item.php', 2, _AM_PUBLISHER_ITEM_DELETE_ERROR . Utility::formatErrors($itemObj->getErrors()));
+            }
+            redirect_header('item.php', 2, sprintf(_AM_PUBLISHER_ITEMISDELETED, $itemObj->getTitle()));
+        } else {
+            xoops_cp_header();
+            xoops_confirm(['op' => 'del', 'itemid' => $itemObj->itemid(), 'confirm' => 1, 'name' => $itemObj->getTitle()], 'item.php', _AM_PUBLISHER_DELETETHISITEM . " <br>'" . $itemObj->getTitle() . "'. <br> <br>", _AM_PUBLISHER_DELETE);
+            xoops_cp_footer();
+        }
+        exit();
+    case 'default':
+    default:
+        Utility::cpHeader();
+        //publisher_adminMenu(2, _AM_PUBLISHER_ITEMS);
+        xoops_load('XoopsPageNav');
+
+        echo "<br>\n";
+        echo '<form><div style="margin-bottom: 12px;">';
+        echo "<input type='button' name='button' onclick=\"location='item.php?op=mod'\" value='" . _AM_PUBLISHER_CREATEITEM . "'>&nbsp;&nbsp;";
+        echo '</div></form>';
+
+        $orderBy   = 'datesub';
+        $ascOrDesc = 'DESC';
+
+        // Display Submited articles
+        Utility::openCollapsableBar('submiteditemstable', 'submiteditemsicon', _AM_PUBLISHER_SUBMISSIONSMNGMT, _AM_PUBLISHER_SUBMITTED_EXP);
+
+        // Get the total number of submitted ITEM
+        $totalitems = $helper->getHandler('Item')
+                             ->getItemsCount(-1, [Constants::PUBLISHER_STATUS_SUBMITTED]);
+
+        $itemsObj = $helper->getHandler('Item')
+                           ->getAllSubmitted($helper->getConfig('idxcat_perpage'), $submittedstartitem, -1, $orderBy, $ascOrDesc);
+
+        $totalItemsOnPage = count($itemsObj);
+
+        echo "<table width='100%' cellspacing=1 cellpadding=3 border=0 class = outer>";
+        echo '<tr>';
+        echo "<th width='40' class='bg3' align='center'><strong>" . _AM_PUBLISHER_ITEMID . '</strong></td>';
+        echo "<th width='20%' class='bg3' align='left'><strong>" . _AM_PUBLISHER_ITEMCATEGORYNAME . '</strong></td>';
+        echo "<th class='bg3' align='left'><strong>" . _AM_PUBLISHER_TITLE . '</strong></td>';
+        echo "<th width='90' class='bg3' align='center'><strong>" . _AM_PUBLISHER_EXPIRE . '</strong></td>';
+        echo "<th width='90' class='bg3' align='center'><strong>" . _AM_PUBLISHER_CREATED . '</strong></td>';
+        echo "<th width='90' class='bg3' align='center'><strong>" . _AM_PUBLISHER_AUTHOR . '</strong></td>';
+        echo "<th width='80' class='bg3' align='center'><strong>" . _AM_PUBLISHER_ACTION . '</strong></td>';
+        echo '</tr>';
+        if ($totalitems > 0) {
+            for ($i = 0; $i < $totalItemsOnPage; ++$i) {
+                $categoryObj = $itemsObj[$i]->getCategory();
+
+                $approve = "<a href='item.php?op=mod&itemid=" . $itemsObj[$i]->itemid() . "'>" . $icons['moderate'] . '</a>&nbsp;';
+                $clone   = '';
+                $delete  = "<a href='item.php?op=del&itemid=" . $itemsObj[$i]->itemid() . "'>" . $icons['delete'] . '</a>';
+                $modify  = '';
+
+                echo '<tr>';
+                echo "<td class='head' align='center'>" . $itemsObj[$i]->itemid() . '</td>';
+                echo "<td class='even' align='left'>" . $categoryObj->getCategoryLink() . '</td>';
+                echo "<td class='even' align='left'><a href='" . PUBLISHER_URL . '/item.php?itemid=' . $itemsObj[$i]->itemid() . "'>" . $itemsObj[$i]->getTitle() . '</a></td>';
+                echo "<td class='even' align='center'>" . $itemsObj[$i]->getDateExpire() . '</td>';
+                echo "<td class='even' align='center'>" . $itemsObj[$i]->getDatesub() . '</td>';
+                echo "<td class='even' align='center'>" . $itemsObj[$i]->getWho() . '</td>';
+                echo "<td class='even' align='center'> $approve $clone $modify $delete </td>";
+                echo '</tr>';
+            }
+        } else {
+            $itemId = 0;
+            echo '<tr>';
+            echo "<td class='head' align='center' colspan= '7'>" . _AM_PUBLISHER_NOITEMS_SUBMITTED . '</td>';
+            echo '</tr>';
+        }
+        echo "</table>\n";
+        echo "<br>\n";
+
+        $pagenav = new \XoopsPageNav($totalitems, $helper->getConfig('idxcat_perpage'), $submittedstartitem, 'submittedstartitem');
+        echo '<div style="text-align:right;">' . $pagenav->renderNav() . '</div>';
+
+        Utility::closeCollapsableBar('submiteditemstable', 'submiteditemsicon');
+
+        // Display Published articles
+        Utility::openCollapsableBar('item_publisheditemstable', 'item_publisheditemsicon', _AM_PUBLISHER_PUBLISHEDITEMS, _AM_PUBLISHER_PUBLISHED_DSC);
+
+        // Get the total number of published ITEM
+        $totalitems = $helper->getHandler('Item')
+                             ->getItemsCount(-1, [Constants::PUBLISHER_STATUS_PUBLISHED]);
+
+        $itemsObj = $helper->getHandler('Item')
+                           ->getAllPublished($helper->getConfig('idxcat_perpage'), $publishedstartitem, -1, $orderBy, $ascOrDesc, '', true, 'none', false);
+
+        $totalItemsOnPage = count($itemsObj);
+
+        echo "<table width='100%' cellspacing=1 cellpadding=3 border=0 class = outer>";
+        echo '<tr>';
+        echo "<th width='40' class='bg3' align='center'><strong>" . _AM_PUBLISHER_ITEMID . '</strong></td>';
+        echo "<th width='20%' class='bg3' align='left'><strong>" . _AM_PUBLISHER_ITEMCATEGORYNAME . '</strong></td>';
+        echo "<th class='bg3' align='left'><strong>" . _AM_PUBLISHER_TITLE . '</strong></td>';
+        echo "<th width='30' class='bg3' align='center'><strong>" . _AM_PUBLISHER_ITEM_VIEWS . '</strong></td>';
+        echo "<th width='90' class='bg3' align='center'><strong>" . _AM_PUBLISHER_EXPIRE . '</strong></td>';
+        echo "<th width='90' class='bg3' align='center'><strong>" . _AM_PUBLISHER_CREATED . '</strong></td>';
+        echo "<th width='90' class='bg3' align='center'><strong>" . _AM_PUBLISHER_AUTHOR . '</strong></td>';
+        echo "<th width='80' class='bg3' align='center'><strong>" . _AM_PUBLISHER_ACTION . '</strong></td>';
+        echo '</tr>';
+        if ($totalitems > 0) {
+            for ($i = 0; $i < $totalItemsOnPage; ++$i) {
+                $categoryObj = $itemsObj[$i]->getCategory();
+
+                $modify = "<a href='item.php?op=mod&itemid=" . $itemsObj[$i]->itemid() . "'>" . $icons['edit'] . '</a>';
+                $delete = "<a href='item.php?op=del&itemid=" . $itemsObj[$i]->itemid() . "'>" . $icons['delete'] . '</a>';
+                $clone  = "<a href='item.php?op=clone&itemid=" . $itemsObj[$i]->itemid() . "'>" . $icons['clone'] . '</a>';
+
+                echo '<tr>';
+                echo "<td class='head' align='center'>" . $itemsObj[$i]->itemid() . '</td>';
+                echo "<td class='even' align='left'>" . $categoryObj->getCategoryLink() . '</td>';
+                echo "<td class='even' align='left'>" . $itemsObj[$i]->getItemLink() . '</td>';
+                echo "<td class='even' align='center'>" . $itemsObj[$i]->counter() . '</td>';
+                echo "<td class='even' align='center'>" . $itemsObj[$i]->getDateExpire() . '</td>';
+                echo "<td class='even' align='center'>" . $itemsObj[$i]->getDatesub() . '</td>';
+                echo "<td class='even' align='center'>" . $itemsObj[$i]->getWho() . '</td>';
+                echo "<td class='even' align='center'> $modify $delete $clone</td>";
+                echo '</tr>';
+            }
+        } else {
+            $itemId = 0;
+            echo '<tr>';
+            echo "<td class='head' align='center' colspan= '7'>" . _AM_PUBLISHER_NOITEMS . '</td>';
+            echo '</tr>';
+        }
+        echo "</table>\n";
+        echo "<br>\n";
+
+        $pagenav = new \XoopsPageNav($totalitems, $helper->getConfig('idxcat_perpage'), $publishedstartitem, 'publishedstartitem');
+        echo '<div style="text-align:right;">' . $pagenav->renderNav() . '</div>';
+
+        Utility::closeCollapsableBar('item_publisheditemstable', 'item_publisheditemsicon');
+
+        // Display Offline articles
+        Utility::openCollapsableBar('offlineitemstable', 'offlineitemsicon', _AM_PUBLISHER_ITEMS . ' ' . _CO_PUBLISHER_OFFLINE, _AM_PUBLISHER_OFFLINE_EXP);
+
+        $totalitems = $helper->getHandler('Item')
+                             ->getItemsCount(-1, [Constants::PUBLISHER_STATUS_OFFLINE]);
+
+        $itemsObj = $helper->getHandler('Item')
+                           ->getAllOffline($helper->getConfig('idxcat_perpage'), $offlinestartitem, -1, $orderBy, $ascOrDesc);
+
+        $totalItemsOnPage = count($itemsObj);
+
+        echo "<table width='100%' cellspacing=1 cellpadding=3 border=0 class = outer>";
+        echo '<tr>';
+        echo "<th width='40' class='bg3' align='center'><strong>" . _AM_PUBLISHER_ITEMID . '</strong></td>';
+        echo "<th width='20%' class='bg3' align='left'><strong>" . _AM_PUBLISHER_ITEMCATEGORYNAME . '</strong></td>';
+        echo "<th class='bg3' align='left'><strong>" . _AM_PUBLISHER_TITLE . '</strong></td>';
+        echo "<th width='30' class='bg3' align='center'><strong>" . _AM_PUBLISHER_ITEM_VIEWS . '</strong></td>';
+        echo "<th width='90' class='bg3' align='center'><strong>" . _AM_PUBLISHER_EXPIRE . '</strong></td>';
+        echo "<th width='90' class='bg3' align='center'><strong>" . _AM_PUBLISHER_CREATED . '</strong></td>';
+        echo "<th width='90' class='bg3' align='center'><strong>" . _AM_PUBLISHER_AUTHOR . '</strong></td>';
+
+        echo "<th width='80' class='bg3' align='center'><strong>" . _AM_PUBLISHER_ACTION . '</strong></td>';
+        echo '</tr>';
+        if ($totalitems > 0) {
+            for ($i = 0; $i < $totalItemsOnPage; ++$i) {
+                $categoryObj = $itemsObj[$i]->getCategory();
+
+                $modify = "<a href='item.php?op=mod&itemid=" . $itemsObj[$i]->itemid() . "'>" . $icons['edit'] . '</a>';
+                $delete = "<a href='item.php?op=del&itemid=" . $itemsObj[$i]->itemid() . "'>" . $icons['delete'] . '</a>';
+                $clone  = "<a href='item.php?op=clone&itemid=" . $itemsObj[$i]->itemid() . "'>" . $icons['clone'] . '</a>';
+
+                echo '<tr>';
+                echo "<td class='head' align='center'>" . $itemsObj[$i]->itemid() . '</td>';
+                echo "<td class='even' align='left'>" . $categoryObj->getCategoryLink() . '</td>';
+                echo "<td class='even' align='left'>" . $itemsObj[$i]->getItemLink() . '</td>';
+                echo "<td class='even' align='center'>" . $itemsObj[$i]->counter() . '</td>';
+                echo "<td class='even' align='center'>" . $itemsObj[$i]->getDateExpire() . '</td>';
+                echo "<td class='even' align='center'>" . $itemsObj[$i]->getDatesub() . '</td>';
+                echo "<td class='even' align='center'>" . $itemsObj[$i]->getWho() . '</td>';
+                echo "<td class='even' align='center'>  $modify $delete $clone</td>";
+                echo '</tr>';
+            }
+        } else {
+            $itemId = 0;
+            echo '<tr>';
+            echo "<td class='head' align='center' colspan= '7'>" . _AM_PUBLISHER_NOITEMS_OFFLINE . '</td>';
+            echo '</tr>';
+        }
+        echo "</table>\n";
+        echo "<br>\n";
+
+        $pagenav = new \XoopsPageNav($totalitems, $helper->getConfig('idxcat_perpage'), $offlinestartitem, 'offlinestartitem');
+        echo '<div style="text-align:right;">' . $pagenav->renderNav() . '</div>';
+
+        Utility::closeCollapsableBar('offlineitemstable', 'offlineitemsicon');
+
+        // Display Rejected articles
+        Utility::openCollapsableBar('Rejecteditemstable', 'rejecteditemsicon', _AM_PUBLISHER_REJECTED_ITEM, _AM_PUBLISHER_REJECTED_ITEM_EXP, _AM_PUBLISHER_SUBMITTED_EXP);
+
+        // Get the total number of Rejected ITEM
+        $totalitems = $helper->getHandler('Item')
+                             ->getItemsCount(-1, [Constants::PUBLISHER_STATUS_REJECTED]);
+        $itemsObj   = $helper->getHandler('Item')
+                             ->getAllRejected($helper->getConfig('idxcat_perpage'), $rejectedstartitem, -1, $orderBy, $ascOrDesc);
+
+        $totalItemsOnPage = count($itemsObj);
+
+        echo "<table width='100%' cellspacing=1 cellpadding=3 border=0 class = outer>";
+        echo '<tr>';
+        echo "<th width='40' class='bg3' align='center'><strong>" . _AM_PUBLISHER_ITEMID . '</strong></td>';
+        echo "<th width='20%' class='bg3' align='left'><strong>" . _AM_PUBLISHER_ITEMCATEGORYNAME . '</strong></td>';
+        echo "<th class='bg3' align='left'><strong>" . _AM_PUBLISHER_TITLE . '</strong></td>';
+        echo "<th width='90' class='bg3' align='center'><strong>" . _AM_PUBLISHER_EXPIRE . '</strong></td>';
+        echo "<th width='90' class='bg3' align='center'><strong>" . _AM_PUBLISHER_CREATED . '</strong></td>';
+        echo "<th width='90' class='bg3' align='center'><strong>" . _AM_PUBLISHER_AUTHOR . '</strong></td>';
+        echo "<th width='80' class='bg3' align='center'><strong>" . _AM_PUBLISHER_ACTION . '</strong></td>';
+        echo '</tr>';
+
+        if ($totalitems > 0) {
+            for ($i = 0; $i < $totalItemsOnPage; ++$i) {
+                $categoryObj = $itemsObj[$i]->getCategory();
+
+                $modify = "<a href='item.php?op=mod&itemid=" . $itemsObj[$i]->itemid() . "'>" . $icons['edit'] . '</a>';
+                $delete = "<a href='item.php?op=del&itemid=" . $itemsObj[$i]->itemid() . "'>" . $icons['delete'] . '</a>';
+                $clone  = "<a href='item.php?op=clone&itemid=" . $itemsObj[$i]->itemid() . "'>" . $icons['clone'] . '</a>';
+
+                echo '<tr>';
+                echo "<td class='head' align='center'>" . $itemsObj[$i]->itemid() . '</td>';
+                echo "<td class='even' align='left'>" . $categoryObj->getCategoryLink() . '</td>';
+                echo "<td class='even' align='left'>" . $itemsObj[$i]->getItemLink() . '</td>';
+                echo "<td class='even' align='center'>" . $itemsObj[$i]->getDateExpire() . '</td>';
+                echo "<td class='even' align='center'>" . $itemsObj[$i]->getDatesub() . '</td>';
+                echo "<td class='even' align='center'>" . $itemsObj[$i]->getWho() . '</td>';
+                echo "<td class='even' align='center'> $modify $delete $clone</td>";
+                echo '</tr>';
+            }
+        } else {
+            $itemId = 0;
+            echo '<tr>';
+            echo "<td class='head' align='center' colspan= '7'>" . _AM_PUBLISHER_NOITEMS_REJECTED . '</td>';
+            echo '</tr>';
+        }
+        echo "</table>\n";
+        echo "<br>\n";
+
+        $pagenav = new \XoopsPageNav($totalitems, $helper->getConfig('idxcat_perpage'), $rejectedstartitem, 'rejectedstartitem');
+        echo '<div style="text-align:right;">' . $pagenav->renderNav() . '</div>';
+
+        Utility::closeCollapsableBar('Rejecteditemstable', 'rejecteditemsicon');
+        break;
+}
+require_once __DIR__ . '/admin_footer.php';
+
+/**
+ * @param bool $showmenu
+ * @param int  $itemId
+ * @param bool $clone
+ * @param bool $tokenError
+ */
+function publisher_editItem($showmenu = false, $itemId = 0, $clone = false, $tokenError = false): void
+{
+    $helper = Helper::getInstance();
+
+    xoops_load('XoopsFormLoader');
+
+    $formTpl = new \XoopsTpl();
+    //publisher_submit.html
+
+    // if there is a parameter, and the id exists, retrieve data: we're editing a item
+
+    if (0 !== $itemId) {
+        // Creating the ITEM object
+        /** @var Item $itemObj */
+        $itemObj = $helper->getHandler('Item')
+                          ->get($itemId);
+
+        if (null === $itemObj) {
+            redirect_header('item.php', 1, _AM_PUBLISHER_NOITEMSELECTED);
+        }
+
+        if ($clone) {
+            $itemObj->setNew();
+            $itemObj->setVar('itemid', 0);
+            $itemObj->setVar('status', Constants::PUBLISHER_STATUS_NOTSET);
+            $itemObj->setVar('datesub', time());
+        }
+
+        switch ($itemObj->getVar('status')) {
+            case Constants::PUBLISHER_STATUS_SUBMITTED:
+                $breadcrumbAction1 = _CO_PUBLISHER_SUBMITTED;
+                $breadcrumbAction2 = _AM_PUBLISHER_APPROVING;
+                $pageTitle         = _AM_PUBLISHER_SUBMITTED_TITLE;
+                $pageInfo          = _AM_PUBLISHER_SUBMITTED_INFO;
+                $buttonCaption     = _AM_PUBLISHER_APPROVE;
+                $newStatus         = Constants::PUBLISHER_STATUS_PUBLISHED;
+                break;
+            case Constants::PUBLISHER_STATUS_PUBLISHED:
+                $breadcrumbAction1 = _CO_PUBLISHER_PUBLISHED;
+                $breadcrumbAction2 = _AM_PUBLISHER_EDITING;
+                $pageTitle         = _AM_PUBLISHER_PUBLISHEDEDITING;
+                $pageInfo          = _AM_PUBLISHER_PUBLISHEDEDITING_INFO;
+                $buttonCaption     = _AM_PUBLISHER_MODIFY;
+                $newStatus         = Constants::PUBLISHER_STATUS_PUBLISHED;
+                break;
+            case Constants::PUBLISHER_STATUS_OFFLINE:
+                $breadcrumbAction1 = _CO_PUBLISHER_OFFLINE;
+                $breadcrumbAction2 = _AM_PUBLISHER_EDITING;
+                $pageTitle         = _AM_PUBLISHER_OFFLINEEDITING;
+                $pageInfo          = _AM_PUBLISHER_OFFLINEEDITING_INFO;
+                $buttonCaption     = _AM_PUBLISHER_MODIFY;
+                $newStatus         = Constants::PUBLISHER_STATUS_OFFLINE;
+                break;
+            case Constants::PUBLISHER_STATUS_REJECTED:
+                $breadcrumbAction1 = _CO_PUBLISHER_REJECTED;
+                $breadcrumbAction2 = _AM_PUBLISHER_REJECTED;
+                $pageTitle         = _AM_PUBLISHER_REJECTED_EDIT;
+                $pageInfo          = _AM_PUBLISHER_REJECTED_EDIT_INFO;
+                $buttonCaption     = _AM_PUBLISHER_MODIFY;
+                $newStatus         = Constants::PUBLISHER_STATUS_REJECTED;
+                break;
+            case Constants::PUBLISHER_STATUS_NOTSET: // Then it's a clone...
+                $breadcrumbAction1 = _AM_PUBLISHER_ITEMS;
+                $breadcrumbAction2 = _AM_PUBLISHER_CLONE_NEW;
+                $buttonCaption     = _AM_PUBLISHER_CREATE;
+                $newStatus         = Constants::PUBLISHER_STATUS_PUBLISHED;
+                $pageTitle         = _AM_PUBLISHER_ITEM_DUPLICATING;
+                $pageInfo          = _AM_PUBLISHER_ITEM_DUPLICATING_DSC;
+                break;
+            case 'default':
+            default:
+                $breadcrumbAction1 = _AM_PUBLISHER_ITEMS;
+                $breadcrumbAction2 = _AM_PUBLISHER_EDITING;
+                $pageTitle         = _AM_PUBLISHER_PUBLISHEDEDITING;
+                $pageInfo          = _AM_PUBLISHER_PUBLISHEDEDITING_INFO;
+                $buttonCaption     = _AM_PUBLISHER_MODIFY;
+                $newStatus         = Constants::PUBLISHER_STATUS_PUBLISHED;
+                break;
+        }
+
+        $categoryObj = $itemObj->getCategory();
+
+        echo "<br>\n";
+        Utility::openCollapsableBar('edititemtable', 'edititemicon', $pageTitle, $pageInfo);
+
+        if ($clone) {
+            echo '<form><div style="margin-bottom: 10px;">';
+            echo "<input type='button' name='button' onclick=\"location='item.php?op=clone&itemid=" . $itemObj->getVar('itemid') . "'\" value='" . _AM_PUBLISHER_CLONE_ITEM . "'>&nbsp;&nbsp;";
+            echo '</div></form>';
+        }
+    } else {
+        // there's no parameter, so we're adding an item
+        /** @var Item $itemObj */
+        $itemObj = $helper->getHandler('Item')->create();
+        $itemObj->setVarsFromRequest();
+
+        /** @var CategoryHandler $categoryHandler */
+        $categoryHandler = $helper->getHandler('Category');
+        $categoryObj       = $categoryHandler->create();
+        $breadcrumbAction1 = _AM_PUBLISHER_ITEMS;
+        $breadcrumbAction2 = _AM_PUBLISHER_CREATINGNEW;
+        $buttonCaption     = _AM_PUBLISHER_CREATE;
+        $newStatus         = Constants::PUBLISHER_STATUS_PUBLISHED;
+
+        $categoryObj->setVar('categoryid', Request::getInt('categoryid', 0, 'GET'));
+
+        Utility::openCollapsableBar('createitemtable', 'createitemicon', _AM_PUBLISHER_ITEM_CREATING, _AM_PUBLISHER_ITEM_CREATING_DSC);
+    }
+
+    if ($tokenError) {
+        if (0 !== $itemId) {
+            $itemObj->setVarsFromRequest();
+        }
+        $formTpl->assign('langIntroText', _CO_PUBLISHER_BAD_TOKEN);
+    }
+
+    $sform = $itemObj->getForm(_AM_PUBLISHER_ITEMS);
+
+    $sform->assign($formTpl);
+    $formTpl->display('db:publisher_submit.tpl');
+
+    Utility::closeCollapsableBar('edititemtable', 'edititemicon');
+
+    Utility::openCollapsableBar('pagewraptable', 'pagewrapicon', _AM_PUBLISHER_PAGEWRAP, _AM_PUBLISHER_PAGEWRAPDSC);
+
+    $dir = Utility::getPageWrapDirectory();
+
+    if (null === $dir || !is_writable($dir)) {
+        echo "<span style='color:#ff0000;'><h4>" . _AM_PUBLISHER_PERMERROR . '</h4></span>';
+    }
+
+    // Upload File
+    echo "<form name='form_name2' id='form_name2' action='pw_upload_file.php' method='post' enctype='multipart/form-data'>";
+    echo $GLOBALS['xoopsSecurity']->getTokenHTML();
+    echo "<table cellspacing='1' width='100%' class='outer'>";
+    echo "<tr><th colspan='2'>" . _AM_PUBLISHER_UPLOAD_FILE . '</th></tr>';
+    echo "<tr valign='top' align='left'><td class='head'>" . _AM_PUBLISHER_SEARCH_PW . "</td><td class='even'><input type='file' name='fileupload' id='fileupload' size='30'></td></tr>";
+    echo "<tr valign='top' align='left'><td class='head'><input type='hidden' name='MAX_FILE_SIZE' id='op' value='500000'></td><td class='even'><input type='submit' name='submit' value='" . _AM_PUBLISHER_UPLOAD . "'></td></tr>";
+    echo "<input type='hidden' name='itemid' value='" . (int) $itemId . "'>";
+    echo '</table>';
+    echo '</form>';
+
+    // Delete File
+    $form = new \XoopsThemeForm(_CO_PUBLISHER_DELETEFILE, 'form_name', 'pw_delete_file.php');
+
+    $pWrapSelect = new \XoopsFormSelect(Utility::getUploadDir(true, 'content'), 'address');
+    foreach (null === $dir ? [] : (scandir($dir) ?: []) as $file) {
+        if (null !== Utility::getPageWrapFile($file)) {
+            $pWrapSelect->addOption($file, $file);
+        }
+    }
+    $form->addElement($pWrapSelect);
+
+    $delfile = 'delfile';
+    $form->addElement(new \XoopsFormHidden('op', $delfile));
+    $submit = new \XoopsFormButton('', 'submit', _AM_PUBLISHER_BUTTON_DELETE, 'submit');
+    $form->addElement($submit);
+
+    $form->addElement(new \XoopsFormHidden('itemid', $itemId));
+    $form->display();
+
+    Utility::closeCollapsableBar('pagewraptable', 'pagewrapicon');
+}

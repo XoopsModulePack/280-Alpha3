@@ -1,0 +1,46 @@
+XOOPS 2.8.0-alpha3 includes the following third-party packages.
+
+boenrobot/money_format_polyfill               1.0.2        MIT
+chillerlan/php-qrcode                         6.0.1        MIT, Apache-2.0
+chillerlan/php-settings-container             3.3.0        MIT
+composer/semver                               3.6.2        MIT
+dflydev/apache-mime-types                     v1.0.1       MIT
+erusev/parsedown                              1.8.0        MIT
+ezyang/htmlpurifier                           v4.19.1      LGPL-2.1-or-later
+fakerphp/faker                                v1.24.1      MIT
+firebase/php-jwt                              v7.3.1       BSD-3-Clause
+kint-php/kint                                 6.1.1        MIT
+monolog/monolog                               3.14.0       MIT
+php-debugbar/php-debugbar                     v3.8.3       MIT
+phpmailer/phpmailer                           v7.5.0       LGPL-2.1-only
+psr/container                                 2.0.2        MIT
+psr/log                                       3.0.2        MIT
+punic/punic                                   3.8.2        MIT
+smarty/smarty                                 v5.9.5       LGPL-3.0
+smottt/wideimage                              1.1.4        GPL-2.0, LGPL-2.1
+symfony/deprecation-contracts                 v3.8.1       MIT
+symfony/polyfill-ctype                        v1.37.0      MIT
+symfony/polyfill-mbstring                     v1.44.1      MIT
+symfony/var-dumper                            v7.4.26      MIT
+symfony/yaml                                  v7.4.27      MIT
+tecnickcom/tc-lib-barcode                     2.18.0       LGPL-3.0-or-later
+tecnickcom/tc-lib-color                       3.3.0        LGPL-3.0-or-later
+tecnickcom/tc-lib-file                        3.10.0       LGPL-3.0-or-later
+tecnickcom/tc-lib-pdf                         8.95.1       LGPL-3.0-or-later
+tecnickcom/tc-lib-pdf-encrypt                 2.13.0       LGPL-3.0-or-later
+tecnickcom/tc-lib-pdf-filter                  2.12.0       LGPL-3.0-or-later
+tecnickcom/tc-lib-pdf-font                    4.15.0       LGPL-3.0-or-later
+tecnickcom/tc-lib-pdf-graph                   2.21.0       LGPL-3.0-or-later
+tecnickcom/tc-lib-pdf-image                   3.17.0       LGPL-3.0-or-later
+tecnickcom/tc-lib-pdf-page                    4.21.0       LGPL-3.0-or-later
+tecnickcom/tc-lib-pdf-parser                  3.17.0       LGPL-3.0-or-later
+tecnickcom/tc-lib-pdf-sign                    2.1.0        LGPL-3.0-or-later
+tecnickcom/tc-lib-unicode                     3.5.0        LGPL-3.0-or-later
+tecnickcom/tc-lib-unicode-data                3.2.0        LGPL-3.0-or-later
+tecnickcom/tcpdf                              7.1.1        LGPL-3.0-or-later
+webmozart/assert                              2.6.0        MIT
+xoops/helpers                                 v1.2.1       MIT
+xoops/moduletools                             v1.11.0      GPL-2.0-or-later
+xoops/regdom                                  v2.1.1       (Apache-2.0 OR MPL-2.0)
+xoops/smartyextensions                        v2.0.0       GPL-2.0-or-later
+xoops/xmf                                     v1.6.1       GPL-2.0-or-later

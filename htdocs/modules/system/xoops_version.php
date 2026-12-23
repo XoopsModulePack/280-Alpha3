@@ -1,0 +1,505 @@
+<?php
+/*
+ * You may not change or alter any portion of this comment or credits
+ * of supporting developers from this source code or any supporting source code
+ * which is considered copyrighted (c) material of the original comment or credit authors.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
+
+/**
+ * @copyright    2000-2026 XOOPS Project (https://xoops.org)
+ * @license      GNU GPL 2.0 or later (https://www.gnu.org/licenses/gpl-2.0.html)
+ * @author       XOOPS Development Team, Kazumi Ono (AKA onokazu)
+ */
+xoops_loadLanguage('modinfo', 'system');
+
+$modversion['name']        = _MI_SYSTEM_NAME;
+$modversion['version']     = '2.1.15-Beta';
+$modversion['description'] = _MI_SYSTEM_DESC;
+$modversion['author']      = '';
+$modversion['credits']     = 'The XOOPS Project; MusS, Kraven30, Mage';
+$modversion['help']        = 'system.tpl';
+$modversion['license']     = 'GPL see LICENSE';
+$modversion['official']    = 1;
+$modversion['image']       = 'images/system_slogo.png';
+$modversion['dirname']     = 'system';
+$modversion['icon']        = 'fa-solid fa-gear';
+
+// Admin things
+$modversion['hasAdmin']   = 1;
+$modversion['adminindex'] = 'admin.php';
+$modversion['adminmenu']  = 'menu.php';
+
+$modversion['onInstall'] = 'include/update.php';
+$modversion['onUpdate'] = 'include/update.php';
+
+// Templates
+$modversion['templates'][] = ['file' => 'system_imagemanager.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_imagemanager2.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_userinfo.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_userform.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_rss.tpl', 'description' => ''];
+// Shared Administration menu for front-end themes. A theme overrides the renderer at
+// themes/{theme}/modules/system/system_adminmenu.tpl; the item list stays in the data file.
+$modversion['templates'][] = ['file' => 'system_adminmenu.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_adminmenu_data.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_adminmenu_js.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_redirect.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_comment.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_comments_controls.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_comments_flat.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_comments_thread.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_comments_nest.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_siteclosed.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_user2fa.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_user2fa_manage.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_dummy.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_notification_list.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_notification_select.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_block_dummy.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_homepage.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_bannerlogin.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_banner.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_bannerdisplay.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_search.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_popup_header.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_popup_footer.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_trigger_uploads.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_confirm.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_pagenav.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_misc_avatars.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_misc_friend.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_misc_online.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_misc_smilies.tpl', 'description' => ''];
+$modversion['templates'][] = ['file' => 'system_lostpass.tpl', 'description' => ''];
+
+// Admin Templates
+$modversion['templates'][] = ['file' => 'system_header.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_banners.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_modules.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_modules_confirm.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_avatars.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_smilies.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_blocks.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_blocks_item.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_comments.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_userrank.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_users.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_preferences.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_mailusers.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_groups.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_images.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_templates.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_index.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_maintenance.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_help.tpl', 'description' => '', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_menus.tpl', 'description' => 'Manage front-end navigation menus.', 'type' => 'admin'];
+$modversion['templates'][] = ['file' => 'system_languages.tpl', 'description' => 'Manage locales, language packs, and translation overrides.', 'type' => 'admin'];
+
+// Blocks
+$modversion['blocks'][] = [
+    'file'        => 'system_blocks.php',
+    'name'        => _MI_SYSTEM_BNAME2,
+    'description' => 'Shows user block',
+    'show_func'   => 'b_system_user_show',
+    'template'    => 'system_block_user.tpl',
+];
+
+$modversion['blocks'][2]['file']        = 'system_blocks.php';
+$modversion['blocks'][2]['name']        = _MI_SYSTEM_BNAME3;
+$modversion['blocks'][2]['description'] = 'Shows login form';
+$modversion['blocks'][2]['show_func']   = 'b_system_login_show';
+$modversion['blocks'][2]['template']    = 'system_block_login.tpl';
+
+$modversion['blocks'][3]['file']        = 'system_blocks.php';
+$modversion['blocks'][3]['name']        = _MI_SYSTEM_BNAME4;
+$modversion['blocks'][3]['description'] = 'Shows search form block';
+$modversion['blocks'][3]['show_func']   = 'b_system_search_show';
+$modversion['blocks'][3]['template']    = 'system_block_search.tpl';
+
+$modversion['blocks'][4]['file']        = 'system_blocks.php';
+$modversion['blocks'][4]['name']        = _MI_SYSTEM_BNAME5;
+$modversion['blocks'][4]['description'] = 'Shows contents waiting for approval';
+$modversion['blocks'][4]['show_func']   = 'b_system_waiting_show';
+$modversion['blocks'][4]['template']    = 'system_block_waiting.tpl';
+
+$modversion['blocks'][5]['file']        = 'system_blocks.php';
+$modversion['blocks'][5]['name']        = _MI_SYSTEM_BNAME6;
+$modversion['blocks'][5]['description'] = 'Shows the main navigation menu of the site';
+$modversion['blocks'][5]['show_func']   = 'b_system_main_show';
+$modversion['blocks'][5]['template']    = 'system_block_mainmenu.tpl';
+
+$modversion['blocks'][6]['file']        = 'system_blocks.php';
+$modversion['blocks'][6]['name']        = _MI_SYSTEM_BNAME7;
+$modversion['blocks'][6]['description'] = 'Shows basic info about the site and a link to Recommend Us pop up window';
+$modversion['blocks'][6]['show_func']   = 'b_system_info_show';
+$modversion['blocks'][6]['edit_func']   = 'b_system_info_edit';
+$modversion['blocks'][6]['options']     = '320|190|s_poweredby.png|1';
+$modversion['blocks'][6]['template']    = 'system_block_siteinfo.tpl';
+
+$modversion['blocks'][7]['file']        = 'system_blocks.php';
+$modversion['blocks'][7]['name']        = _MI_SYSTEM_BNAME8;
+$modversion['blocks'][7]['description'] = 'Displays users/guests currently online';
+$modversion['blocks'][7]['show_func']   = 'b_system_online_show';
+$modversion['blocks'][7]['template']    = 'system_block_online.tpl';
+
+$modversion['blocks'][8]['file']        = 'system_blocks.php';
+$modversion['blocks'][8]['name']        = _MI_SYSTEM_BNAME9;
+$modversion['blocks'][8]['description'] = 'Top posters';
+$modversion['blocks'][8]['show_func']   = 'b_system_topposters_show';
+$modversion['blocks'][8]['options']     = '10|1';
+$modversion['blocks'][8]['edit_func']   = 'b_system_topposters_edit';
+$modversion['blocks'][8]['template']    = 'system_block_topusers.tpl';
+
+$modversion['blocks'][9]['file']        = 'system_blocks.php';
+$modversion['blocks'][9]['name']        = _MI_SYSTEM_BNAME10;
+$modversion['blocks'][9]['description'] = 'Shows most recent users';
+$modversion['blocks'][9]['show_func']   = 'b_system_newmembers_show';
+$modversion['blocks'][9]['options']     = '10|1';
+$modversion['blocks'][9]['edit_func']   = 'b_system_newmembers_edit';
+$modversion['blocks'][9]['template']    = 'system_block_newusers.tpl';
+
+$modversion['blocks'][10]['file']        = 'system_blocks.php';
+$modversion['blocks'][10]['name']        = _MI_SYSTEM_BNAME11;
+$modversion['blocks'][10]['description'] = 'Shows most recent comments';
+$modversion['blocks'][10]['show_func']   = 'b_system_comments_show';
+$modversion['blocks'][10]['options']     = '10';
+$modversion['blocks'][10]['edit_func']   = 'b_system_comments_edit';
+$modversion['blocks'][10]['template']    = 'system_block_comments.tpl';
+
+// RMV-NOTIFY:
+// Adding a block...
+$modversion['blocks'][11]['file']        = 'system_blocks.php';
+$modversion['blocks'][11]['name']        = _MI_SYSTEM_BNAME12;
+$modversion['blocks'][11]['description'] = 'Shows notification options';
+$modversion['blocks'][11]['show_func']   = 'b_system_notification_show';
+$modversion['blocks'][11]['template']    = 'system_block_notification.tpl';
+
+$modversion['blocks'][12]['file']        = 'system_blocks.php';
+$modversion['blocks'][12]['name']        = _MI_SYSTEM_BNAME13;
+$modversion['blocks'][12]['description'] = 'Shows theme selection box';
+$modversion['blocks'][12]['show_func']   = 'b_system_themes_show';
+$modversion['blocks'][12]['options']     = '0|120|6';
+$modversion['blocks'][12]['edit_func']   = 'b_system_themes_edit';
+$modversion['blocks'][12]['template']    = 'system_block_themes.tpl';
+
+$modversion['blocks'][13]['file']        = 'system_blocks.php';
+$modversion['blocks'][13]['name']        = _MI_SYSTEM_BNAME14;
+$modversion['blocks'][13]['description'] = 'Shows enabled site languages';
+$modversion['blocks'][13]['show_func']   = 'b_system_language_show';
+$modversion['blocks'][13]['edit_func']   = 'b_system_language_edit';
+$modversion['blocks'][13]['options']     = 'images|5|32';
+$modversion['blocks'][13]['template']    = 'system_block_language.tpl';
+
+// Menu
+$modversion['hasMain'] = 0;
+
+// Preferences
+$i                                       = 0;
+$modversion['config'][$i]['name']        = 'break1';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_BREAK_GENERAL';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'line_break';
+$modversion['config'][$i]['valuetype']   = 'textbox';
+$modversion['config'][$i]['default']     = 'head';
+++$i;
+$modversion['config'][$i]['name']        = 'usetips';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_TIPS';
+$modversion['config'][$i]['description'] = '_MI_SYSTEM_PREFERENCE_TIPS_DSC';
+$modversion['config'][$i]['formtype']    = 'yesno';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 1;
+++$i;
+include_once XOOPS_ROOT_PATH . '/class/xoopslists.php';
+$icons                                   = XoopsLists::getDirListAsArray(XOOPS_ROOT_PATH . '/modules/system/images/icons');
+$modversion['config'][$i]['name']        = 'typeicons';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ICONS';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'select';
+$modversion['config'][$i]['valuetype']   = 'text';
+$modversion['config'][$i]['default']     = 'default';
+$modversion['config'][$i]['options']     = $icons;
+$modversion['config'][$i]['category']    = 'global';
+++$i;
+$breadcrumb                              = XoopsLists::getDirListAsArray(XOOPS_ROOT_PATH . '/modules/system/images/breadcrumb');
+$modversion['config'][$i]['name']        = 'typebreadcrumb';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_BREADCRUMB';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'select';
+$modversion['config'][$i]['valuetype']   = 'text';
+$modversion['config'][$i]['default']     = 'default';
+$modversion['config'][$i]['options']     = $breadcrumb;
+$modversion['config'][$i]['category']    = 'global';
+++$i;
+$jquery_theme                            = XoopsLists::getDirListAsArray(XOOPS_ROOT_PATH . '/modules/system/css/ui');
+$modversion['config'][$i]['name']        = 'jquery_theme';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_JQUERY_THEME';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'select';
+$modversion['config'][$i]['valuetype']   = 'text';
+$modversion['config'][$i]['default']     = 'base';
+$modversion['config'][$i]['options']     = $jquery_theme;
+$modversion['config'][$i]['category']    = 'global';
+++$i;
+$modversion['config'][$i]['name']        = 'break2';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_BREAK_ACTIVE';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'line_break';
+$modversion['config'][$i]['valuetype']   = 'textbox';
+$modversion['config'][$i]['default']     = 'head';
+++$i;
+$modversion['config'][$i]['name']        = 'active_avatars';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_AVATARS';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'yesno';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = '1';
+++$i;
+$modversion['config'][$i]['name']        = 'active_banners';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_BANNERS';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'yesno';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = '1';
+++$i;
+$modversion['config'][$i]['name']        = 'active_blocksadmin';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_BLOCKSADMIN';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'hidden';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 1;
+++$i;
+$modversion['config'][$i]['name']        = 'active_comments';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_COMMENTS';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'yesno';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = '1';
+++$i;
+$modversion['config'][$i]['name']        = 'active_filemanager';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_FILEMANAGER';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'hidden';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = '1';
+++$i;
+$modversion['config'][$i]['name']        = 'active_groups';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_GROUPS';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'hidden';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 1;
+++$i;
+$modversion['config'][$i]['name']        = 'active_images';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_IMAGES';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'yesno';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = '1';
+++$i;
+$modversion['config'][$i]['name']        = 'active_mailusers';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_MAILUSERS';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'yesno';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = '1';
+++$i;
+$modversion['config'][$i]['name']        = 'active_maintenance';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_MAINTENANCE';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'yesno';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = '1';
+++$i;
+$modversion['config'][$i]['name']        = 'active_modulesadmin';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_MODULESADMIN';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'hidden';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 1;
+++$i;
+$modversion['config'][$i]['name']        = 'active_preferences';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_PREFERENCES';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'hidden';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 1;
+++$i;
+$modversion['config'][$i]['name']        = 'active_smilies';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_SMILIES';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'yesno';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = '1';
+++$i;
+$modversion['config'][$i]['name']        = 'active_tplsets';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_TPLSETS';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'hidden';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 1;
+++$i;
+$modversion['config'][$i]['name']        = 'active_userrank';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_USERRANK';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'yesno';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = '1';
+++$i;
+$modversion['config'][$i]['name']        = 'active_users';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_USERS';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'yesno';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = '1';
+++$i;
+$modversion['config'][$i]['name']        = 'break3';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_BREAK_PAGER';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'line_break';
+$modversion['config'][$i]['valuetype']   = 'textbox';
+$modversion['config'][$i]['default']     = 'head';
+++$i;
+$modversion['config'][$i]['name']        = 'avatars_pager';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_AVATARS_PAGER';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'textbox';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 10;
+++$i;
+$modversion['config'][$i]['name']        = 'banners_pager';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_BANNERS_PAGER';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'textbox';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 10;
+++$i;
+$modversion['config'][$i]['name']        = 'comments_pager';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_COMMENTS_PAGER';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'textbox';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 20;
+++$i;
+$modversion['config'][$i]['name']        = 'groups_pager';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_GROUPS_PAGER';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'textbox';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 15;
+++$i;
+$modversion['config'][$i]['name']        = 'images_pager';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_IMAGES_PAGER';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'textbox';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 15;
+++$i;
+$modversion['config'][$i]['name']        = 'smilies_pager';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_SMILIES_PAGER';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'textbox';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 20;
+++$i;
+$modversion['config'][$i]['name']        = 'userranks_pager';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_USERRANKS_PAGER';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'textbox';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 20;
+++$i;
+$modversion['config'][$i]['name']        = 'users_pager';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_USERS_PAGER';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'textbox';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 20;
+++$i;
+$modversion['config'][$i]['name']        = 'break4';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_BREAK_EDITOR';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'line_break';
+$modversion['config'][$i]['valuetype']   = 'textbox';
+$modversion['config'][$i]['default']     = 'head';
+++$i;
+xoops_load('xoopseditorhandler');
+$editors                                 = XoopsEditorHandler::getInstance()->getOptionList();
+$modversion['config'][$i]['name']        = 'blocks_editor';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_BLOCKS_EDITOR';
+$modversion['config'][$i]['description'] = '_MI_SYSTEM_PREFERENCE_BLOCKS_EDITOR_DSC';
+$modversion['config'][$i]['formtype']    = 'select';
+$modversion['config'][$i]['valuetype']   = 'text';
+$modversion['config'][$i]['default']     = 'sceditor';
+$modversion['config'][$i]['options']     = $editors;
+$modversion['config'][$i]['category']    = 'global';
+++$i;
+$modversion['config'][$i]['name']        = 'comments_editor';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_COMMENTS_EDITOR';
+$modversion['config'][$i]['description'] = '_MI_SYSTEM_PREFERENCE_COMMENTS_EDITOR_DSC';
+$modversion['config'][$i]['formtype']    = 'select';
+$modversion['config'][$i]['valuetype']   = 'text';
+$modversion['config'][$i]['default']     = 'sceditor';
+$modversion['config'][$i]['options']     = $editors;
+$modversion['config'][$i]['category']    = 'global';
+++$i;
+$modversion['config'][$i]['name']        = 'general_editor';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_GENERAL_EDITOR';
+$modversion['config'][$i]['description'] = '_MI_SYSTEM_PREFERENCE_GENERAL_EDITOR_DSC';
+$modversion['config'][$i]['formtype']    = 'select';
+$modversion['config'][$i]['valuetype']   = 'text';
+$modversion['config'][$i]['default']     = 'sceditor';
+$modversion['config'][$i]['options']     = $editors;
+$modversion['config'][$i]['category']    = 'global';
+++$i;
+$modversion['config'][$i]['name']        = 'redirect';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_REDIRECT';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'hidden';
+$modversion['config'][$i]['valuetype']   = 'textbox';
+$modversion['config'][$i]['default']     = 'admin.php?fct=preferences';
+++$i;
+$modversion['config'][$i]['name']        = 'com_anonpost';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ANONPOST';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'hidden';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 0;
+//2.5.11
+++$i;
+$modversion['config'][$i]['name']        = 'default_notification';
+$modversion['config'][$i]['title']       = '_MD_AM_DEFAULT_NOTIFICATION_METHOD';
+$modversion['config'][$i]['description'] = '_MD_AM_DEFAULT_NOTIFICATION_METHOD_DESC';
+$modversion['config'][$i]['formtype']    = 'select';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 3;
+$modversion['config'][$i]['options']     = ['_MI_DEFAULT_NOTIFICATION_METHOD_DISABLE' => 0, '_MI_DEFAULT_NOTIFICATION_METHOD_PM' => 1, '_MI_DEFAULT_NOTIFICATION_METHOD_EMAIL' => 2];
+//2.7.0
+++$i;
+$modversion['config'][$i]['name']        = 'active_menus';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_MENUS_ACTIVE';
+$modversion['config'][$i]['description'] = '_MI_SYSTEM_MENUS_ACTIVE_DESC';
+$modversion['config'][$i]['formtype']    = 'yesno';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 1;
+$modversion['config'][$i]['category']    = 'general';
+//2.8.0
+++$i;
+$modversion['config'][$i]['name']        = 'active_languages';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_ACTIVE_LANGUAGES';
+$modversion['config'][$i]['description'] = '_MI_SYSTEM_PREFERENCE_ACTIVE_LANGUAGES_DESC';
+$modversion['config'][$i]['formtype']    = 'yesno';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 1;
+$modversion['config'][$i]['category']    = 'general';
+// Set under System > Languages
+++$i;
+$modversion['config'][$i]['name']        = 'browser_language';
+$modversion['config'][$i]['title']       = '_MI_SYSTEM_PREFERENCE_BROWSER_LANGUAGE';
+$modversion['config'][$i]['description'] = '';
+$modversion['config'][$i]['formtype']    = 'hidden';
+$modversion['config'][$i]['valuetype']   = 'int';
+$modversion['config'][$i]['default']     = 0;

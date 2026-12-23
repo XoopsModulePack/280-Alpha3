@@ -1,0 +1,463 @@
+/**
+ * XOOPS Modern Theme - Override Fixes
+ * ====================================
+ * This file contains ONLY rules that need !important to override
+ * XOOPS core CSS or inline styles.
+ *
+ * Base styles are split across:
+ *   modern.css — theme layout and components
+ *   xoops.css  — XOOPS element integration
+ *
+ * If a rule does NOT need !important, it belongs in xoops.css, not here.
+ *
+ * Design tokens used here (defined in modern.css :root):
+ *   --radius-sm: 4px   (badges, small elements)
+ *   --radius:    8px   (inputs, buttons, standard cards)
+ *   --radius-lg: 12px  (large containers, panels)
+ */
+
+/* ========================================
+   1. COMPACT TAB BAR
+   Overrides XOOPS core tab styling.
+   Tabs are natural/compact width with a
+   bottom accent bar using theme primary color.
+   ======================================== */
+
+#buttonbar_mod {
+    background: var(--bg-secondary) !important;
+    border-bottom: 2px solid var(--border) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#buttonbar_mod ul {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+}
+
+#buttonbar_mod li {
+    display: inline-block !important;
+    flex: none !important;
+    box-shadow: none !important;
+    border-inline-end: 1px solid var(--border) !important;
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#buttonbar_mod li:last-child {
+    border-inline-end: none !important;
+}
+
+#buttonbar_mod li a {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    display: block !important;
+    float: none !important;
+    width: auto !important;
+    color: var(--text-secondary) !important;
+    cursor: pointer !important;
+    background: none !important;
+    transition: color 0.2s, background-color 0.2s !important;
+    text-decoration: none !important;
+    padding: 10px 20px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+    position: relative !important;
+}
+
+/* Suppress core tab GIF backgrounds on span */
+#buttonbar_mod li a span {
+    background: none !important;
+    float: none !important;
+    display: inline !important;
+    padding: 0 !important;
+    color: inherit !important;
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    font-size: inherit !important;
+}
+
+/* Bottom accent bar (hidden by default, appears on hover) */
+#buttonbar_mod li a::after {
+    content: "" !important;
+    position: absolute !important;
+    width: 100% !important;
+    inset-inline-start: 0 !important;
+    bottom: -2px !important;
+    background-color: var(--primary) !important;
+    height: 0 !important;
+    transition: height 0.2s !important;
+}
+
+#buttonbar_mod li a:hover {
+    color: var(--primary) !important;
+    background: rgba(37, 99, 235, 0.05) !important;
+}
+
+#buttonbar_mod li a:hover::after {
+    height: 3px !important;
+}
+
+/* Current/selected tab */
+#buttonbar_mod li#current {
+    pointer-events: none !important;
+    cursor: default !important;
+}
+
+#buttonbar_mod li#current a {
+    background: transparent !important;
+    color: var(--primary) !important;
+    font-weight: 600 !important;
+}
+
+#buttonbar_mod li#current a::after {
+    height: 3px !important;
+}
+
+/* Support .current class variation (some modules use class instead of id) */
+#buttonbar_mod li.current a {
+    background: transparent !important;
+    color: var(--primary) !important;
+    font-weight: 600 !important;
+}
+
+#buttonbar_mod li.current a::after {
+    height: 3px !important;
+}
+
+/* Suppress any pseudo-element content injected by core CSS */
+#buttonbar_mod li a span::after,
+#buttonbar_mod li a::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* ========================================
+   2. DARK MODE TAB OVERRIDES
+   ======================================== */
+
+body.dark-mode #buttonbar_mod {
+    background: var(--bg-secondary) !important;
+    border-bottom-color: var(--border) !important;
+}
+
+body.dark-mode #buttonbar_mod li a {
+    color: var(--text-secondary) !important;
+    background: none !important;
+}
+
+body.dark-mode #buttonbar_mod li a:hover {
+    color: var(--primary-light) !important;
+    background: rgba(59, 130, 246, 0.1) !important;
+}
+
+body.dark-mode #buttonbar_mod li#current a,
+body.dark-mode #buttonbar_mod li.current a {
+    color: var(--primary-light) !important;
+    background: transparent !important;
+}
+
+body.dark-mode #buttonbar_mod li a::after {
+    background-color: var(--primary-light) !important;
+}
+
+/* ========================================
+   3. TOOLBAR ICON COLOR PRESERVATION
+   Prevents core CSS from applying filters
+   that wash out colored icons.
+   ======================================== */
+
+#xo-toolbar a img {
+    filter: none !important;
+}
+
+/* ========================================
+   4. LOGO ELEMENT SUPPRESSION
+   Hides the default "X" logo so the
+   hamburger toggle shows cleanly.
+   ======================================== */
+
+.logo {
+    display: none !important;
+}
+
+/* ========================================
+   5. HELP SECTIONS - CLOSED BY DEFAULT
+   Overrides inline display styles from
+   XOOPS core to keep help collapsed.
+   ======================================== */
+
+.tips,
+#xo-system-help,
+.xo-help-content {
+    display: none !important;
+}
+
+.tips.help-visible,
+#xo-system-help.help-visible,
+.xo-help-content.help-visible {
+    display: block !important;
+}
+
+.help_hide {
+    display: none !important;
+}
+
+body.help-active .help_hide {
+    display: inline-block !important;
+}
+
+body.help-active .help_view {
+    display: none !important;
+}
+
+body:not(.help-active) .help_view {
+    display: inline-block !important;
+}
+
+/* ========================================
+   6. DARK MODE BUTTON OVERRIDES
+   Some modules inject inline button styles
+   that need overriding in dark mode.
+   ======================================== */
+
+/* ========================================
+   7. XOOPS CORE ELEMENT ROUNDING
+   Applies consistent border-radius to
+   elements that use inline styles or
+   core CSS without radius support.
+   ======================================== */
+
+/* Tables need !important because core sets border-radius: 0 */
+table.outer {
+    border-radius: var(--radius) !important;
+    overflow: hidden !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+/* Prevent inner cells from clipping rounded parent */
+table.outer th:first-child { border-top-left-radius: var(--radius) !important; }
+table.outer th:last-child  { border-top-right-radius: var(--radius) !important; }
+
+/* Legacy XOOPS layout classes */
+div.bg4 {
+    border-radius: var(--radius) !important;
+}
+
+/* ========================================
+   8. PAGE CONTENT CONTAINER
+   ======================================== */
+
+#xo-page-content {
+    padding: 20px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius);
+    margin-top: 0;
+}
+
+body.dark-mode #xo-page-content {
+    background: #1f2937;
+}
+
+/* ========================================
+   9. MODULE ADMIN LINKS BAR
+   Styles the Preferences|Update|Blocks|
+   Templates|Comments|Uninstall|Go to module
+   links generated by SystemMenuHandler.
+   Overrides inline table styles.
+   ======================================== */
+
+#buttontop_mod {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+#buttontop_mod table {
+    width: 100% !important;
+    border: none !important;
+    background: none !important;
+    border-collapse: collapse !important;
+}
+
+#buttontop_mod td {
+    font-size: 12px !important;
+    color: var(--text-secondary) !important;
+    padding: 8px 12px !important;
+    line-height: 1.5 !important;
+    border: none !important;
+}
+
+#buttontop_mod td a {
+    color: var(--primary) !important;
+    text-decoration: none !important;
+    font-size: 12px !important;
+    padding: 2px 6px !important;
+    border-radius: var(--radius-sm) !important;
+    transition: background-color 0.2s !important;
+}
+
+#buttontop_mod td a:hover {
+    background-color: rgba(37, 99, 235, 0.08) !important;
+}
+
+/* Hide the right cell (Module Name : Current Tab) - already shown in #xo-modname */
+#buttontop_mod tr td:last-child {
+    display: none !important;
+}
+
+/* Dark mode */
+body.dark-mode #buttontop_mod td {
+    color: var(--text-secondary) !important;
+}
+
+body.dark-mode #buttontop_mod td a {
+    color: var(--primary-light) !important;
+}
+
+body.dark-mode #buttontop_mod td a:hover {
+    background-color: rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Breadcrumb in Admin area */
+/* Container */
+#xo-breadcrumb {
+    background-image: none !important;
+    background-color: var(--primary-light);
+    min-height: 60px !important;
+    display: flex !important;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    padding: 8px 12px;
+    margin: 0 0 20px 0 !important;
+    border-radius: 6px;
+}
+/* List items */
+#xo-breadcrumb li {
+    display: flex !important;
+    align-items: center;
+    color: white;
+    line-height: 30px;
+    font-weight: bold !important;
+}
+#xo-breadcrumb li:not(:has(a)) {
+    margin-inline-start: 0;
+}
+/* Links */
+#xo-breadcrumb a {
+    padding: 0 10px !important;
+    background-image: none !important;
+    color: white !important;
+    font-weight: bold !important;
+    display: inline-flex !important;
+    align-items: center;
+    text-decoration: none;
+    border-radius: var(--radius-sm) !important;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+#xo-breadcrumb a:hover {
+    background-image: none !important;
+    background-color: var(--primary-dark) !important;
+}
+/* Separator */
+#xo-breadcrumb li:not(.xo-help):not(:has(+ .xo-help))::after {
+    content: "›";
+    margin: 0 6px;
+    color: white;
+}
+/* nicer Home Icon */
+#xo-breadcrumb img.home {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+/* put Help image to right */
+#xo-breadcrumb .xo-help {
+    margin-inline-start: auto;
+    margin-inline-end: 10px;
+}
+
+html[dir="rtl"] #xo-breadcrumb li:not(.xo-help):not(:has(+ .xo-help))::after {
+    transform: scaleX(-1);
+}
+/* Help Icons */
+#xo-breadcrumb .xo-help img {
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    margin-top:5px;
+}
+#xo-breadcrumb .xo-help a:hover img {
+    opacity: 1;
+}
+
+#xo-breadcrumb .xo-help a.hidden {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+/* Buttons and Links */
+.xo-buttons button,
+.xo-buttons a,
+button.btn.btn-default,
+button.btn.btn-primary,
+input[type="reset"],
+input.formbutton[type="reset"] {
+    padding: 6px 16px !important;
+    margin: 2px 0 10px !important;
+    margin-inline-end: 2px !important;
+    background: var(--primary) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: var(--radius-sm) !important;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.xo-buttons button:hover,
+.xo-buttons a:hover,
+button.btn.btn-default:hover,
+button.btn.btn-primary:hover,
+input[type="reset"]:hover,
+input.formbutton[type="reset"]:hover {
+    background: var(--primary-dark) !important;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+
+/* misc dark mode overwrite */
+body.dark-mode #xo-module-log .logger {
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius);
+    border-color: var(--border) !important;
+}
+body.dark-mode #xo-module-log .logger [style*="color:#ff0000"] {
+    color: #fca5a5 !important;
+}
+body.dark-mode div.rmmenuicon a {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border-color: var(--border-bright);
+}
+body.dark-mode div.rmmenuicon a:hover {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-light);
+}
+/* resize rmmenuicon link for longer words */
+body div.rmmenuicon a {
+    width: auto !important;
+    min-width: 75px;
+    max-width: 150px;
+    color: var(--text-primary);
+}

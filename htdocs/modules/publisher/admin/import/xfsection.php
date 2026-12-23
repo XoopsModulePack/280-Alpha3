@@ -1,0 +1,268 @@
+<?php declare(strict_types=1);
+/*
+ You may not change or alter any portion of this comment or credits
+ of supporting developers from this source code or any supporting source code
+ which is considered copyrighted (c) material of the original comment or credit authors.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
+
+/**
+ * @copyright       2000-2026 XOOPS Project (https://xoops.org)
+ * @license         https://www.fsf.org/copyleft/gpl.html GNU public license
+ * @since           1.0
+ * @author          trabis <lusopoemas@gmail.com>
+ * @author          The SmartFactory <www.smartfactory.ca>
+ * @author          ohwada
+ */
+
+use Xmf\Request;
+use XoopsModules\Publisher\{
+    Constants,
+    Category,
+    File,
+    Helper,
+    Item,
+    Utility
+};
+
+/** @var Helper $helper */
+
+const CATEGORY = 'xfs_category';
+const ITEMID   = 'articleid';
+const DIRNAME  = 'xfsection';
+
+require_once \dirname(__DIR__) . '/admin_header.php';
+$myts = \MyTextSanitizer::getInstance();
+
+$importFromModuleName = 'XF-Section ' . Request::getString('xfs_version', '', 'POST');
+
+$scriptname = DIRNAME . '.php';
+
+$op = ('go' === Request::getString('op', '', 'POST')) ? 'go' : 'start';
+
+if ('start' === $op) {
+    xoops_load('XoopsFormLoader');
+
+    Utility::cpHeader();
+    //publisher_adminMenu(-1, _AM_PUBLISHER_IMPORT);
+    Utility::openCollapsableBar('xfsectionimport', 'xfsectionimporticon', sprintf(_AM_PUBLISHER_IMPORT_FROM, $importFromModuleName), _AM_PUBLISHER_IMPORT_INFO);
+
+    $result = $GLOBALS['xoopsDB']->query('SELECT COUNT(*) FROM ' . $GLOBALS['xoopsDB']->prefix(CATEGORY));
+    [$totalCat] = \is_array($_xfRow = (($GLOBALS['xoopsDB']->isResultSet($result) && ($result instanceof \mysqli_result)) ? $GLOBALS['xoopsDB']->fetchRow($result) : false)) ? $_xfRow : [null];
+    if (0 == $totalCat) {
+        echo '<span style="color: #567; margin: 3px 0 12px 0; font-size: small; display: block; ">' . _AM_PUBLISHER_IMPORT_NOCATSELECTED . '</span>';
+    } else {
+        require_once $GLOBALS['xoops']->path('class/xoopstree.php');
+
+        $result = $GLOBALS['xoopsDB']->query('SELECT COUNT(*) FROM ' . $GLOBALS['xoopsDB']->prefix('xfs_article'));
+        [$totalArticles] = \is_array($_xfRow = (($GLOBALS['xoopsDB']->isResultSet($result) && ($result instanceof \mysqli_result)) ? $GLOBALS['xoopsDB']->fetchRow($result) : false)) ? $_xfRow : [null];
+        if (0 == $totalArticles) {
+            echo '<span style="color: #567; margin: 3px 0 12px 0; font-size: small; display: block; ">' . sprintf(_AM_PUBLISHER_IMPORT_MODULE_FOUND_NO_ITEMS, $importFromModuleName, $totalArticles) . '</span>';
+        } else {
+            echo '<span style="color: #567; margin: 3px 0 12px 0; font-size: small; display: block; ">' . sprintf(_AM_PUBLISHER_IMPORT_MODULE_FOUND, $importFromModuleName, $totalArticles, $totalCat) . '</span>';
+
+            $form = new \XoopsThemeForm(_AM_PUBLISHER_IMPORT_SETTINGS, 'import_form', PUBLISHER_ADMIN_URL . "/import/$scriptname", 'post', true);
+
+            // Categories to be imported
+            $sql             = 'SELECT cat.id, cat.pid, cat.title, COUNT(art.articleid) FROM ' . $GLOBALS['xoopsDB']->prefix(CATEGORY) . ' AS cat INNER JOIN ' . $GLOBALS['xoopsDB']->prefix('xfs_article') . ' AS art ON cat.id=art.categoryid GROUP BY art.categoryid';
+            $result          = $GLOBALS['xoopsDB']->query($sql);
+            $cat_cbox_values = [];
+            $catCboxOptions  = [];
+            while (\is_array($_xfRow = (($GLOBALS['xoopsDB']->isResultSet($result) && ($result instanceof \mysqli_result)) ? $GLOBALS['xoopsDB']->fetchRow($result) : false)) && ([$cid, $pid, $catTitle, $articleCount] = $_xfRow)) {
+                $catTitle             = $myts->displayTarea($catTitle);
+                $catCboxOptions[$cid] = "$catTitle ($articleCount)";
+            }
+            $catLabel = new \XoopsFormLabel(_AM_PUBLISHER_IMPORT_CATEGORIES, implode('<br>', $catCboxOptions));
+            $catLabel->setDescription(_AM_PUBLISHER_IMPORT_CATEGORIES_DSC);
+            $form->addElement($catLabel);
+
+            // SmartFAQ parent category
+            $mytree = new \XoopsTree(
+                $GLOBALS['xoopsDB']->prefix(
+                    $helper->getModule()
+                           ->dirname() . '_categories'
+                ), 'categoryid', 'parentid'
+            );
+            ob_start();
+            $mytree->makeMySelBox('name', 'weight', $preset_id = 0, $none = 1, $sel_name = 'parent_category');
+
+            $parent_cat_sel = new \XoopsFormLabel(_AM_PUBLISHER_IMPORT_PARENT_CATEGORY, ob_get_contents());
+            $parent_cat_sel->setDescription(_AM_PUBLISHER_IMPORT_PARENT_CATEGORY_DSC);
+            $form->addElement($parent_cat_sel);
+            ob_end_clean();
+
+            $form->addElement(new \XoopsFormHidden('op', 'go'));
+            $form->addElement(new \XoopsFormButton('', 'import', _AM_PUBLISHER_IMPORT, 'submit'));
+
+            $form->addElement(new \XoopsFormHidden('from_module_version', Request::getString('from_module_version', '', 'POST')));
+
+            $form->display();
+        }
+    }
+
+    Utility::closeCollapsableBar('xfsectionimport', 'xfsectionimporticon');
+    xoops_cp_footer();
+}
+
+if ('go' === $op) {
+    Utility::requireFormToken();
+    $moduleId = Utility::importSourceId(DIRNAME);
+    Utility::cpHeader();
+    //publisher_adminMenu(-1, _AM_PUBLISHER_IMPORT);
+    Utility::openCollapsableBar('xfsectionimportgo', 'xfsectionimportgoicon', sprintf(_AM_PUBLISHER_IMPORT_FROM, $importFromModuleName), _AM_PUBLISHER_IMPORT_RESULT);
+
+    $cnt_imported_cat      = 0;
+    $cnt_imported_articles = 0;
+
+    $parentId = Request::getInt('parent_category', 0, 'POST');
+
+    $sql = 'SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix(CATEGORY) . ' ORDER BY orders';
+
+    $resultCat = $GLOBALS['xoopsDB']->query($sql);
+
+    $newCatArray = [];
+    $newArticleArray = [];
+    while (false !== ($arrCat = (($GLOBALS['xoopsDB']->isResultSet($resultCat) && ($resultCat instanceof \mysqli_result)) ? $GLOBALS['xoopsDB']->fetchArray($resultCat) : false))) {
+        /** @var Category $categoryObj */
+        $categoryObj = $helper->getHandler('Category')
+                              ->create();
+
+        $newCat = [];
+
+        $newCat['oldid']  = $arrCat['id'];
+        $newCat['oldpid'] = $arrCat['pid'];
+
+        $categoryObj->setVar('parentid', $arrCat['pid']);
+
+        $categoryObj->setVar('weight', $arrCat['orders']);
+        $readGroups = array_filter(array_map('intval', explode(' ', (string) $arrCat['groupid'])));
+        $submitGroups = array_filter(array_map('intval', explode(' ', (string) $arrCat['editaccess'])));
+        $categoryObj->setVar('name', $arrCat['title']);
+        $categoryObj->setVar('description', $arrCat['description']);
+
+        // Category image
+        if (('blank.gif' !== $arrCat['imgurl']) && $arrCat['imgurl']) {
+            if (copy($GLOBALS['xoops']->path('modules/xfsection/images/category/' . $arrCat['imgurl']), PUBLISHER_UPLOAD_PATH . '/images/category/' . $arrCat['imgurl'])) {
+                $categoryObj->setVar('image', $arrCat['imgurl']);
+            }
+        }
+
+        if (!$categoryObj->store(false)) {
+            echo sprintf(_AM_PUBLISHER_IMPORT_CATEGORY_ERROR, $arrCat['title']) . '<br>';
+            continue;
+        }
+
+        $newCat['newid'] = $categoryObj->categoryid();
+        // Saving category permissions
+        Utility::saveCategoryPermissions($readGroups, $categoryObj->categoryid(), 'category_read');
+        Utility::saveCategoryPermissions($submitGroups, $categoryObj->categoryid(), 'item_submit');
+
+        ++$cnt_imported_cat;
+
+        echo sprintf(_AM_PUBLISHER_IMPORT_CATEGORY_SUCCESS, $categoryObj->name()) . '<br\>';
+
+        $sql            = 'SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix('xfs_article') . ' WHERE categoryid=' . $arrCat['id'] . ' ORDER BY weight';
+        $resultArticles = $GLOBALS['xoopsDB']->query($sql);
+        while (false !== ($arrArticle = (($GLOBALS['xoopsDB']->isResultSet($resultArticles) && ($resultArticles instanceof \mysqli_result)) ? $GLOBALS['xoopsDB']->fetchArray($resultArticles) : false))) {
+            // insert article
+            /** @var Item $itemObj */
+            $itemObj = $helper->getHandler('Item')
+                              ->create();
+
+            $itemObj->setVar('categoryid', $categoryObj->categoryid());
+            $itemObj->setVar('title', $arrArticle['title']);
+            $itemObj->setVar('uid', $arrArticle['uid']);
+            $itemObj->setVar('summary', $arrArticle['summary']);
+            $itemObj->setVar('body', $arrArticle['maintext']);
+            $itemObj->setVar('counter', $arrArticle['counter']);
+            $itemObj->setVar('datesub', $arrArticle['created']);
+            $itemObj->setVar('weight', $arrArticle['weight']);
+            $itemObj->setVar('dohtml', !$arrArticle['nohtml']);
+            $itemObj->setVar('dosmiley', !$arrArticle['nosmiley']);
+            $itemObj->setVar('dobr', !$arrArticle['nobr']);
+            $itemObj->groupsRead = array_filter(array_map('intval', explode(' ', (string) $arrArticle['groupid'])));
+
+            // status
+            $status = Constants::PUBLISHER_STATUS_PUBLISHED;
+            if ($arrArticle['offline']) {
+                $status = Constants::PUBLISHER_STATUS_OFFLINE;
+            }
+            $itemObj->setVar('status', $status);
+
+            // HTML Wrap
+            if ($arrArticle['htmlpage'] && Utility::importPageWrap($GLOBALS['xoops']->path('modules/xfsection/html'), $arrArticle['htmlpage'])) {
+                $itemObj->setVar('body', '[pagewrap=' . $arrArticle['htmlpage'] . ']');
+                echo sprintf('&nbsp;&nbsp;&nbsp;&nbsp;' . _AM_PUBLISHER_IMPORT_ARTICLE_WRAP, htmlspecialchars($arrArticle['htmlpage'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')) . '<br>';
+            }
+
+            if (!$itemObj->store()) {
+                echo sprintf('  ' . _AM_PUBLISHER_IMPORT_ARTICLE_ERROR, $arrArticle['title']) . '<br>';
+                continue;
+            }
+            // Linkes files
+
+            $sql              = 'SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix('xfs_files') . ' WHERE articleid=' . $arrArticle[ITEMID];
+            $resultFiles      = $GLOBALS['xoopsDB']->query($sql);
+            $allowedMimetypes = '';
+            while (false !== ($arrFile = (($GLOBALS['xoopsDB']->isResultSet($resultFiles) && ($resultFiles instanceof \mysqli_result)) ? $GLOBALS['xoopsDB']->fetchArray($resultFiles) : false))) {
+                $filename = $GLOBALS['xoops']->path('modules/xfsection/cache/uploaded/' . $arrFile['filerealname']);
+                if (file_exists($filename)) {
+                    if (copy($filename, PUBLISHER_UPLOAD_PATH . '/' . $arrFile['filerealname'])) {
+                        /** @var File $fileObj */
+                        $fileObj = $helper->getHandler('File')
+                                          ->create();
+                        $fileObj->setVar('name', $arrFile['fileshowname']);
+                        $fileObj->setVar('description', $arrFile['filedescript']);
+                        $fileObj->setVar('status', Constants::PUBLISHER_STATUS_FILE_ACTIVE);
+                        $fileObj->setVar('uid', $arrArticle['uid']);
+                        $fileObj->setVar('itemid', $itemObj->itemid());
+                        $fileObj->setVar('mimetype', $arrFile['minetype']);
+                        $fileObj->setVar('datesub', $arrFile['date']);
+                        $fileObj->setVar('counter', $arrFile['counter']);
+                        $fileObj->setVar('filename', $arrFile['filerealname']);
+
+                        if ($fileObj->store($allowedMimetypes, true, false)) {
+                            echo '&nbsp;&nbsp;&nbsp;&nbsp;' . sprintf(_AM_PUBLISHER_IMPORTED_ARTICLE_FILE, $arrFile['filerealname']) . '<br>';
+                        }
+                    }
+                }
+            }
+
+            $newArticleArray[$arrArticle[ITEMID]] = $itemObj->itemid();
+            echo '&nbsp;&nbsp;' . sprintf(_AM_PUBLISHER_IMPORTED_ARTICLE, $itemObj->getTitle()) . '<br>';
+            ++$cnt_imported_articles;
+        }
+        $newCatArray[$newCat['oldid']] = $newCat;
+        unset($newCat);
+        echo '<br>';
+    }
+    // Looping through cat to change the pid to the new pid
+    foreach ($newCatArray as $oldid => $newCat) {
+        $criteria = new \CriteriaCompo();
+        $criteria->add(new \Criteria('categoryid', $newCat['newid']));
+        $oldpid = $newCat['oldpid'];
+        if (0 == $oldpid) {
+            $newpid = $parentId;
+        } else {
+            $newpid = $newCatArray[$oldpid]['newid'];
+        }
+        $helper->getHandler('Category')
+               ->updateAll('parentid', $newpid, $criteria);
+        unset($criteria);
+    }
+    unset($oldid);
+
+    echo _AM_PUBLISHER_IMPORT_COMMENTS . '<br>';
+    Utility::importComments($moduleId, $newArticleArray);
+
+    echo '<br><br>Done.<br>';
+    echo sprintf(_AM_PUBLISHER_IMPORTED_CATEGORIES, $cnt_imported_cat) . '<br>';
+    echo sprintf(_AM_PUBLISHER_IMPORTED_ARTICLES, $cnt_imported_articles) . '<br>';
+    echo "<br><a href='" . PUBLISHER_URL . "'>" . _AM_PUBLISHER_IMPORT_GOTOMODULE . '</a><br>';
+
+    Utility::closeCollapsableBar('xfsectionimportgo', 'xfsectionimportgoicon');
+    xoops_cp_footer();
+}

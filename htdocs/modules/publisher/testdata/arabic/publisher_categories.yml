@@ -1,0 +1,90 @@
+-
+    categoryid: 1
+    parentid: 0
+    name: 'أخبار النادي'
+    description: 'أخبار من النادي: المواضيع والأعضاء الجدد والقرارات والتقويم.'
+    image: ''
+    total: 4
+    weight: 1
+    created: '-91d 10:00'
+    template: ''
+    header: ''
+    meta_keywords: ''
+    meta_description: 'أخبار من النادي: المواضيع والأعضاء الجدد والقرارات والتقويم.'
+    short_url: ''
+    moderator: 0
+-
+    categoryid: 2
+    parentid: 1
+    name: المعرض
+    description: 'كل ما يخص المعرض السنوي في قاعة الانتظار.'
+    image: ''
+    total: 2
+    weight: 2
+    created: '-91d 10:00'
+    template: ''
+    header: ''
+    meta_keywords: ''
+    meta_description: 'كل ما يخص المعرض السنوي في قاعة الانتظار.'
+    short_url: ''
+    moderator: 0
+-
+    categoryid: 3
+    parentid: 0
+    name: الجولات
+    description: 'تقارير من جولات النادي حول الميناء.'
+    image: ''
+    total: 1
+    weight: 3
+    created: '-91d 10:00'
+    template: ''
+    header: ''
+    meta_keywords: ''
+    meta_description: 'تقارير من جولات النادي حول الميناء.'
+    short_url: ''
+    moderator: 0
+-
+    categoryid: 4
+    parentid: 3
+    name: 'أدلة الجولات'
+    description: 'أدلة لمسارات الجولات، محطة بعد محطة.'
+    image: ''
+    total: 1
+    weight: 4
+    created: '-91d 10:00'
+    template: ''
+    header: ''
+    meta_keywords: ''
+    meta_description: 'أدلة لمسارات الجولات، محطة بعد محطة.'
+    short_url: ''
+    moderator: 0
+-
+    categoryid: 5
+    parentid: 0
+    name: 'إرشادات عملية'
+    description: 'نصائح عملية من الأعضاء، للهواتف والكاميرات على حد سواء.'
+    image: ''
+    total: 4
+    weight: 5
+    created: '-91d 10:00'
+    template: ''
+    header: ''
+    meta_keywords: ''
+    meta_description: 'نصائح عملية من الأعضاء، للهواتف والكاميرات على حد سواء.'
+    short_url: ''
+    moderator: 0
+-
+    categoryid: 6
+    parentid: 0
+    name: 'عن النادي'
+    description: 'من نحن، وكيف بدأنا، وكيف تنضمون إلينا.'
+    image: ''
+    total: 3
+    weight: 6
+    created: '-91d 10:00'
+    template: ''
+    header: ''
+    meta_keywords: ''
+    meta_description: 'من نحن، وكيف بدأنا، وكيف تنضمون إلينا.'
+    short_url: ''
+    moderator: 0

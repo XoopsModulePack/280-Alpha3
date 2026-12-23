@@ -1,0 +1,33 @@
+/*
+ * Directional adjustments loaded after the main xBootstrap5 stylesheet.
+ * Bootstrap's RTL build handles its grid and utilities; these rules cover
+ * XOOPS and module-specific elements that are outside Bootstrap.
+ */
+[dir="rtl"] .newbb-header,
+[dir="rtl"] .contact-module,
+[dir="rtl"] .newbb-message-area,
+[dir="rtl"] .xoops-side-blocks,
+[dir="rtl"] .xoops-blocks,
+[dir="rtl"] .breadcrumbs,
+[dir="rtl"] .register-steps,
+[dir="rtl"] .home-news-loop,
+[dir="rtl"] .article_wf_summary,
+[dir="rtl"] .article_wf_title,
+[dir="rtl"] .pub_article_t_top,
+[dir="rtl"] .message-read,
+[dir="rtl"] article,
+[dir="rtl"] input[type="text"],
+[dir="rtl"] input[type="password"],
+[dir="rtl"] textarea {
+    text-align: start;
+}
+
+[dir="rtl"] .dropdown-submenu > .dropdown-menu {
+    inset-inline-start: auto;
+    inset-inline-end: 100%;
+}
+
+[dir="rtl"] .dropdown-submenu > a::after {
+    float: inline-end;
+    transform: rotate(180deg);
+}

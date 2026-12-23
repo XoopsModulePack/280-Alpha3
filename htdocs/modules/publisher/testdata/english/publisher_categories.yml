@@ -1,0 +1,90 @@
+-
+    categoryid: 1
+    parentid: 0
+    name: 'Club news'
+    description: 'News from the club: themes, new members, decisions and the calendar.'
+    image: ''
+    total: 4
+    weight: 1
+    created: '-91d 10:00'
+    template: ''
+    header: ''
+    meta_keywords: ''
+    meta_description: 'News from the club: themes, new members, decisions and the calendar.'
+    short_url: ''
+    moderator: 0
+-
+    categoryid: 2
+    parentid: 1
+    name: Exhibition
+    description: 'Everything about the yearly exhibition in the Waiting Room.'
+    image: ''
+    total: 2
+    weight: 2
+    created: '-91d 10:00'
+    template: ''
+    header: ''
+    meta_keywords: ''
+    meta_description: 'Everything about the yearly exhibition in the Waiting Room.'
+    short_url: ''
+    moderator: 0
+-
+    categoryid: 3
+    parentid: 0
+    name: Walks
+    description: 'Reports from the club walks around the harbor.'
+    image: ''
+    total: 1
+    weight: 3
+    created: '-91d 10:00'
+    template: ''
+    header: ''
+    meta_keywords: ''
+    meta_description: 'Reports from the club walks around the harbor.'
+    short_url: ''
+    moderator: 0
+-
+    categoryid: 4
+    parentid: 3
+    name: 'Walk guides'
+    description: 'Guides to the walk routes, stop by stop.'
+    image: ''
+    total: 1
+    weight: 4
+    created: '-91d 10:00'
+    template: ''
+    header: ''
+    meta_keywords: ''
+    meta_description: 'Guides to the walk routes, stop by stop.'
+    short_url: ''
+    moderator: 0
+-
+    categoryid: 5
+    parentid: 0
+    name: How-to
+    description: 'Practical tips from members, for phones and cameras alike.'
+    image: ''
+    total: 4
+    weight: 5
+    created: '-91d 10:00'
+    template: ''
+    header: ''
+    meta_keywords: ''
+    meta_description: 'Practical tips from members, for phones and cameras alike.'
+    short_url: ''
+    moderator: 0
+-
+    categoryid: 6
+    parentid: 0
+    name: 'About the club'
+    description: 'Who we are, how we started and how to join in.'
+    image: ''
+    total: 3
+    weight: 6
+    created: '-91d 10:00'
+    template: ''
+    header: ''
+    meta_keywords: ''
+    meta_description: 'Who we are, how we started and how to join in.'
+    short_url: ''
+    moderator: 0

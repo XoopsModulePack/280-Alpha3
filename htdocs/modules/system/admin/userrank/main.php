@@ -1,0 +1,276 @@
+<?php
+/*
+ * You may not change or alter any portion of this comment or credits
+ * of supporting developers from this source code or any supporting source code
+ * which is considered copyrighted (c) material of the original comment or credit authors.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
+
+/**
+ * @copyright    2000-2026 XOOPS Project (https://xoops.org)
+ * @license      GNU GPL 2.0 or later (https://www.gnu.org/licenses/gpl-2.0.html)
+ * @package
+ * @since
+ * @author       XOOPS Development Team, Kazumi Ono (AKA onokazu)
+ */
+use Xmf\Request;
+
+/**
+ * Manage user rank.
+ * @TODO                Fix register_globals!
+ */
+
+// Check users rights
+if (!is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin($xoopsModule->mid())) {
+    exit(_NOPERM);
+}
+//  Check is active
+if (!xoops_getModuleOption('active_userrank', 'system')) {
+    redirect_header('admin.php', 2, _AM_SYSTEM_NOTACTIVE);
+}
+
+// Parameters
+$nb_rank     = xoops_getModuleOption('userranks_pager', 'system');
+$mimetypes   = ['image/gif', 'image/jpeg', 'image/pjpeg', 'image/x-png', 'image/png'];
+$upload_size = 500000;
+// Get Action type
+$op = Request::hasVar('op', 'POST') ? Request::getString('op', 'list', 'POST') : Request::getString('op', 'list', 'GET');
+
+// The status toggle arrives via AJAX (system_setStatus); validate the request
+// token before any output so a forged request cannot flip the special flag.
+if ('userrank_update_special' === $op && !$GLOBALS['xoopsSecurity']->check(false)) {
+    http_response_code(403);
+    exit();
+}
+// Get userrank handler
+/** @var SystemUserrankHandler $userrank_Handler */
+$userrank_Handler = xoops_getModuleHandler('userrank', 'system');
+
+// Define main template
+$GLOBALS['xoopsOption']['template_main'] = 'system_userrank.tpl';
+// Call Header
+xoops_cp_header();
+
+// Define Breadcrumb and tips
+$xoBreadCrumb->addLink(_AM_SYSTEM_CONFIG, XOOPS_URL . '/modules/system/admin.php');
+if ('list' === $op) {
+    $xoBreadCrumb->addLink(_AM_SYSTEM_USERRANK_NAV_MANAGER);
+} else {
+    $xoBreadCrumb->addLink(_AM_SYSTEM_USERRANK_NAV_MANAGER, system_adminVersion('userrank', 'adminpath'));
+}
+
+switch ($op) {
+
+    case 'list':
+    default:
+        // Define Stylesheet
+        $xoTheme->addStylesheet(XOOPS_URL . '/modules/system/css/admin.css');
+        $xoTheme->addScript('browse.php?Frameworks/jquery/jquery.js');
+        $xoTheme->addScript('browse.php?Frameworks/jquery/plugins/jquery.tablesorter.js');
+        $xoTheme->addScript('modules/system/js/admin.js');
+        // Define Breadcrumb and tips
+        $xoBreadCrumb->addHelp(system_adminVersion('userrank', 'help'));
+        $xoBreadCrumb->addTips(_AM_SYSTEM_USERRANK_TIPS);
+        $xoBreadCrumb->render();
+        // Get start pager
+        $start = Request::getInt('start', 0, 'GET');
+        // Criteria
+        $criteria = new CriteriaCompo();
+        $criteria->setSort('rank_id');
+        $criteria->setOrder('ASC');
+        $criteria->setStart($start);
+        $criteria->setLimit($nb_rank);
+        // Count rank
+        $userrank_count = $userrank_Handler->getCount($criteria);
+        $userrank_arr   = $userrank_Handler->getAll($criteria);
+        // Assign Template variables
+        $xoopsTpl->assign('userrank_count', $userrank_count);
+        if ($userrank_count > 0) {
+            foreach (array_keys($userrank_arr) as $i) {
+                $rank_id                  = $userrank_arr[$i]->getVar('rank_id');
+                $userrank['rank_id']      = $rank_id;
+                $userrank['rank_title']   = $userrank_arr[$i]->getVar('rank_title');
+                $userrank['rank_min']     = $userrank_arr[$i]->getVar('rank_min');
+                $userrank['rank_max']     = $userrank_arr[$i]->getVar('rank_max');
+                $userrank['rank_special'] = $userrank_arr[$i]->getVar('rank_special');
+                $rank_img                 = $userrank_arr[$i]->getVar('rank_image') ?: 'blank.gif';
+                $userrank['rank_image']   = '<img src="' . XOOPS_UPLOAD_URL . '/' . $rank_img . '" alt="" />';
+                $xoopsTpl->append('userrank', $userrank);
+                unset($userrank);
+            }
+        }
+        // Display Page Navigation
+        if ($userrank_count > $nb_rank) {
+            $nav = new XoopsPageNav($userrank_count, $nb_rank, $start, 'start', 'fct=userrank&amp;op=list');
+            $xoopsTpl->assign('nav_menu', $nav->renderNav(4));
+        }
+        // Call Footer
+        xoops_cp_footer();
+        break;
+
+        // New userrank
+    case 'userrank_new':
+        // Define Stylesheet
+        $xoTheme->addStylesheet(XOOPS_URL . '/modules/system/css/admin.css');
+        // Define Breadcrumb and tips
+        $xoBreadCrumb->addLink(_AM_SYSTEM_USERRANK_NAV_ADD);
+        $xoBreadCrumb->addHelp(system_adminVersion('userrank', 'help') . '#new');
+        $xoBreadCrumb->addTips(sprintf(_AM_SYSTEM_USERRANK_TIPS_FORM1, implode(', ', $mimetypes)) . sprintf(_AM_SYSTEM_USERRANK_TIPS_FORM2, $upload_size / 1000));
+        $xoBreadCrumb->render();
+        // Create form
+
+        $obj  = $userrank_Handler->create();
+        $form = $obj->getForm();
+        // Assign form
+        $xoopsTpl->assign('form', $form->render());
+        // Call Footer
+        xoops_cp_footer();
+        break;
+
+        // Edit userrank
+    case 'userrank_edit':
+        // Define Stylesheet
+        $xoTheme->addStylesheet(XOOPS_URL . '/modules/system/css/admin.css');
+        // Define Breadcrumb and tips
+        $xoBreadCrumb->addLink(_AM_SYSTEM_USERRANK_NAV_EDIT);
+        $xoBreadCrumb->addHelp(system_adminVersion('userrank', 'help') . '#edit');
+        $xoBreadCrumb->addTips(sprintf(_AM_SYSTEM_USERRANK_TIPS_FORM1, implode(', ', $mimetypes)) . sprintf(_AM_SYSTEM_USERRANK_TIPS_FORM2, $upload_size / 1000));
+        $xoBreadCrumb->render();
+        // Create form
+        $obj  = $userrank_Handler->get(Request::getInt('rank_id', 0, 'GET'));
+        $form = $obj->getForm();
+        // Assign form
+        $xoopsTpl->assign('form', $form->render());
+        // Call Footer
+        xoops_cp_footer();
+        break;
+
+        // Save rank
+    case 'userrank_save':
+        if (!$GLOBALS['xoopsSecurity']->check()) {
+            redirect_header('admin.php?fct=userrank', 3, implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
+        }
+        if (Request::hasVar('rank_id', 'POST')) {
+            $obj = $userrank_Handler->get(Request::getInt('rank_id', 0, 'POST'));
+        } else {
+            $obj = $userrank_Handler->create();
+        }
+        $obj->setVar('rank_title', Request::getString('rank_title', '', 'POST'));
+        $obj->setVar('rank_min', Request::getInt('rank_min', 0, 'POST'));
+        $obj->setVar('rank_max', Request::getInt('rank_max', 0, 'POST'));
+        $obj->setVar('rank_special', Request::getInt('rank_special', 0, 'POST'));
+        $err = [];
+        include_once XOOPS_ROOT_PATH . '/class/uploader.php';
+        $uploader_rank_img = new XoopsMediaUploader(XOOPS_UPLOAD_PATH . '/ranks', $mimetypes, $upload_size, null, null);
+        if ($_FILES['rank_image']['error'] != UPLOAD_ERR_NO_FILE) {
+            if ($uploader_rank_img->fetchMedia('rank_image')) {
+                $uploader_rank_img->setPrefix('rank');
+                $uploader_rank_img->fetchMedia('rank_image');
+                if (!$uploader_rank_img->upload()) {
+                    $err[] = $uploader_rank_img->getErrors();
+                } else {
+                    $obj->setVar('rank_image', 'ranks/' . $uploader_rank_img->getSavedFileName());
+                    if (!$userrank_Handler->insert($obj)) {
+                        $err[] = sprintf(_FAILSAVEIMG, $obj->getVar('rank_title'));
+                    }
+                }
+            } else {
+                $err[] = $uploader_rank_img->getErrors();
+            }
+        } else {
+            $file = system_selectedUploadFile('ranks', Request::getString('rank_image', '', 'POST'));
+            if (null === $file) {
+                $err[] = sprintf(_FAILSAVEIMG, $obj->getVar('rank_title'));
+            } else {
+                $obj->setVar('rank_image', $file);
+            }
+            if (null !== $file && !$userrank_Handler->insert($obj)) {
+                $err[] = sprintf(_FAILSAVEIMG, $obj->getVar('rank_title'));
+            }
+        }
+        if (count($err) > 0) {
+            // Define main template
+            $GLOBALS['xoopsOption']['template_main'] = 'system_header.tpl';
+            // Call header
+            xoops_cp_header();
+            //echo 'dfsf';
+            // Define Stylesheet
+            $xoTheme->addStylesheet(XOOPS_URL . '/modules/system/css/admin.css');
+            // Define Breadcrumb and tips
+            $xoBreadCrumb->addLink(_AM_SYSTEM_USERRANK_ERROR);
+            $xoBreadCrumb->render();
+            // Display errors
+            xoops_error($err);
+            // Call Footer
+            xoops_cp_footer();
+            exit();
+        }
+        redirect_header('admin.php?fct=userrank', 2, _AM_SYSTEM_USERRANK_SAVE);
+        break;
+
+        // Delete userrank
+    case 'userrank_delete':
+        $rank_id = Request::hasVar('rank_id', 'POST') ? Request::getInt('rank_id', 0, 'POST') : Request::getInt('rank_id', 0, 'GET');
+        // get(0) returns a new, empty rank, so a missing or zero id is refused first.
+        $obj = $rank_id > 0 ? $userrank_Handler->get($rank_id) : null;
+        if (!is_object($obj)) {
+            redirect_header('admin.php?fct=userrank', 2, _AM_SYSTEM_DBERROR);
+        }
+        if (Request::getInt('ok', 0, 'POST') == 1) {
+            if (!$GLOBALS['xoopsSecurity']->check()) {
+                redirect_header('admin.php?fct=userrank', 3, implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
+            }
+            if ($userrank_Handler->delete($obj)) {
+                // Remove the image only when the stored name resolves to a file
+                // inside the upload directory; a rank_image containing ../ must
+                // not drive a delete outside it.
+                require_once XOOPS_ROOT_PATH . '/include/file_safety.php';
+                $rankFile = xoops_resolveFileWithin(XOOPS_UPLOAD_PATH, (string) $obj->getVar('rank_image', 'n'));
+                if ('' !== $rankFile) {
+                    xoops_remove_file_quietly($rankFile, 'rank image');
+                }
+                redirect_header('admin.php?fct=userrank', 2, _AM_SYSTEM_USERRANK_SAVE);
+            } else {
+                xoops_error($obj->getHtmlErrors());
+            }
+        } else {
+            // Define Stylesheet
+            $xoTheme->addStylesheet(XOOPS_URL . '/modules/system/css/admin.css');
+            // Define Breadcrumb and tips
+            $xoBreadCrumb->addLink(_AM_SYSTEM_USERRANK_NAV_DELETE);
+            $xoBreadCrumb->addHelp(system_adminVersion('userrank', 'help') . '#delete');
+            $xoBreadCrumb->render();
+            $rank_img = $obj->getVar('rank_image') ?: 'blank.gif';
+            xoops_confirm(
+                [
+                    'ok' => 1,
+                    'rank_id' => $rank_id,
+                    'op' => 'userrank_delete',
+                ],
+                $_SERVER['REQUEST_URI'],
+                sprintf(_AM_SYSTEM_USERRANK_SUREDEL) . '<br \><img src="' . XOOPS_UPLOAD_URL . '/' . $rank_img . '" alt="" /><br \>',
+            );
+            // Call Footer
+            xoops_cp_footer();
+        }
+        break;
+
+        // Update userrank status
+    case 'userrank_update_special':
+        // Get rank id — sent via $.post() from system_setStatus() in admin.js
+        $rank_id = Request::getInt('rank_id', 0, 'POST');
+        if ($rank_id > 0) {
+            $obj = $userrank_Handler->get($rank_id);
+            $old = $obj->getVar('rank_special');
+            $obj->setVar('rank_special', !$old);
+            if ($userrank_Handler->insert($obj)) {
+                exit;
+            }
+            echo $obj->getHtmlErrors();
+        }
+        break;
+
+}

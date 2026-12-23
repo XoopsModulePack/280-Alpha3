@@ -1,0 +1,62 @@
+.navbar-brand img {
+    max-height: 2rem;
+    max-width: 100%;
+}
+
+.navbar-collapse {
+    max-height: calc(100dvh - 3.5rem);
+    overflow-y: auto;
+}
+
+.side-nav .nav-link {
+    padding: .5rem 1rem;
+}
+
+.side-nav .nav-link.active {
+    background-color: #343a40;
+}
+
+.content-wrapper,
+#xo-logger-output {
+    padding: 1rem;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 992px) {
+    .navbar {
+        height: 3.5rem;
+    }
+
+    .navbar-collapse {
+        overflow: visible;
+    }
+
+    .side-nav {
+        position: fixed;
+        inset-block: 3.5rem 0;
+        inset-inline-start: 0;
+        width: 15rem;
+        padding-block: .5rem;
+        overflow-y: auto;
+        background: var(--bs-dark);
+    }
+
+    .content-wrapper,
+    #xo-logger-output {
+        margin-inline-start: 15rem;
+    }
+}
+
+.module-row:has(input:checked) {
+    background-color: var(--bs-success-bg-subtle);
+}
+
+#passwordStrength {
+    padding: .25rem .5rem;
+    border-radius: var(--bs-border-radius);
+}
+
+.strength0, .strength1 { background: var(--bs-danger-bg-subtle); color: var(--bs-danger-text-emphasis); }
+.strength2 { background: var(--bs-warning-bg-subtle); color: var(--bs-warning-text-emphasis); }
+.strength3 { background: var(--bs-info-bg-subtle); color: var(--bs-info-text-emphasis); }
+.strength4 { background: var(--bs-success-bg-subtle); color: var(--bs-success-text-emphasis); }

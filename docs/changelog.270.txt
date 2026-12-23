@@ -1,0 +1,977 @@
+XOOPS 2.7.x Changelog (Language changes: see: /docs/lang_diff.txt)
+
+===================================
+2.7.x after 2.7.5             unreleased
+===================================
+- The TinyMCE 7 editor speaks the language of the site also in Bulgarian, French, Hebrew, Hungarian, Korean, Norwegian, Portuguese, Slovenian, Swedish and Thai. Before, it stayed English there.
+
+===================================
+2.7.5                         2026-12-21
+===================================
+Changes since 2.7.5 RC2
+- NewBB moderation forms in the bundled theme overrides submit a form token.
+- Restore previews when the selected image is in an uploads subfolder.
+- Removed the template overrides for a module folder named newbb4 from the xbootstrap5 theme. NewBB installs as newbb and keeps its overrides. An upgrade leaves an existing themes/xbootstrap5/modules/newbb4 folder in place; it can be deleted.
+- Smarty 4.6.5 (upstream security fixes).
+- ModuleTools 1.10.0 adds admin pagination, upload folders and sample-data administration helpers for modules and includes the changes from 1.9.2 and 1.9.3. The letter index shows record counts and works with Smarty 4. Sample data buttons share a consistent layout, including on right-to-left pages. Modules can offer image actions, and export errors explain why a file could not be copied.
+- Updated Composer Semver to 3.6.2, PHP-JWT to 7.3.1, Monolog to 3.14.0, the Symfony mbstring polyfill to 1.44.1, and Webmozart Assert to 2.6.0.
+- Prevent template warnings when displaying Publisher categories and NewBB forums in the bundled Bootstrap themes.
+- Added icon metadata for the System and Protector modules.
+- Protector ships its module image in the public module folder, and the Default admin theme styles the pagination lists that ModuleTools and SmartyExtensions render.
+- Notification category lookups now handle missing modules without warnings or errors.
+- Avoid PHP 8.5 and 8.6 warnings when unpacking a database result that returned no row. Reported by @yvescesso in #409.
+- EasyMDE's Insert Table button stays in the toolbar row in Bootstrap themes.
+- Group permission forms can now clear every grant for the displayed items. Other items and permissions keep their grants. Custom forms that omit groups when all boxes are unchecked must send perms[permission][complete]=1 after the item fields.
+- When a group permission save fails, the form names each affected item and its permission and continues saving the remaining items.
+- Themes receive a normalized text direction and a boolean xoops_is_rtl. NewBB and Publisher content in xbootstrap5 and xswatch5 can follow the text language independently of the site language.
+  The popup and site-closed templates also follow the site direction.
+- Updated TCPDF to 7.0.34 and refreshed its bundled dependencies. The bundle now includes the fonts that PDF output needs: the fourteen standard PDF fonts (Helvetica, Times, Courier, Symbol, ZapfDingbats) and DejaVu Sans. A module that selects another font family has to provide it.
+- System administration passes values to templates by copy, handles menu sections hidden from the current administrator and checks widget files and database results before using them. FineUploader uses PHP's HTTP status function to report oversized uploads (413).
+- When Finish is disabled, the upgrade wizard names the patch folders it could not load or verify and explains how to restore the required files (issue #401). The upgrade guides explain the recovery steps. The English message is listed in docs/lang_diff.txt.
+- Added regression tests for unchecked permission forms, template direction and upgrade patch failures.
+- The generated CHANGELOG.md now labels the RC2 changes with the v2.7.5-RC2 tag.
+
+===================================
+2.7.5 RC2                     2026-12
+===================================
+Changes since RC1
+- Add User and Edit User now show which fields failed validation (2c5d6538a). An invalid edit no longer reports a successful save. Both forms check required fields and email addresses before saving.
+- xoops_setcookie() accepts a PHP-style options array as its third argument. Existing positional calls continue to work.
+- Updated XMF to 1.5.0, ModuleTools to 1.9.0, Helpers to 1.2.1 and SmartyExtensions to 2.0.0. Bundled Faker 1.24.1 for modules that generate sample data.
+- The System group permission form now saves each item under the same lock as XMF. Concurrent saves preserve a complete group selection for that item. Menu administration reports a failed permission save.
+- The System group permission form accepts a child item only when its parent items are checked for the same group. Group IDs must exist, and group and item keys must be integers. Modules with their own permission pages must submit the same fields as the standard form, including groups, parents and itemname.
+- Known limitation in RC2. If one item fails to save, it normally keeps its previous grants and the form saves the other items. The form reports a general failure without naming the failed item.
+- New installations include IPv6 loopback (::1) in Protector's trusted addresses. Upgrades preserve existing settings. Protect Center checks Group 1 addresses and prefixes before saving. A nonempty list must include the current administrator. The upgrade guide explains how to recover from a lockout.
+- Administrators upgrading from 2.7.4.2 sign in again once after copying the new files.
+- The xBootstrap5 Publisher breadcrumb separates the module, category and article.
+- The upgrade wizard explains why a previous step can still require work. It removes unchanged retired vendor files from 2.7.4.2 and preserves local additions and edits.
+- Finish the wizard after applying all patches and choosing whether to archive unused theme assets. Delete the renamed upgrade folder and continue to update the System module. If the rename fails, follow the on-screen instructions.
+- The uploader handles a missing file name in error headings. The legacy tree and topic classes handle an empty query result without changing their return values.
+- Added the XOOPS copyright notice to the password toggle script.
+- Updated regression tests for XML-RPC dates, PHP reflection, runtime files, source paths, temporary sites, private messages and shared state.
+
+===================================
+2.7.5 RC1                     2026-12
+===================================
+Enhancements:
+- Password fields in all five core form renderers, the login block and the System and Profile login pages now have a Show password button. Submitting the form hides the password again.
+- Module developers can call $field->setVisibilityToggle(false) to omit the button on an individual XoopsFormPassword field.
+- On the installer's Initial settings page, one button shows or hides both administrator password fields. Submitting the form hides them again.
+- SCEditor now grows with its content, embeds pasted YouTube links and enables undo/redo by default. Existing Editors preferences are preserved.
+- System Modules, Installable Modules and the Modern module admin header show published GitHub releases. A module can declare its source with `module_github_repository` in `xoops_version.php` (for example, `XoopsModules27x/wgsimpleacc`). Otherwise XOOPS checks the module directory name in XoopsModules27x first, then XoopsModules25x if the first repository is missing or has no releases. The manual check stores results for one day in a dedicated cache. If the check reaches its time or request limit, click the button again to continue with the remaining modules.
+- the Composer Packages panel has a Newer version column and highlights packages with a newer stable release on the installed release line. The Check for newer versions button fetches release information from Packagist separately from the dashboard load. Successful package checks are cached for one day and failures are retried after one hour. Packages skipped by the time limit can be checked on the next request (admin.php, modules/system/themes/ComposerUpdates.php and composer_packages.tpl)
+- each remember-me cookie is now one remembered device that the site can cancel. Signing in with "remember me" stores a token row for the device in the tokens table, and the cookie restores a session only while that row is live; the row, the signed token and the cookie expire at the same second, 30 days after the password sign-in. Logging out cancels this browser's cookie for the account that logs out, so a copy of it stops working as well (a cookie of another account is only removed from the browser), and signing in again in the same browser, with or without "remember me" and as the same or another account, cancels the cookie it held before; only that device, never the other devices of the account it was for. "Forget remembered devices" (user.php?op=forgetall, linked from Edit Profile) cancels every remembered device of the account at once; it asks for confirmation first and keeps the session that asks signed in. Sessions a cookie already opened keep their normal lifetime; changing the password ends them. Any change of an account's level (activation, deactivation, in System or Profile administration, by Protector, or for many accounts at once through XoopsMemberHandler::updateUsersByField()) cancels its remembered devices before the change is saved, so reactivating an account no longer revives an old cookie; when they cannot be cancelled, a change that would activate an inactive account is refused (the save returns false, and activateUser() leaves the account object inactive so a retry tries again), while a deactivation or a change between active levels goes ahead and is reported as a warning; updateUsersByField() takes a level only as an integer. When the token store cannot be read, a remembered visitor stays signed out for that request and keeps the cookie; when logout cannot cancel the cookie on the server, the device is still signed out locally and the page says so; when a new sign-in cannot, the sign-in stands, the old cookie is removed from the browser, no new one is issued, and the page says so, also on a closed site's second-step page and when the second step cannot finish. When "remember me" was asked for but the device could not be stored, the visitor is signed in and told that the device was not remembered. Cookies issued before this release carry no device token: each remembered device signs in with its password once after upgrading. Expired rows are deleted in bounded batches during session garbage collection. XoopsTokenHandler gains isLive(), which checks a token without using it up, purgeScope(), and an optional expiry on create() (class/XoopsTokenHandler.php, class/userutility.php, include/loginsession.php, include/checklogin2fa.php, include/logout.php, include/forgetdevices.php, kernel/member.php, kernel/session.php, user.php, edituser.php, modules/profile/user.php, modules/profile/include/forms.php, modules/profile/preloads/core.php, language/english/user.php)
+- removing expired remember-me rows during session garbage collection reads only those rows: the tokens table gains idx_scope_issued (scope, issued_at), so the bounded cleanup no longer reads every old row of every scope, recovery codes included, to find them; in EXPLAIN on a test table of 40,000 rows, mostly old recovery codes, the estimated rows read fell from about 20,000 to 1,000. idx_issued_at stays for the general cleanup. The upgrade adds the index (task tokensscopeindex); a fresh install creates it. A bulk change of level through XoopsMemberHandler::updateUsersByField() now forgets remembered devices with one statement per 500 accounts (XoopsTokenHandler::revokeByScopeForUids()) instead of one per account, and a change that activates writes only the accounts still at the level they had when their devices were forgotten, 500 at a time, so an account deactivated by someone else in between is not activated; a deactivation stays a single update. The users table has no transactions, so when one batch of an activation fails the others are still written and the call returns false; a change of level whose criteria are not a CriteriaElement is refused with a warning instead of ending in a TypeError. A change of one account's level to a level other than 0 through XoopsMemberHandler::insertUser() (activation, either admin form) is checked the same way: the stored level is read before the devices are forgotten, and the account is saved, its other changes included, in one statement only while it is still at that level (the new XoopsUserHandler::insertAtLevel(), which takes the statement's match count from the new XoopsMySQLDatabase::getMatchedRows(), so a row that already held every value counts as saved); otherwise the save is refused with a warning and returns false, and the account object keeps its unsaved changes for a retry. Each refusal of a change of level (also when the devices cannot be forgotten) now leaves its reason in the account's errors, so System and Profile administration show why the account was not saved (language/english/global.php). This holds as well when the account is already at its new level, so the activation key an activation clears never overwrites the new key of a deactivation that came in between. When the stored level cannot be read such a change is refused; a deactivation is saved as before (class/XoopsTokenHandler.php, class/database/mysqldatabase.php, kernel/member.php, kernel/user.php, install/sql/mysql.structure.sql, upgrade/upd_2.7.4-to-2.7.5)
+
+Bug fixes:
+- the Composer Packages panel reads versions from the installed vendor metadata, so a local lockfile left behind by an upgrade no longer causes advisories for older versions (modules/system/themes/ComposerInfo.php)
+- forms and Profile distinguish option values with leading zeros. Time zone selectors still match numeric offsets stored with trailing decimals (class/xoopsform, modules/profile/class/field.php)
+- System Preferences saves changes between distinct text values that look like the same number, and module activation checks compare directory names exactly (modules/system/admin/preferences/main.php, include/functions.php)
+- installer and System Users password confirmation compares the full password text (install/page_siteinit.php, modules/system/admin/users/main.php)
+- user and Profile lookups, avatar selection and notification predicates pass raw values to Criteria for a single round of SQL quoting (include/findusers.php, edituser.php, kernel/notification.php, modules/profile, modules/system/admin/users/main.php)
+- bulk field updates preserve numeric-looking text, including leading zeros in theme names (class/model/write.php)
+- searches for Profile fields of value type Other compare their values as text, including choices with leading zeros (modules/profile/search.php)
+- System Users checks renamed accounts for duplicate usernames even when a rename only changes leading zeros. Case-only renames can keep their own username (modules/system/admin/users/main.php)
+- Criteria scalar comparisons preserve digit-only strings, including leading zeros. An exact username search now uses a text comparison for a numeric-looking name. Callers that need an unquoted SQL integer pass a PHP int (class/criteria.php) (#383)
+- the sign-in form no longer gives crawlers an endless supply of addresses. A theme link to the sign-in form that carries the current page as xoops_redirect, shown on the sign-in form itself, wrapped the form's own address one layer deeper on each visit (user.php?xoops_redirect=/modules/profile/user.php?xoops_redirect=/modules/profile/user.php?...), and crawlers following it kept a site busy building login pages; on xoops.org a third of all requests were such addresses, some 17 layers deep. user.php and modules/profile/user.php now answer a target that wraps the sign-in form with one redirect to the form carrying the page it wraps, so every such address leads to a single one. A target that is the sign-in form with no target of its own is kept, as are other user.php operations and other pages named user.php. xoops_unwrapLoginRedirect() in include/file_safety.php does the unwrapping (user.php, modules/profile/user.php, include/file_safety.php)
+- browse.php no longer sends a .phtml file as text: it refused names holding ".php" but not that extension, so browse.php?www/... returned the source of such a file under the web root. The name is now compared in lower case, only a regular file is served, and the file that is read is the resolved path that passed the containment check. A file sent as HTML or XML (html, htm, tpl, xhtml, xml, xsl) carries Content-Security-Policy: sandbox, so a browser displays it without running its scripts or treating it as part of the site. The ".php" test reads the file name only, so a site installed under a folder whose name holds ".php" keeps its assets, and an empty JavaScript or CSS file is served empty instead of ending in a server error (browse.php) (#353)
+- a new password holding a NUL byte is refused with a message instead of ending in the error page: PHP's password_hash() throws on such a password, and registration, the profile and password pages, password recovery, the user and banner administration and the installer passed it one unchecked. XoopsUserUtility::passwordProblem() is the one test they share, and XoopsUserUtility::validate() applies it. XoopsMemberHandler::loginUser() and directory provisioning refuse such a password as well. _US_PWDTOOLONG, which lostpass.php already used through a fallback, is now defined (class/userutility.php, kernel/member.php, class/auth/auth_provisionning.php, edituser.php, lostpass.php, modules/profile, modules/system/admin/users, modules/system/admin/banners, install/page_siteinit.php, install/page_tablesfill.php) (#354)
+- a site that cannot write to xoops_data/configs/textsanitizer shows its pages again. MyTextSanitizer copies config.dist.php there on first use; when the copy failed it worked with an empty configuration, and every page showing BBCode or the DHTML editor ended in the error page. It now uses the shipped defaults for as long as the copy is missing, for its own configuration and for each extension's, and still reports the failed copy. A saved config.php without an 'extensions' entry is read as no extensions enabled (class/module.textsanitizer.php, class/xoopseditor/dhtmltextarea/XoopsDhtmlToolbar.php) (#355)
+- a fatal error that a visitor sees only as "Internal server error" is now written to the PHP error log as well, as one line starting with "XOOPS fatal error:". A site without debug.php registers no logger, so the cause was written nowhere: a site moved to a PHP version without the mysqli extension showed the error page and nothing named the missing extension. The page a visitor gets is unchanged (class/logger/xoopslogger.php) (#361)
+- deleting an account removes the values of its custom profile fields as well. Only the profile module's own user administration deleted the account's row in profile_profile; an account deleted by its owner or in System, Users (one or several at once) left the row and its personal data in the database until the next update of the profile module. XoopsMemberHandler::deleteUser() now raises the preload event core.behavior.user.delete with the deleted XoopsUser once the account is gone, and the profile module removes the row there. A listener that fails is reported as a warning and the account stays deleted; listeners after it do not run. Modules that keep rows per user can listen to the same event, which is raised each time deleteUser() succeeds, also for an account that was already gone. A row that is still left behind (the profile module is inactive, its delete failed, or the listeners were not loaded for that request) is removed on the next update of the profile module, as before (kernel/member.php, modules/profile/preloads/core.php, modules/profile/admin/user.php) (#359)
+- xoops_substr() no longer splits a UTF-8 character when it shortens a text on a site with XOOPS_USE_MULTIBYTES off, the English default. It cut at a byte offset with substr(), so any text it shortened could end in an invalid byte sequence: a signature or biography over 255 bytes saved through edituser.php, a comment title, a profile field title, or a module's text. On a UTF-8 site with mbstring it now cuts with mb_strcut(), which drops a character across the cut whole, so a shortened text can be one to three bytes shorter than before. A text within the limit is returned unchanged, as before. Without mb_strcut(), with another charset, or where _CHARSET is not defined, the byte cut stays. Sites with XOOPS_USE_MULTIBYTES on are not affected (class/xoopslocal.php)
+- the inline notification options form is no longer shown on a module page with a cache time (System, Preferences, General Settings, Module-wide Cache). Members see and remove their notifications in notifications.php (Notifications in the User Menu block), and subscribe on module pages without a cache time, which show the form as before, or in the Notification Options block where the module enables it. Clear the cache in System, Maintenance after the update, so that no page cached before it keeps the form (include/notification_select.php)
+- a Unix timestamp shown with the format_date modifier in a template now follows the site time zone for guests and the member's own time zone for members, as formatTimestamp() does; it used PHP's default time zone before. The formats 's', 'm' and 'l' give the XOOPS short, medium and long date formats (modules/system/preloads/smartyextensions.php)
+- deleting a fine-uploader folder no longer empties a folder that a link or junction inside it points to, even outside the upload area: the delete followed such links. Links are now removed without being followed, an upload folder that is itself a link is refused, and the delete stops at the first file it cannot remove (modules/system/class/fineuploadhandler.php)
+- a member on a site behind a configured trusted proxy (proxy_env and proxy_trusted in xoops_data/configs/xoopsconfig.php) is no longer logged out on the next request. The session stored the visitor's address, but its address check compared it with the proxy's, so the member lost the session whenever the two were not in the same network (/24 for IPv4, /56 for IPv6). The check now compares with the visitor's address, and still ends a session whose visitor moves to another network (kernel/session.php)
+- xswatch5 shows the icon of the current module in the main menu again: the entry of the module being viewed was the only one without an icon, because its template asked for an icon name that Font Awesome 6 does not have. xbootstrap5 no longer requests css/forums.css on forum pages, a file the theme never held, so each of those pages logged a 404. The forum topic page of xswatch5 offers "Register" below the posts only to visitors who are not signed in, as it does above them (themes/xswatch5/modules/system/blocks/system_block_mainmenu.tpl, themes/xswatch5/modules/newbb/newbb_viewtopic.tpl, themes/xbootstrap5/theme.tpl)
+- a banner client can log out of the client area of banners.php again: its statistics page has a "Logout Banner Management" button, and banners.php?op=logout asks for confirmation. Only a confirmation carrying its security token logs out. It ends the banner client session and leaves a site account signed in on the same browser signed in; a visitor who is not signed in as a client is sent to the client login. Before, the client stayed signed in until the browser closed or the site session ended. banners.php also no longer logs a PHP warning on every request, raised by a "use RuntimeException;" statement that has no effect there (banners.php, language/english/banners.php)
+- banners.php sends a banner's statistics mail only after the client confirms it: the "Email Stats" link now shows a confirmation, and only the confirmation carrying its security token sends the mail. Before, opening the link sent it, so another page could send it by loading the link in a signed-in client's browser (banners.php, language/english/banners.php)
+- image.php?id= sends an image of the image manager only to a visitor whose groups may read its category, or manage images; anyone else gets the blank image. Before, it sent any displayed image to anyone who knew its number, whatever the category's read rights. To know the visitor, such a request now loads the session, and the image is sent without debug output and with Cache-Control: private, so only the visitor's browser keeps a copy: for a year when Anonymous may read the category, otherwise checked again on each use (a sign-out or a removed right takes effect at once). As before, these requests are not counted by Protector's flood and crawler checks. A request by file (image.php?url= or ?src=) is unchanged. Upgrade note: a new category is readable by Webmasters only unless other groups are chosen, so check in System, Images every category stored in the database whose images appear on public pages, and let Anonymous (and the other groups that should see them) read it; its images are then served as before. A group that may only upload to a category no longer sees its images. On a closed site a visitor who may not enter gets the closed-site page instead of the image (image.php)
+- tighten the "remember me" sign-in. A session restored from the remember-me cookie starts empty, as a password sign-in does, and only under a new session ID. The cookie is no longer renewed on each restore: it expires 30 days after the password sign-in that issued it, so a remembered visitor signs in again every 30 days. The cookie is removed only when it is refused; when the signing key, the account or the two-factor record cannot be read, the visitor stays signed out for that request and keeps the cookie (the new XoopsMemberHandler::lookupUser() tells a missing account from one that cannot be read, which getUser() reports alike). A damaged key file (xoops_data/data/*-key-rememberme.php that can be read but returns no key of 64 or more lowercase hex characters: empty, cut off or edited) is replaced through Xmf\Key\FileStorage::replaceIfDamaged(), under a lock, so concurrent requests keep one replacement (where the lock can be taken), and reported with a notice, which signs every remembered visitor out once; a lock file stays beside the key. An intact key is read without the lock. A key file edited by hand is seen once OPcache checks the file again; with opcache.validate_timestamps=0, reset OPcache or restart PHP. A key file that cannot be read (a folder in its place, a file PHP may not read) or written (a read-only file) is reported and left alone. XoopsUserUtility::rememberKey() and rememberedUser() still accept an Xmf\Key\KeyAbstract, as in 2.7.4.1. The restore moved from include/common.php into xoops_login_restore_remembered(), and every place that removes the cookie now calls XoopsUserUtility::clearRememberCookie() (include/loginsession.php, class/userutility.php, include/common.php, include/manage2fa.php, user.php, modules/profile/user.php, kernel/member.php). 2.7.4.1 carries this change without the locked key repair and lookupUser(): there a failed account read removes the cookie
+- logging out asks for confirmation on both routes. user.php?op=logout ended the session on a plain link; it now shows a confirmation form, as the Profile module's route already did, and only that form's POST, with the security token in its body, logs the account out. A token in the address no longer confirms on either route. Existing logout links in themes, blocks and menus keep working and lead to the form. A visitor who is not signed in is sent to the home page instead; one with a pending two-step sign-in still gets the form, and logging out abandons the sign-in. With the Profile module active, a logout form posted to user.php is processed there instead of being redirected, which dropped its token. Both routes share include/logout.php (include/logout.php, user.php, modules/profile/user.php, modules/profile/preloads/core.php)
+- a pending two-step sign-in can be abandoned on a closed site as well. The closed-site gate served the sign-in and its challenge but answered a logout on either route with the closed-site page, so the pending sign-in stayed until the session expired. It now shows the logout confirmation on a page of its own, without the theme or anything else of the closed site, and the confirmation's POST, with the security token in its body, ends the pending sign-in through the same include/logout.php as the open site. A visitor with no session still gets the closed-site page. A signed-in account that may not enter the closed site is unchanged (include/site-closed.php, tests/integration/twofactor/site-smoke.php)
+- module preloads run on a request that starts without the active-module cache entry as well (#363). The preload object is built before the database connection and learned the active modules only from that entry, so when it was missing (cache files deleted by hand, the upgrade wizard clearing the cache folder, the entry expiring after a year, an unwritable cache folder) no module preload ran for that request: the profile module did not take over user.php, register.php, edituser.php and userinfo.php, and Protector's checks were skipped. XoopsPreload now reads the active modules from the database itself when the entry is missing, with a dedicated, nonpersistent connection before the first event, using the configured charset and five-second connect and read timeouts, in the same order as xoops_setActiveModules() (weight, then mid); the list serves that request only, and the entry is written again later in the request as before. When the list cannot be read, normal web startup stops before core.include.common.start and sends HTTP 503 if headers are still available. Installer and command-line startup can continue. Protector needs its first check before the main database connection (class/preload.php, include/common.php)
+
+Libraries and assets:
+- update the bundled tecnickcom/tcpdf library to 7.0.31 to address GHSA-w76r-cf73-c2vx (HTTP redirects to arbitrary hosts when loading remote resources). TCPDF 7 requires the PHP curl extension. Test modules that generate PDFs after upgrading.
+- update the bundled xoops/helpers library to 1.2.0. Cache::remember() can now distinguish a cached null or false from a miss in one read with ArrayCache and XoopsCacheAdapter.
+- update the bundled xoops/xmf library to 1.4.1. Key\FileStorage keeps the old key if a replacement write fails and can again read and update keys saved with an empty system secret.
+- update the bundled xoops/moduletools library to 1.8.0. Admin\Export writes columns in the requested order and checks for spreadsheet formulas even after leading spaces in CSV cells.
+- update the bundled xoops/smartyextensions library to 2.0.0-RC1. The format_date and relative_time modifiers can now use the XOOPS date formatter, and render_pagination accepts custom link and accessibility labels.
+- update the bundled firebase/php-jwt to 7.2.3, PHPMailer to 7.5.0, Smarty to 4.6.1, and symfony/yaml to 7.4.25 (xoops_lib/composer.dist.lock, xoops_lib/vendor)
+- update the bundled PHPMailer library to 7.4.1: it carries the eight fixes PHPMailer published on 2026-12-04 for every release before 7.4.0 (validation of header values such as Priority, the DKIM settings and attachment types, address handling, and STARTTLS). PHPMailer 7 keeps its message translations in a static table, so XoopsMultiMailer now sets a site's language/<language>/phpmailer.php there, over PHPMailer's English messages, so a message the translation lacks shows English text instead of its key; a module class that extends PHPMailer and sets $this->language or calls $this->setLanguage() must do the same.
+- xbootstrap5 no longer carries the Glyphicons font files (fonts/) and tpl/slider0.tpl: nothing in the theme referenced them. A site that is upgraded keeps its copies; they can be deleted
+- update the bundled XMF library to 1.3.4 RC6: a JSON Web Token whose header holds a value of the wrong type (a forged upload token or cookie) is refused instead of ending the request with the error page. Xmf\Key\FileStorage writes a new key file under a temporary name and moves it into place, refuses a key file that is empty, cut off or damaged instead of reading it as a key, keeps the key another request stored at the same moment (where the file system has hard links), drops the copy OPcache holds of a key file it writes or deletes (where opcache_invalidate() is allowed), and adds replaceIfDamaged(), which replaces a damaged key once under a lock. The 'cacheid' key that names group content in the cache is now created and repaired through replaceIfDamaged(): concurrent first requests that find the key missing or damaged keep one replacement instead of each writing their own (where the file system has locks; without them the last to write wins), and a lock file stays beside the key in xoops_data/data. An intact key is read as before, without the lock. A damaged key file that cannot be written (a read-only file) is no longer deleted and rebuilt: it keeps its access mode, and group content is not cached until it is repaired or removed (include/file_safety.php, xoops_lib/composer.dist.json, xoops_lib/composer.dist.lock, xoops_lib/vendor/xoops/xmf)
+- update the bundled XMF library to 1.3.4 RC4: a failure of the YAML library in Xmf\Yaml (text that does not parse, a value of the wrong type) is thrown as a RuntimeException instead of raised with trigger_error(E_USER_ERROR), which PHP 8.4 deprecated. The page stops with the error page as before, and a caller can now catch the failure; a missing, unreadable or oversized file still returns false. Code that runs without the XOOPS error handler (a command-line script, a test) and relied on false after the error has to catch RuntimeException. Yaml::save() and saveWrapped() report a failed write as a warning and false, and saveWrapped() no longer empties the file when there is nothing to write. Xmf\Database\Migrate reports a definition file that does not parse with its SchemaDefinitionException. Xmf\Key\FileStorage accepts only letters, digits, dot, underscore and hyphen in a key name and throws InvalidArgumentException for any other; the keys that core and Xmf\Jwt\KeyFactory create keep their files (xoops_lib/composer.dist.lock, xoops_lib/vendor/xoops/xmf)
+- update the bundled xoops/helpers library to 1.1.4: Filesystem::mimeType() no longer calls finfo_close(), which raises a deprecation notice on PHP 8.5 and later (xoops_lib/composer.dist.lock, xoops_lib/vendor/xoops/helpers)
+- update the bundled xoops/moduletools library to 1.7.3: Common\Paginator returns no query for a query string that holds a raw NUL byte, where PHP 8.6 throws a ValueError; Common\Blocksadmin and Common\Db::cloneRecord() / enumerate() throw a RuntimeException when a query fails instead of raising it with trigger_error(E_USER_ERROR), which PHP 8.4 deprecated; Db::fieldExists(), cloneRecord() and enumerate() refuse a table or column name that ends in a line feed; installing a module, or importing its sample data, skips a configured sample folder that the module does not ship instead of warning that it was not copied (xoops_lib/composer.dist.lock, xoops_lib/vendor/xoops/moduletools)
+- update the bundled xoops/smartyextensions library to 2.0.0 Beta3: the translate modifier reads only language constants (names such as _MI_NEWS_TITLE). Before, it returned the value of any defined constant, so a value from the database that a template passed through it could name another constant. A template that used the modifier with a constant of another name (AM_MYMODULE_TITLE) now gets the default argument or the name back: write <{$smarty.const.AM_MYMODULE_TITLE}> there. No core template uses the modifier. The package also carries the TranslationExtension (xoTrans) for a later translation engine; core does not register it (xoops_lib/composer.dist.lock, xoops_lib/vendor/xoops/smartyextensions)
+
+Tooling and CI:
+- the source archive includes every file in docs/ and leaves out release_notes.txt and nested development directories. The archive test checks the top level, documentation and empty directories (.gitattributes, tests/unit/SourceArchiveTest.php)
+- CI checks GitHub module release selection, cache isolation, and overlapping refreshes without using the network (tests/integration/module-releases/run.php).
+- the source package that GitHub builds for a release holds docs/ (changelogs, lang_diff.txt, license, README and the guides) and extras/ with their files again: both arrived empty. It no longer carries development files: the empty .github, .githooks and tests folders, tools/, upgrade/tests, the test folders of the system admin themes, cliff.toml, codecov.yml and phpstan-constants.stub.php (.gitattributes)
+- CI signs in and out of an installed test site over HTTP on every PHP version: sign-in with and without "remember me", a session restored from the remember-me cookie in a second client, and sign-out through user.php and through the Profile module, whose confirmation token is checked. Each step also fails when the site logs a PHP error, warning, notice or deprecation. The site setup that the two-factor smoke test used is now shared by both (tests/integration/auth/run.php, tests/integration/site/InstalledSite.php, tests/integration/twofactor/site-smoke.php, .github/workflows/ci.yml)
+- CI runs the banner client area of an installed test site over HTTP on every PHP version: client sign-in beside a signed-in site account, sign-out refused without a valid token in the request body and accepted with one, the client pages closed afterwards, and the statistics mail step reached only after its confirmation (tests/integration/banners/run.php, tests/integration/site/seed.php, .github/workflows/ci.yml)
+- CI checks image.php?id= on an installed test site over HTTP on every PHP version: a visitor, a signed-in member and the webmaster each get the images their groups may read and the blank image for the others, unchanged in debug mode and with compression on, while a request by file starts no session (tests/integration/images/run.php, tests/integration/site/seed.php, .github/workflows/ci.yml)
+- CI checks module preloads on an installed test site over HTTP on every PHP version: with the active-module cache entry removed, the first request delivers the start event (before the database layer is loaded), the database connection event and the end event to each active probe module in the core's module order and none to an inactive one, the profile module takes over user.php, and the entry is restored; the next request takes the list from that entry. CI also checks that missing and locked module tables return HTTP 503, that startup stops without header warnings after output has begun, and that cold-cache Protector runs both checks and selects its database wrapper (tests/integration/preload/run.php)
+
+Upgrade:
+- Update xoops_lib together with the core files before running the upgrade wizard. If you moved xoops_lib outside the web root, copy its updated contents to the directory configured as XOOPS_TRUST_PATH. Updating only htdocs can leave the site running incompatible libraries.
+- The installer, upgrader and TinyMCE dialogs use Bootstrap 5.3.9 from media/bootstrap5. The upgrade wizard removes 25 retired wizard and editor assets. Webmasters can separately archive recognized stock files from 47 former xBootstrap5 and xSwatch5 theme asset paths under xoops_data after confirming their templates use the shared assets. Customized copies and Bootswatch palettes are preserved.
+
+===================================
+2.7.5 Beta 2                  2026-11
+===================================
+Deprecations:
+- XML-RPC is deprecated and will be removed in XOOPS 2.8.0: the /xmlrpc.php endpoint, its xmlrpc_enabled setting, and the Blogger, MetaWeblog, MovableType and XOOPS API classes with their parser and tag classes in class/xml/rpc. The endpoint stays off by default and works as before on a site that enables it. Its classes carry @deprecated, a call to the endpoint is recorded as a deprecation in the debug log, and the message for a disabled endpoint says so. The SAX parser, the tag handler and the RSS parser in class/xml are not affected (xmlrpc.php, class/xml/rpc, xoops_data/configs/xoopsconfig.dist.php)
+
+Enhancements:
+- the Composer Packages panel of the control panel marks every bundled library whose installed version is covered by a published security advisory, with a link to the advisory, and says so when none is. The control panel asks Packagist's advisory service for this at most once a day and sends the package names only. When the service cannot be reached the panel shows "Advisory check unavailable" and tries again after an hour. Version ranges are read with composer/semver, so the result agrees with "composer audit". XoopsHttpGet::setTimeouts() lets a caller shorten the wait for a request (modules/system/themes/ComposerAdvisories.php, ComposerInfo.php, class/xoopshttpget.php) (#330)
+- upgrade wizard: before the first patch of a session runs, the webmaster confirms on the welcome screen that a current backup of the database, mainfile.php and xoops_data exists. The browser requires the box and the wizard checks it again, and asks once per session. After the last patch the wizard clears compiled templates and caches again, so nothing written while the patches ran reaches the System module update (upgrade/index.php, upgrade/class/Xoops/Upgrade/UpgradeControl.php, upgrade/language/english/welcome.php) (#334)
+- clearing the caches, from System > Maintenance or by the upgrade wizard, keeps the .htaccess, .user.ini, php.ini and web.config files a site has placed in the cache folders. Every other file in those folders is still deleted, and index.php is rewritten (modules/system/class/maintenance.php) (#334)
+
+Bug fixes:
+- the fatal-error page shows the error message and backtrace only to a webmaster while debugging is enabled; everyone else sees "Internal server error". The page is now sent with HTTP 500 instead of 200, and registered loggers such as the debug file log still record the full detail. This is stricter than before, when the detail went to every visitor whatever the debug settings. For everyone else the fatal page also leaves out the debug panel, which would list the same message (class/logger/xoopslogger.php, include/defines.php) (#316)
+- the debug panel decides for itself who receives it, using the debugLevel setting (0 everyone, 1 members, 2 administrators, which is also the rule for unknown values). A page that ended before the end of the bootstrap, such as a preload redirect, could otherwise send it to any visitor. The Smarty debug console and the member handler's debug messages read debugLevel the same way, so an empty or mistyped value no longer opens them to everyone. For a visitor outside the audience PHP's error display is turned off rather than error reporting, so the debug file log still records their errors (class/logger/xoopslogger.php, class/template.php, kernel/member.php, include/common.php) (#316)
+- xoops_data/.htaccess works on Apache 2.4 without mod_access_compat: it used Apache 2.2 syntax only, which 2.4 answers with HTTP 500 instead of 403. It now carries both forms, as xoops_lib/.htaccess has since #253. The upgrade rewrites an existing site's file only when it still holds exactly the two old lines; a customised, relocated or missing file is left alone, and a file it cannot write is reported so the administrator can replace it (xoops_data/.htaccess, upgrade/upd_2.7.4-to-2.7.5)
+- the 2.5.11 to 2.7.0 upgrade removes the obsolete class/libraries/ folder completely: its deny-all .htaccess is deleted once it is the last file there (it stays beside files a site added), and the unused Composer and php-jwt stub files 2.7.x still shipped under class/libraries/vendor are gone from the release (upgrade/upd_2.5.11-to-2.7.0/index.php, class/libraries) (#313)
+- Apache no longer lists the contents of shipped directories that had no index file, such as class/xoopseditor/sceditor/emoticons/: the 122 directories under class/xoopseditor, modules/system/themes and themes get the standard index.php, and a unit test fails when a tracked directory under htdocs (outside xoops_lib and xoops_data) has none (tests/unit/htdocs/DirectoryIndexFilesTest.php) (#318)
+- the TinyMCE 5 and 7 image manager can delete images and categories again: the delete confirmation and the delete-failure messages used six _MD_ constants that no language file defines, which stopped the page with an Error; they now use the System images admin's _AM_SYSTEM_IMAGES_ messages, which the plugin already loads. There and in the System images admin, a category is kept, and reported, when one of its images cannot be deleted from the database, instead of being deleted and leaving that image unreachable (class/xoopseditor/tinymce5, class/xoopseditor/tinymce7, modules/system/admin/images/main.php) (#320)
+- the TinyMCE 5 and 7 image manager removes an image's file only when it lies inside the uploads folder, as the System images admin does: deleting an image or a category used the stored file name as it was, so a row holding a name such as ../file would have removed a file outside uploads. Such a row is still deleted; its file is left alone (class/xoopseditor/tinymce5, class/xoopseditor/tinymce7) (#329)
+- Profile admin: when saving a registration step fails, the step form is shown again with the errors instead of a fatal "Call to undefined method ProfileRegstep::getForm()" (modules/profile/admin/step.php) (#315)
+- the FineUploader endpoint reports I/O failures instead of success: a chunk it cannot store returns an error rather than an incomplete answer, combining chunks checks every open, copied byte count and close, writes to a temporary part file that replaces the final file only once complete, and on any failure answers HTTP 500 and keeps the chunks for a retry (it used to delete them and report success with a partial file), and a delete that cannot remove every file says so. A rejected request now answers HTTP 400 instead of 200, an invalid request token HTTP 403, and every other refused or failed delete (unwritable upload directory, missing identifier, file not found, not removed) HTTP 500, since FineUploader reads the outcome of a combine or delete from the status alone (modules/system/class/fineuploadhandler.php, ajaxfineupload.php) (#319)
+- a text sanitizer extension that cannot be loaded no longer stops every page that shows BBCode with a TypeError. A site upgraded from 2.5.x could still enable the flash extension, removed in 2.7.0, in its saved xoops_data/configs/textsanitizer/config.php. Such an extension is now skipped with a PHP warning, and [flash] stays plain text. Without the syntaxhighlight extension a [code] block shows its content as literal text instead of an empty box. Automatic linking keeps the whitespace inside a <pre> block (code indentation and alignment) and links nothing there. textFilter() and censorString() still fail when their extension is missing, now with an exception that names it (class/module.textsanitizer.php) (#323)
+- posting a new top comment whose thread root cannot be saved now shows "Could not save the comment." and stops. The comment was already deleted, but the page then stopped with an ArgumentCountError from xoops_error(); once past that, it would have run the approval callback, sent notifications and thanked the poster for a comment that no longer exists. A module that collects the results through $purge_comment_post_results receives the message in $comment_post_results instead (include/comment_post.php, language/english/comment.php) (#324)
+- the installer's path page checks again that mainfile.php, uploads and the xoops_data folders are writable, and lists the ones that are not. The check returned before testing anything, so every path passed. Its helper now creates only missing folders: a missing mainfile.php is left for the wizard to write later (it used to become a folder of that name), a folder it cannot create is reported instead of stopping the page with an exception, a target of the wrong type (a folder named mainfile.php, a file named uploads) or a dangling mainfile.php symlink is reported, and no permissions are widened, where it used to chmod targets to 0777 (install/class/pathcontroller.php) (#325)
+- control panel pages that choose another template after the header no longer raise the PHP warning "xoopsOption['template_main'] should be defined before call xoops_cp_header function". Since 2.7.5 Beta 1 the header renders once, so the second xoops_cp_header() call that the System admin's confirmation and error screens make (module install, update and uninstall, block delete, image category edit, avatar and rank save errors) did nothing, and the footer swapped the template with a warning. A repeated call now switches the content template, for module admin pages that follow the same pattern too (include/cp_functions.php) (#326)
+- the file cache's garbage collection removes an entry once its own expiry has passed. It skipped every file younger than the engine-wide duration (one year by default), so entries written with a shorter duration stayed on disk until something read them. With the cache 'lock' setting on, reading an entry and garbage collection no longer stop with a TypeError: XoopsFileHandler::read() now opens the file before taking the shared lock, and opens it only once on a forced read. Garbage collection leaves an entry whose expiry line is empty or cut off (a write in progress), keeps one that expires in the current second, as a read does, and takes the 'lock' setting itself. XoopsFileHandler::read() returns false for a missing file instead of creating an empty one (class/cache/file.php, class/file/file.php) (#327)
+- every page that starts the XOOPS bootstrap sends X-Content-Type-Options: nosniff, so a browser uses the declared Content-Type instead of guessing one; image.php has sent it since 2.7.5 Beta 1. The header goes out before the first preload event, so a page a preload ends early, such as a Protector ban, carries it too. browse.php, which skips the bootstrap, sends it with every file it serves. A module script that outputs CSS or JavaScript through the XOOPS bootstrap must now send the matching Content-Type header, as browse.php does, or the browser will not apply it. Static files are served by the web server, not by PHP: add the header there too (Apache: Header always set X-Content-Type-Options "nosniff") (include/common.php, browse.php) (#328)
+- the search form no longer puts security tokens into the search URL: it submits by GET and carried two, which ended up in browser history, server logs and Referer headers, while search.php checks none (include/searchform.php) (#328)
+- an [img] tag no longer stops the page with "Undefined constant _MSC_RESIZED_IMAGE" when the site's language pack has no misc.php or one without the image texts: the image extension falls back to the English file, then to built-in English texts for the three constants it uses (class/textsanitizer/image/image.php) (#328)
+- upgrade wizard, older patches: the 2.0.18 to 2.3.0 patch adds the cpanel setting on a site that already has welcome_type instead of stopping with a TypeError, and fails when that setting cannot be added. The Smarty 4 template scan skips an empty template instead of stopping with a ValueError, reports a template it cannot read by its path inside the site and goes on, and names every template that way on Windows too, where the report could show the full server path. The table and block loops of the 2.0.18 and 2.2.x patches no longer raise "Cannot use bool as array" warnings on PHP 8.5. The 2.5.11 captcha step stops when it cannot create its configuration folder, and the 2.5.0 patch no longer leaves a failed ALTER or DROP out of its count when an earlier statement on the same table succeeded (upgrade/upd-2.0.18-to-2.3.0, upgrade/cnt-2.2.x-to-2.3.0, upgrade/upd-2.4.x-to-2.5.0, upgrade/upd_2.5.10-to-2.5.11, upgrade/class/Xoops/Upgrade) (#333)
+- upgrade wizard: the eleven template-scanner classes (Scanner*, Smarty4*, Smarty5*) stop at the XOOPS_ROOT_PATH guard when requested on their own, as PatchStatus, UpgradeControl and XoopsUpgrade already did. Without it a subclass failed on its missing parent class, and with display_errors on the PHP error named the file's location on the server. The six index.php files of the wizard's folders answer with http_response_code(404) like every other index file (upgrade/class/Xoops/Upgrade, upgrade/assets, upgrade/language) (#331)
+- upgrade wizard: the Smarty 4 template repair keeps the original template until the repaired version is complete. It emptied the file first and then wrote into it, so a write that failed part-way (a full disk, for example) left the template empty or cut off, and the file was still listed as repaired. The repaired contents now go to a file beside the template and replace it only after a complete write, as the Smarty 5 repair already did; both repairs share that code. The file beside the template gets a name of its own and is created anew, so an entry already there is never written to, and a symlinked template is repaired at its target and stays a link. A template the repair could not replace stays as it was and is not listed as repaired. An empty template handed to the repair is skipped instead of ending in a PHP error, and one that cannot be read is reported by its name within the site, not by its full path on the server (upgrade/class/Xoops/Upgrade) (#332)
+- upgrade wizard: when the 2.0.18 to 2.3.0 patch converts the database character set, a text column whose default is the empty string keeps that default. It was dropped, so on a NOT NULL column a later insert that left the column out failed in strict SQL mode. Defaults are now quoted by the database driver, so one containing a quote no longer breaks the statement (upgrade/upd-2.0.18-to-2.3.0) (#334)
+- upgrade wizard: xoops_analyzeLanguage() returns an empty string when no language matches, instead of an undefined variable that raised a PHP warning. The Smarty 4 template scan and repair read templates through one shared helper, which reports an unreadable file by its path inside the site. Template scan messages and reports also show that path when the document root is a symlink, instead of the full server path (upgrade/language.php, upgrade/class/Xoops/Upgrade) (#336)
+- the user search popup keeps every selected group when moving to another page of results or searching again: the paging form re-posted a multi-select as several fields of one name, so only the last group survived, and a nested field stopped the page with a TypeError (include/findusers.php) (#337)
+- comment links keep a module's extra parameters (such as a forum id) intact: comment_post.php and comment_delete.php now URL-encode each value, where a value holding & or = split into further parameters. After deleting comments the return link carries the parameters the confirmation form posted, which were dropped. Redirects and notification links use a plain & between parameters, and com_exparams is stored in that form for new comments. The System comments admin and the recent comments block read both forms; the block used to drop every extra parameter after the first from older comments' links. Extra parameters longer than the 255-character column are stored empty, where strict MySQL refused the whole comment, and an edited comment no longer keeps its old ones then. A parameter posted as an array is left empty instead of becoming the text "Array" (include/comment_post.php, include/comment_delete.php, modules/system/blocks/system_blocks.php) (#337)
+- signing in accepts the password exactly as it was set. Registration, lost password, profile and install store the password as typed, but the login form trimmed it and removed anything that looked like markup, so a password with a leading or trailing space, or with angle brackets, could be set but not used to sign in; on PHP 8.6, whose trim() also removes a form feed, a password with a leading or trailing form feed failed the same way. The login form, the SSL login popup, the upgrade wizard login, two-factor reauthentication and the banner client login now try the password as typed first and then the old filtered form, so every password that worked before still works. A directory provider (LDAP/ADS) is asked with the password as typed only. A password holding a NUL byte, which cannot be stored, is not tried, and the banner client form refuses one with a message. The banner client form stores the password as typed too, and Protector's failed-login count reads the password the same way, so it also counts a password the old filter emptied (include/loginsession.php, include/checklogin.php, include/twofactor.php, include/manage2fa.php, extras/login.php, upgrade/login.php, banners.php, modules/system/admin/banners/main.php, xoops_lib/modules/protector/include/postcheck_functions.php) (#338)
+- PHP 8.6: a NUL byte in request input no longer stops a page with a ValueError where earlier PHP versions returned false. The System help page treats a page name that is not a plain file name as no page, which also stops it from following a path. XoopsModule::loadInfo() reports such a module folder as not found, xoops_rebuildQueryString() returns '' for a query it cannot parse, xos_kernel_Xoops2::pathExists() reports the path as missing, and buildUrl() and the file logger read a NUL in a query like %00. The file logger's session ID redaction also reaches a session ID after a NUL, which it skipped on earlier PHP versions (modules/system/help.php, kernel/module.php, include/file_safety.php, class/xoopskernel.php, class/logger/filelogger.php) (#338)
+- XML-RPC: a user name or password holding a quote or a backslash is accepted. Both went through addslashes() before the check, so a password that works everywhere else was refused there. A password holding a NUL byte is refused, and a name or password sent as an array or struct is refused instead of stopping the request with a TypeError (class/xml/rpc/xmlrpcapi.php) (#340)
+- PHP 8.4 and later: SaxParser, which the XML-RPC, RSS and theme set parsers extend, no longer raises deprecation notices each time one is created: it registers its handlers as method callables instead of xml_set_object() with method names, and declares its $input property. free() no longer calls xml_parser_free(), which is deprecated as of PHP 8.5 and has done nothing since 8.0. XML-RPC date values are written with gmdate() instead of gmstrftime(), deprecated since PHP 8.1, in the same format (class/xml/saxparser.php, class/xml/rpc/xmlrpctag.php) (#340)
+- XML-RPC: /xmlrpc.php parses requests again. It URL-encoded the request body before handing it to the XML parser, so every call was answered with fault 102, on any site that had enabled the endpoint (it stays off unless xoopsconfig.php sets xmlrpc_enabled). blogger.* calls reach the Blogger API, which the endpoint loaded but never created. A call can name an API method only: a method name without a dot, or one starting with an underscore (the API classes' own helpers), is answered with fault 107. In an indented request the line breaks and indentation around a typed value no longer end up in the string values of structs and arrays. A struct member name holding an escaped character such as &amp; is kept whole instead of being cut to its last part, and a member without a name no longer takes the previous member's. A parameter sent without a type element (<value>text</value>) is read as a string, as the XML-RPC specification says and as a struct member already was, where it used to arrive empty, and an empty value is the empty string. The parser no longer raises PHP warnings for a processing instruction, an empty <value> or a struct member (xmlrpc.php, class/xml/rpc/xmlrpcparser.php, class/xml/saxparser.php) (#344)
+- XML-RPC: getPost, in the XOOPS, MetaWeblog and Blogger APIs, returns a story that is not public only to an administrator of the News module. A story is not public while it awaits approval, when it is scheduled for a later date, or once it has expired. Until now any account with read access to the News module could fetch such a story by its ID; it now receives fault 111, "Method permission denied". A date value built from no date, as for a story that does not exist, no longer raises a PHP deprecation (class/xml/rpc/xoopsapi.php, class/xml/rpc/xmlrpctag.php) (#349)
+
+Libraries and assets:
+- update the bundled XMF library to 1.3.4 RC3: Xmf\Security\Serializer::toJson() no longer raises the ArrayIterator::getFlags() deprecation on PHP 8.6; apart from that and a code-style cleanup (single-quoted strings) there are no behaviour changes since 1.3.4 RC1 (xoops_lib/composer.dist.lock, xoops_lib/vendor/xoops/xmf)
+- update the bundled xoops/helpers library to 1.1.3: a NUL byte in a path, query string or environment variable name is reported as the failure each helper documents (Filesystem methods, Data::fromQueryString(), Environment::get(), Path::languageFile(), the file fallback of Config) instead of a ValueError on PHP 8.6. On the native XOOPS cache, Cache::get() and remember() now return cached values with their types intact (with the file engine every read was a miss), and Cache::flush() no longer throws an Error: it clears the current XOOPS cache store, including entries the helpers did not write. Cache scalars and arrays; objects come back as __PHP_Incomplete_Class, and a null result is not cached, so remember() runs its callback again. Filesystem::unzip() refuses archives that would write through links or existing special files and caps the decompressed size (new $maxBytes, 1 GiB by default), zip() and the directory copy, move and delete methods keep links and junctions inside their root, and the fallback file cache uses a private per-user directory with SHA-256 entry names (a one-time cache miss). <{asset_url}> now HTML-escapes the URL, so templates must drop any |escape after it (xoops_lib/composer.dist.json, xoops_lib/vendor/xoops/helpers)
+- update the bundled xoops/smartyextensions library to 2.0.0 Beta1 (constraint ^2.0@beta): sanitize_url, linkify, pretty_print_json, format_phone_number, format_date, relative_time, format_currency, number_format, mask_email, datetime_diff, and the direct output of xo_get_config and get_session_data now HTML-escape their own output. Module and theme templates must remove any |escape after them, or the output is double-encoded; linkify now takes plain text and shows HTML passed to it as text (xoops_lib/composer.dist.json, xoops_lib/vendor/xoops/smartyextensions)
+- bundle composer/semver 3.6.0 (constraint ^3.4, MIT, no dependencies) to compare installed versions with the version ranges of security advisories (xoops_lib/composer.dist.json, xoops_lib/vendor/composer/semver) (#330)
+- bundle xoops/moduletools 1.7.2 (constraint ^1.7.1): ModuleTools provides reusable services for module install, admin and test tooling under Xoops\ModuleTools\, without requiring an installed or active module. It runs on PHP 8.2+, so a module on any site running 2.7.5 Beta 2 or later can use it without a PHP version check; the core never loads it. In 1.7.2 a module's block admin keeps a block title stored as a language key when the form is saved without changing the title, and loads class/xoopsblock.php itself (xoops_lib/composer.dist.json, xoops_lib/vendor/xoops/moduletools)
+- update Smarty to 4.6.0, which supports PHP 8.5 and 8.6. It carries the smarty_mb_str_replace() change that 2.7.4 made in the bundled copy, so |replace and escape:'mail' raise no PHP 8.6 deprecations; unlike that copy, on a site whose character set is UTF-8 |replace returns an empty string for text that is not valid UTF-8, as Smarty did up to 2.7.3. Sites with another character set see no change (xoops_lib/composer.dist.lock, xoops_lib/vendor/smarty/smarty) (#346)
+- update Monolog to 3.13.0: the line, redacting and syslog formatters no longer let a logged value pull other fields into the line, hide a key that should be redacted, or start a second record with a line break; RotatingFileHandler no longer reads [, * and ? in the log path as wildcards. SyslogUdpHandler now writes its timestamp in the logger's time zone instead of UTC (xoops_lib/composer.dist.lock, xoops_lib/vendor/monolog/monolog) (#346)
+- php-debugbar 3.8.1 (escapes string values in its panels, handles boolean SQL bindings), symfony/var-dumper 7.4.22, firebase/php-jwt 7.2.2, kint 6.1.1 (PHP 8.6 support), symfony/polyfill-mbstring 1.43.3 and webmozart/assert 2.5.1 (xoops_lib/composer.dist.lock, xoops_lib/vendor) (#346)
+
+Tooling and CI:
+- CI runs the unit suites and the two-factor integration tests on PHP 8.6 as well. ezyang/htmlpurifier 4.19.1, the latest release, allows PHP up to 8.5 only, so on the 8.6 jobs Composer installs with --ignore-platform-req=php+ and the platform check is skipped, until a release allows 8.6 (.github/workflows/ci.yml) (#339)
+
+===================================
+2.7.5 Beta 1                  2026-11
+===================================
+Enhancements:
+- Default and Transition admin themes now offer a persistent light/dark toggle; Default includes dark styling for module panels, permission grids and SCEditor. The standalone dark theme is removed, and saved dark preferences load Transition, where the header toggle enables dark mode (modules/system/themes, modules/system/class/cpanel.php) (#283)
+- the System section in the Modern admin theme sidebar is hidden when the user has no system menu items (modules/system/themes/modern/xotpl/xo_sidebar.tpl) (#288)
+
+Bug fixes:
+- the media uploader accepts valid .webp images again: its image-type map listed WebP under the number PHP uses for ICO, so every WebP upload was deleted as suspicious; the map now uses IMAGETYPE_WEBP and an image type it does not know is refused without a PHP warning (class/uploader.php) (#301, #303)
+- Markdown rendering bounds its work on untrusted text: tabs are expanded in one pass before Parsedown sees them (its own expansion rebuilt the line once per tab), blockquote markers deeper than 16 per line render as text, and the bootstrap preprocessing of Markdown form fields handles each field path once and stops after 4 MiB of text (class/xoopsmarkdown.php) (#300)
+- image.php applies at most 8 filters to an edited image, and caches an edited image under the parameters it recognises, in a fixed order, so unknown or reordered query parameters no longer each write a new cache entry (image.php) (#300)
+- the media uploader reports only the current file's errors: a request naming several absent upload fields no longer repeats the earlier errors for every later one, and the image manager and the images admin accept only names of fields that were actually uploaded (class/uploader.php, class/xoopseditor/tinymce5, class/xoopseditor/tinymce7, modules/system/admin/images/main.php) (#300)
+- Protector's reliable IPs: a literal address matches only that address and address/bits matches its subnet, so an IPv6 address whose text happens to contain 127.0.0.1 is no longer exempt from the login and ban checks; other entries still work as regular expressions, and the shipped default escapes its dots (xoops_lib/modules/protector) (#300)
+- the System breadcrumb accepts a section name only, so a crafted fct value cannot select a help file outside the help folder (modules/system/class/breadcrumb.php) (#300)
+- the Smarty 4 preflight repair ("runfix") no longer quotes across two adjacent tags: <{xoAppUrl /}><{$item.file}> became <{xoAppUrl '/}><{$item.file'}>, which still compiled but rendered a wrong URL. The argument now ends at its own closing }>, a $variable argument is no longer quoted into a literal, and the repair restores templates damaged by earlier runs (arguments quoted across following tags, and variables quoted into literals such as <{xoAppUrl '$x'}>); the scanner reports them as "brokenquotes" and escapes the matched text in its report (upgrade/class/Xoops/Upgrade/Smarty4TemplateRepair.php, Smarty4TemplateChecks.php, Smarty4ScannerOutput.php) in #294 (#295)
+- editor forms stay within the content column across themes; SCEditor toolbars wrap, source text uses normal weight, restored drafts open visually and auto-grow works with CSS height settings; SCEditor and TinyMCE image previews fit without changing stored dimensions, and Tailwind message icons retain safe image labels (class/xoopseditor, class/xoopsform) (#291)
+- listing available admin themes no longer loads Modern's translations before the selected theme, preventing duplicate _OXYGEN_SYSOPTIONS warnings when previewing Default or Transition; the selected Modern header explicitly loads its main language file before using dashboard labels (modules/system/themes/modern/modern.php) (#284)
+- hide leftover Dark admin theme files from the selector after an in-place upgrade; use the core RTL flag in Default and keep Transition confirmation footers and orange hover states readable in dark mode (#283)
+- the theme selector block works again after a theme was chosen with ?xoops_theme_select= in a URL: the theme factory kept its own session copy of that choice, which overrode every later selection, and now uses the same $_SESSION['xoopsUserTheme'] as the selector and login (class/theme.php) (#278)
+- a theme picked in the selector block is no longer replaced on the next page when the current URL still contains ?xoops_theme_select=: the selector redirect drops that parameter (class/xoopskernel.php) (#278)
+- the admin redirect page renders the default theme its template variables are built for, instead of the visitor's session theme (include/functions.php) (#278)
+- the upgrader no longer re-applies the 2.3.3-to-2.4.0 patch after 2.7.3: that patch checked for the com_status index on xoopscomments by name, so once 2.7.3 replaced it with idx_status_created (com_status, com_created) it was queued again and re-added the redundant com_status index; an index that leads with the column now counts as present (upgrade/upd-2.3.3-to-2.4.0/index.php) (#280)
+- Protector writes its sanitised values back again: get_ref_from_base64index() returned a copy, so replace_doubtful() changed nothing and null-byte, SQL-comment and UNION rewrites never reached $_GET, $_POST, $_COOKIE or $_REQUEST; the $HTTP_*_VARS arrays removed in PHP 5.4 are no longer referenced; when the comment-in and UNION checks both rewrite one value, both rewrites are kept, and a value removed earlier in the request (stopforumspam() empties $_POST) is skipped instead of ending the request (xoops_lib/modules/protector/class/protector.php) (#285)
+- a new password and its confirmation are compared strictly, so numeric-looking strings such as 1e3 and 1000 no longer count as the same password (edituser.php, modules/profile/changepass.php, class/userutility.php) (#285)
+- deleting a private message, a template set or a profile field runs its DELETE/ALTER through exec(): query() warns about mutating statements in strict mode and refuses them during a GET request (kernel/privmessage.php, kernel/tplset.php, modules/profile/class/field.php) (#285)
+- avatar file checks use xoops_resolveFileWithin(): the old prefix test accepted sibling directories such as uploads_x and, on Windows, never matched the realpath() separators, so a replaced custom avatar file was never deleted; edituser.php also saves an uploaded avatar before it deletes the previous one, so a failed save no longer leaves the account pointing at a removed file (edituser.php, modules/profile/edituser.php) (#285)
+- xoops_cp_header() and xoops_cp_footer() render once per request; system admin pages that called them again in an error branch output a nested, duplicated page (include/cp_functions.php) (#285)
+- the "go to last post" icon in xSwatch5's newbb forum view shows the translated title instead of {Go to last post} with literal braces (themes/xswatch5/modules/newbb/newbb_viewforum.tpl) (#285)
+- the 2.2.x upgrade's dirname allow-list ends with \z, so a trailing newline no longer passes it (upgrade/cnt-2.2.x-to-2.3.0/index.php) (#285)
+- opening the admin page of a module that is on disk but not installed redirects to the Modules page with "Selected module does not exist!" instead of failing with "Call to a member function getVar() on false" (include/cp_header.php) (#287)
+- the comment pages accept only the flat, thread and nest display modes; any other com_mode value falls back to nest before it reaches links and button handlers (include/comment_*.php) (#290)
+- the installer escapes its Next button URL and the saved-settings summary, and writes the site URL, administrator name and e-mail into the database through quote() (install/include/install_tpl.php, install/page_configsave.php, install/include/makedata.php) (#290)
+- mail transport errors, the module About page donation address, the site-information block's mailto link and profile website links are escaped for HTML; a website address that is not http(s) is shown as text, not as a link (class/xoopsmailer.php, Frameworks/moduleclasses/moduleadmin/moduleadmin.php, modules/system/blocks/system_blocks.php, userinfo.php) (#290)
+- image.php serves an image manager picture with the type its content decodes as instead of the type the uploading browser declared; a cached edited image is sent with the type it was encoded as (a GIF is cached as PNG), which the cache entry now records and older entries decode from their bytes; every image response (original, edited, cache hit, blank placeholder) carries X-Content-Type-Options: nosniff (image.php) (#290)
+- the mail-users page takes recipient IDs as integers (modules/system/admin/mailusers/main.php) (#290)
+- automatic linking of URLs and e-mail addresses works only on text between tags: a URL inside an attribute (of a BBCode-generated tag, a custom element, or a tag left unclosed) is no longer turned into a link that breaks out of the attribute, the text of an existing link is not linked a second time, and a URL directly after a tag no longer repeats its first character (class/module.textsanitizer.php) (#292)
+- the DHTML textarea preview decodes the submitted text only once, as PHP already does, and never decodes the rendered text, so literal %3C...%3E text can no longer turn into HTML; the %uXXXX handling it served belonged to the old escape() encoding the editor no longer uses (include/formdhtmltextarea_preview.php) (#292)
+- redirect_header() checks the target URL before calling its preloads: with redirect_message_ajax on, the System preload sent the Location header itself, so an external target skipped the local-URL check (include/functions.php) (#293)
+- the user picker lets only administrators match or sort on e-mail addresses whose owners hide them (include/findusers.php) (#293)
+- Protector counts every password login against the submitted user name; an autologin_uname cookie, including the value "deleted", no longer replaces it or skips the brute-force count, and a login with the password "0" is counted too (xoops_lib/modules/protector/class/protector.php, xoops_lib/modules/protector/include/postcheck_functions.php) (#293)
+- the CAPTCHA allows exactly the configured number of attempts instead of one more (class/captcha/xoopscaptcha.php) (#293)
+- the System dashboard's section on/off switch accepts only an existing section, and only from someone allowed to administer that section (modules/system/admin.php) (#293)
+- registration and a member's own profile edit no longer write identity, credential, rank, post-count or date columns through profile fields: a posted rank or posts value, or a field an administrator named pass or level, is ignored; webmasters can still edit their own rank, as the installer intends (modules/profile/register.php, modules/profile/edituser.php, modules/profile/class/field.php) (#293)
+- LDAP and Active Directory sign-in binds with the password as submitted and refuses an empty one: stripslashes() turned the password "\" into an empty, anonymous bind; LDAP provisioning stores that same password (class/auth/auth_ldap.php, class/auth/auth_ads.php, class/auth/auth_provisionning.php) (#296)
+- the LDAP bypass list matches names exactly, ignoring case only; sign-in looks a user name up as a string, so a digit-only name no longer matches '001' for '1'; LDAP provisioning maps a directory name only to the local account with the same name apart from case (class/auth/authfactory.php, class/auth/auth_provisionning.php, kernel/member.php) (#296)
+- the extras/login.php popup signs in through the configured authentication provider, and the upgrade wizard's legacy md5 fallback runs only for local accounts (extras/login.php, upgrade/login.php) (#296)
+- sessions: an expired session row is refused on every lookup, not only after garbage collection; a session read from an existing row is only updated, so a parallel logout is not undone by a stale write; a remember-me login starts a fresh session ID (kernel/session.php, include/common.php) (#296)
+- BBCode arguments that become HTML attributes cannot contain [ or ], so a later tag can no longer rewrite inside an earlier one's attribute ([font] in [url=], [mp3] in [img]); image URLs are http(s):// or a path, so the images-off link cannot carry javascript:; [font] names exclude & and backslash; clickable images keep the URL out of script (class/module.textsanitizer.php, class/textsanitizer/image/image.php) (#296)
+- the logger popup writes each line as a JSON-encoded string, and the textfilter extension uses the bundled HTMLPurifier when Frameworks/purifier is not installed, then still applies the site's configured filters (class/logger/render.php, class/textsanitizer/textfilter/textfilter.php) (#296)
+- an unregistered db: template name is read only as a .tpl/.html file inside the XOOPS directories, also after links are resolved; Smarty's URL debugging follows the debug audience setting (system administrators at level 2); the page cache keys a URL by its full SHA-256 digest; private messages are never page-cached (class/smarty3_plugins/resource.db.php, class/template.php, class/theme.php, modules/pm/readpmsg.php) (#296)
+- menu prefixes and suffixes go through an HTMLPurifier allowlist on the site and in the menu administration; the menu URL check removes tabs and line breaks before reading the scheme (class/theme.php, modules/system/admin/menus/main.php) (#296)
+- the admin redirect message is shown as text and passed to jGrowl as a JSON string; the permission saver escapes posted names; profile option captions and date field values are escaped; the TinyMCE emoticon plugins build the inserted image with encoded attributes (modules/system/preloads/core.php, modules/system/admin/groupperm.php, modules/profile/include/forms.php, class/xoopsform/renderer, class/xoopseditor/tinymce5, class/xoopseditor/tinymce7) (#296)
+- uploads strip every inner executable extension, also from random file names and from the final saved name; Snoopy drops credentials, cookies and the previous response's cookies when a redirect leaves the origin, and re-posts a form only to the same origin (class/uploader.php, class/snoopy.php) (#296)
+- template override directories are created 0755; Protector replaces its administrator IP allowlist atomically, keeping the file's mode, so a request never reads it empty; the installer cookie is Secure over HTTPS (a session begun over HTTP is rotated), and the custom-session cookie follows the session cookie's Secure setting; the optional Protector purify filters purify every value that contains "<", except password fields; a custom session lifetime also applies to the SSL session bridge (include/common.php) (modules/system/admin/tplsets/main.php, xoops_lib/modules/protector/admin/center.php, install/include/common.inc.php, modules/system/admin/preferences/main.php, xoops_lib/modules/protector/filters_disabled) (#296)
+- tighten administrator permissions: Profile's user admin refuses to save a webmaster account for a non-webmaster, as its edit form already did; the System user admin lets only a webmaster open or save a webmaster account, and changes group memberships only for administrators of the Groups section and otherwise keeps memberships (new accounts join Registered Users); the template and user AJAX endpoints check their section permission like admin.php; system blocks and a module's only module block cannot be deleted by posting the final delete step directly (a custom block copying its function no longer counts as a second copy, and the delete of a module block checks for its remaining copy in the same statement, so two requests cannot remove the last two copies between them), a stored block keeps its type on save and a new block is only ever custom or a clone; the System module cannot be deactivated from the module list (modules/profile/admin/user.php, modules/system/admin/users, modules/system/admin/tplsets/jquery.php, modules/system/admin/blocksadmin/main.php, modules/system/class/block.php, modules/system/admin/modulesadmin/main.php) (#290)
+- Profile's account self-deletion checks the security token, like the core user.php (modules/profile/user.php) (#290)
+- Protector's prefix manager never drops tables of the working prefix, even when a shorter prefix such as xoops is selected while the site runs on xoops_test, and compares prefixes case-sensitively only when the server reports lower_case_table_names 0; a setting of 1, 2 or one that cannot be read folds case, for the working-prefix check as for the table names; a prefix that extends the working one (xoops_backup while the site runs on xoops) is refused as a copy destination and offers no delete button, since its tables cannot be told apart from working tables by name and a delete would have reported success while dropping nothing (xoops_lib/modules/protector/admin/prefix_manager.php) (#290)
+- the file cache refuses keys containing a path separator, NUL or "..", and XoopsCache::key() also replaces backslashes; clearing the file cache removes its entries again (the file extension was appended twice, so no entry was ever deleted) and leaves the folder's index files alone (class/cache/file.php, class/cache/xoopscache.php) (#290)
+- ORDER BY and GROUP BY fragments must be a comma-separated list of column references; only ORDER BY references take an optional ASC/DESC (MySQL 8.0.13 removed directions from GROUP BY), and the statistics model uses only that validated list (class/criteria.php, class/model/stats.php) (#290)
+- registration checks for an existing user name or e-mail with the exact value it stores (no extra addslashes()); XML-RPC refuses inactive accounts; a CAPTCHA mode that cannot run on the server (image mode without GD) falls back to the text challenge instead of passing every submission, and a text challenge whose answer is 0 is stored and accepted; the media uploader classifies each file afresh (class/userutility.php, class/xml/rpc/xmlrpcapi.php, class/captcha/xoopscaptcha.php, class/uploader.php) (#290)
+- the installer tokenises mainfile.dist.php and secure.dist.php and rewrites only the executable define() calls, emitting each value with var_export(), so a backslash, quote or PHP close tag in a value, such as a database password or the site URL, stays inside its string literal, a value is never rewritten again by a later setting, and the define() quoted in the "Example:" comment of mainfile.dist.php is left alone; the 2.5.8-to-2.5.9 upgrade rewrites its defines the same way and keeps the template default for a key the current mainfile.php does not define instead of writing an empty string (install/include/functions.php, install/page_configsave.php, upgrade/upd-2.5.8-to-2.5.9/index.php) (#289)
+- changing a password ends the account's other sessions: every sign-in path (login, remember-me, popup login, upgrade and installer login) stores a fingerprint of the password hash in the session, and a session whose fingerprint is missing or no longer matches is signed out on its next request; the browser that made the change through the profile, edit-account or user-admin pages stays signed in. Sessions opened before this release are signed out once, as are an account's other sessions the first time a login upgrades its legacy password hash; the LDAP provisioning sync keeps the stored hash while the directory password is unchanged, so a directory sign-in no longer re-salts it on every login and ends the account's other sessions (include/common.php, include/loginsession.php, class/userutility.php, class/auth/auth_provisionning.php, extras/login.php, upgrade/login.php, install/include/functions.php) (#289)
+- the avatar, smilie and rank managers accept an existing image only when its name is a plain file name (letters, digits, space, _ . ( ) + -) present in the upload folder, and the avatar and smilie selector popups and the admin avatar list escape the stored values they print (modules/system/admin, modules/system/templates, themes/xswatch5/modules/system) (#289)
+- the Bootstrap 3/4/5 and Legacy form renderers write field names into the DHTML textarea, preview and calendar button handlers as JavaScript strings, as Tailwind already did (shared helper in XoopsFormRendererValueEscapeTrait); a button tray type other than button, submit or reset becomes submit (class/xoopsform) (#297)
+- Profile option labels are shown as text wherever a form lists them, saved options must be plain values, a new field cannot be named after an account column (uid, uname, email, pass, level, actkey), the administrator's user form and the member search never write, select, filter or sort by those columns through a field, in any letter case, a field an older install defined on pass or actkey shows nothing, and one on email shows it only to the extent the member allows (modules/profile) (#297)
+- registration saves only the custom fields of the steps this session has shown, and a posted step cannot skip ahead of them (modules/profile/register.php) (#297)
+- the iframe, mms, rtsp and wmp BBCode tags no longer accept nested BBCode inside the attributes they generate, and nested [quote] tags are converted up to 16 levels deep, deeper ones staying as text (class/textsanitizer, class/module.textsanitizer.php) (#297)
+- sign-in refuses a request another site's page sent (Sec-Fetch-Site, then Origin, then Referer), for user.php, the popup login and two-factor confirmation alike; the LDAP bypass list is matched against the user name as submitted (include/loginsession.php, class/xoopssecurity.php) (#297)
+- a sign-in that upgrades the stored password hash replaces it only if it is still the one it verified, so a password reset that completes at the same moment is never undone, and the last-login save that follows never writes the hash again (kernel/member.php, kernel/user.php) (#297)
+- the installer issues a new session id on every form step it posts, and stops when it cannot (install/include/common.inc.php) (#297)
+- enabling custom sessions in Preferences sets the session cookie with the configured SameSite value (modules/system/admin/preferences/main.php) (#297)
+- a cached block is kept per member, so blocks such as the User Menu never show one member's data to another (class/theme_blocks.php) (#297)
+- a private message is marked read only when it is opened as a page (modules/pm/readpmsg.php) (#297)
+- a visitor turned away by the banned-IP list never receives debug output (class/xoopssecurity.php) (#297)
+- Snoopy follows a frame on another origin without the page's credentials and restores the page's state afterwards, counts frame depth before recursing, accepts a redirect as same-site only on an exact origin (scheme, host and port), refuses a URI containing control characters, and reports a response past its size limit, as received or once decompressed, as an error (class/snoopy.php) (#297)
+- Protector asks StopForumSpam over HTTPS with an encoded query, exempts from the link count only links whose parsed host is this host, and reads the ban list under the lock its writer takes, or without it where the filesystem has none (xoops_lib/modules/protector/class/protector.php) (#297)
+- comment threads stay within their module and item: a reply's parent must be a comment of the same module and item and its thread root is taken from that parent, not from the form; editing a comment keeps its thread root; a selected thread is read only from the module and item being viewed, and deleting a thread acts only on that comment's module and item (include/comment_post.php, include/comment_view.php, include/comment_delete.php, kernel/comment.php) (#298)
+- the comment reply page quotes only an active comment of the module it is opened from, and only moderators may reply below a pending or hidden comment; the System comment manager opens any module's comment for moderators only (include/comment_reply.php, include/comment_post.php) (#298)
+- the threaded and nested comment views check every reply's status, so a pending or hidden reply below another inactive reply is no longer listed; a stored parent loop between comments no longer recurses without end in the views or in XoopsObjectTree::getAllChild() (class/commentrenderer.php, class/tree.php) (#298)
+- extra parameters a module adds to comment thread links are URL-encoded (include/comment_view.php) (#298)
+- the image manager checks write permission on an image's own category before showing, editing, moving, hiding or deleting it, on the category an image is moved to, and on a category before hiding it (modules/system/admin/images/main.php) (#298)
+- the image and avatar uploaders check the byte limit against the size PHP received, so a smaller declared total no longer passes; avatar uploads enforce the configured avatar byte and pixel limits on the server (modules/system/class/fineuploadhandler.php, fineimuploadhandler.php, fineavataruploadhandler.php) (#298)
+- a cloned module block takes its module, file, functions and template from the stored source block, not from the form; module block display and option functions run only when the module's own code defines them (modules/system/admin/blocksadmin/main.php, modules/system/class/block.php, kernel/block.php) (#298)
+
+Libraries and assets:
+- update the bundled XMF library to 1.3.4 RC1: Xmf\FilterInput filters arrays at every nesting level, reads WEBURL schemes as a browser does, and on allowed tags keeps URL attributes (href, src, srcset, action, ...) only when they are relative or use http, https or mailto, so data:, tel: and ftp: values are removed; Xmf\Security\Serializer rejects stored objects, custom-serialized classes and enums unless their class is allowed, and limits the size of JSON it builds; Xmf\Module\Helper\Session::set() throws RuntimeException for a value holding an object or enum, or one over the Serializer size limit, and InvalidArgumentException for a value that is itself a resource or closure, and get() returns false for such a value stored earlier, so modules must store scalars and arrays (an enum as its backing value, an object as an array of its data); Xmf\Highlighter never highlights inside tags, attributes, comments or raw text elements, handles long text, and uses at most 32 distinct terms; Xmf\Metagen removes tags again after decoding entities; Xmf\Database\Tables and TableLoad quote table, column and index names, and executeQueue() refuses unforced writes on GET requests again; Xmf\Module\Helper::getHandler() accepts only letters, digits and _ in handler names; Xmf\Mail\SendmailRunner checks every link in a symlinked sendmail path; Xmf\Yaml reads stop at 2 MB (xoops_lib/composer.dist.json, xoops_lib/vendor/xoops/xmf) (#306)
+- symfony/yaml 7.4.23, which bounds the time its parser spends on a crafted document (Symfony advisory GHSA-hwfg-qwvh-2wfx) (xoops_lib/composer.dist.lock, xoops_lib/vendor/symfony/yaml) (#307)
+
+===================================
+2.7.4                     2026-10
+===================================
+Bug fixes:
+- image.php no longer crashes on PHP 8.3+ when an angle is requested: imagerotate() is called with three arguments, the fourth was removed in PHP 8.3 (image.php)
+- LDAP and Active Directory logins on PHP 8.3+ no longer emit a deprecation: ldap_connect() receives one ldap:// URI built from the configured server and port, a bare IPv6 address is bracketed, a server already written with an ldap:// or ldaps:// scheme is used as is, and STARTTLS is not attempted on an ldaps:// connection (class/auth/auth_ldap.php, class/auth/auth_ads.php)
+- a cache engine without read() or write() throws LogicException instead of trigger_error(E_USER_ERROR), which PHP 8.4 deprecates (class/cache/xoopscache.php)
+- xoops_aw_encode() and xoops_aw_decode() take their element by reference, so the array_walk() calls that encode and decode XOBJ_DTYPE_UNICODE_ARRAY values act on the array; write.php and XoopsObject::setVar() serialize the walked array instead of array_walk()'s boolean, and XoopsObject::getVar() returns the decoded array instead of true (include/functions.encoding.php, class/model/write.php, kernel/object.php)
+- a XOBJ_DTYPE_UNICODE_ARRAY value reloads as the array that was stored: assignVar() keeps the serialized string as is instead of url-decoding it, which broke the string lengths of elements such as café or a+b and made getVar() return [], and XoopsModelWrite::cleanVars() no longer addslashes() the elements before url-encoding them, which stored the backslashes (kernel/object.php, class/model/write.php, tests/unit/htdocs/kernel/XoopsObjectUnicodeArrayTest.php)
+- xoops_getUrlDomain() checks the host key only when parse_url() returned an array (include/functions.php)
+- the |replace and |escape modifiers no longer emit PHP 8.6 deprecations: Smarty's smarty_mb_str_replace() uses str_replace() instead of mb_regex_encoding()/mb_split(), which are deprecated since PHP 8.6 and scheduled for removal in PHP 9.0; non-UTF-8 charsets are still round-tripped through UTF-8 (xoops_lib/vendor/smarty/smarty/libs/plugins/shared.mb_str_replace.php)
+- templates can use |sprintf without a Smarty 4 deprecation notice: XoopsTpl registers sprintf as a modifier, as it already does for strstr, trim and file_exists (class/template.php) (#264)
+
+Libraries and assets:
+- update the bundled XMF library to 1.3.3: the proxy_env header is only honoured when the direct peer is listed in the new $xoopsConfig['proxy_trusted'] (addresses or CIDR ranges, documented in xoops_data/configs/xoopsconfig.dist.php) — sites that set proxy_env must add proxy_trusted, until then the peer address is used; Forwarded headers are parsed per RFC 7239; Xmf\Mail\SendmailRunner has a delivery timeout; Xmf\Database\Tables keeps CURRENT_TIMESTAMP defaults and refuses tables with functional index parts; Xmf\Security\Serializer accepts every legacy payload; Xmf\Jwt\TokenReader accepts Bearer tokens on custom headers again (xoops_lib/composer.dist.json, xoops_lib/vendor/xoops/xmf)
+- HTML Purifier 4.19.1, firebase/php-jwt 7.2.1, Monolog 3.12.1, Punic 3.8.2, Smarty 4.5.8, symfony/polyfill-mbstring 1.43.0, symfony/var-dumper 7.4.21, symfony/yaml 7.4.21, TCPDF 6.11.4, webmozart/assert 2.5.0 (xoops_lib/composer.dist.lock, xoops_lib/vendor) (#265)
+
+Tooling and CI:
+- Qodana (jetbrains/qodana-php 2026.2, qodana.recommended profile) scans pull requests and master again, as it does on XoopsCore26; the scan installs xoops_lib/composer.dist.lock inside the linter container and skips the vendor trees, the installer, xoops_data, extras and tests; it runs only when the QODANA_TOKEN repository secret is set (qodana.yaml, .github/workflows/qodana.yml) (mamba)
+
+===================================
+2.7.4 RC 2                    2026-10
+===================================
+Security:
+- update the bundled XMF library to 1.3.2: Xmf\FilterInput, which filters request input, always finishes (a value containing "<>" followed by more text exhausted the memory limit), anchors its tag and attribute name checks with \z, matches on* handlers case-insensitively, checks URL schemes with entities decoded, and leaves no tag opener in stripped text (XMF advisories GHSA-8j4x-8r8r-5jgw and GHSA-pf53-59r5-mhjv; XOOPS core advisory GHSA-ffg3-vm5v-p6wf) (xoops_lib/composer.dist.json, xoops_lib/vendor/xoops/xmf)
+- Protector's admin pages check their forms with the core CSRF token ($GLOBALS['xoopsSecurity']) instead of the module's own GTicket; XoopsGTicket is deprecated and is now an adapter over XoopsSecurity that keeps its public methods and the XOOPS_G_TICKET field for modules that include it from the trust path (tickets are XoopsSecurity tokens in their own set; the salt and area arguments are ignored, and a ticket issued before the upgrade is rejected once) (xoops_lib/modules/protector/admin/center.php, admin/prefix_manager.php, class/gtickets.php) (#256)
+- the CSRF token (XoopsSecurity::createToken()) is a random value compared directly with hash_equals(), no longer an MD5 derivation of a session secret and the User-Agent header: that binding added nothing against a forged request, which comes from the victim's own browser, and rejected every open form when the header changed between render and submit (browser update, privacy extension, "desktop site" toggle); a request without a User-Agent header no longer raises a warning; the token keeps its 32-character length, and tokens issued before the upgrade stay valid until they expire, still under their User-Agent binding (class/xoopssecurity.php) (#254)
+- xoops_lib/.htaccess denies web access in Apache 2.4 syntax (Require all denied) as well as the Apache 2.2 form it had, each inside its own IfModule as the xoops_data guards already do; Apache 2.4 without mod_access_compat rejects the 2.2 directives as unknown and answers every request under xoops_lib with a 500 configuration error instead of a clean 403 (nginx and IIS ignore .htaccess altogether; keep xoops_lib outside the document root there) (#253)
+- remove PHPMailer's get_oauth_token.php, an interactive OAuth helper that nothing in XOOPS uses, from xoops_lib/vendor: it was reachable on nginx and IIS, which ignore the deny rule in xoops_lib/.htaccess, when xoops_lib sits inside the document root (Apache 2.4 without mod_access_compat answers with a 500 configuration error instead, see the .htaccess entry); a Composer post-install/post-update script removes it again after a vendor refresh (xoops_lib/composer.dist.json) (#252)
+- reCAPTCHA v2 verification sends the secret key, the user's response and the client IP in the body of a POST, as Google documents it, instead of the query string of a GET: the secret no longer reaches proxy or server logs or the warning of a failed request, and a response containing & can no longer add parameters (#251)
+- keep login and theme-switch return addresses on the site: user.php, modules/profile/user.php and the theme selector now share one same-site check, which also refuses targets written with backslashes, encoded slashes, HTML entities or embedded tabs and line breaks, and redirect_header() also refuses these forms for root-relative targets; a refused target returns to the home page (include/file_safety.php new xoops_validateLocalRedirect(), include/functions.php, class/xoopskernel.php, user.php, modules/profile/user.php) (#232)
+- escape every field name, value, radio caption and the submit label on confirmation pages built by xoops_confirm(); the template and the fallback output now come from the same helpers, xoops_confirm_fields() and xoops_confirm_submit_label() (include/html_safety.php, include/functions.php) (#233)
+- escape the error lists that XoopsObject::getHtmlErrors() and XoopsAuth::getHtmlErrors() return; the debug-mode login errors can contain the submitted user name (kernel/object.php, class/auth/auth.php) (#233)
+- quote the SQL built by the deprecated XoopsTopic and XoopsTree helpers: topicExists() quotes the topic title, XoopsTree keeps an ORDER BY only when it is a list of column names (otherwise the results come back unordered with a warning) and refuses a title that is not a plain column name; the module-update block rebuild quotes every string, including the block template name, and no longer prints its SQL when a block insert fails (class/xoopstopic.php, class/xoopstree.php, modules/system/admin/modulesadmin/modulesadmin.php) (#234)
+- send users back after login only to a page on this site: the post-login redirect now uses the shared same-site check of the other login redirects, so a target written with backslashes or encoded slashes, one with ".." segments, or one that is still outside a subdirectory install's base path after a root-relative path sent without it has been placed under it, returns to the home page; a registration page is recognised even when its name is percent-encoded (include/file_safety.php new xoops_postLoginRedirectUrl(), include/loginsession.php) (#237)
+- Protector rejects an uploaded image it cannot inspect, and logs why, instead of moving the upload into uploads/ under a predictable name to look at it there; the file could be left behind publicly when the clean-up failed (xoops_lib/modules/protector/class/protector.php) (#241)
+- the image manager removes an image file only when its stored name resolves to a file inside the upload directory (include/file_safety.php new xoops_resolveFileWithin(), modules/system/admin/images/main.php) (#242)
+- the smilies, user-rank and avatar admin pages remove an image only when its stored name resolves to a file inside the upload directory, through the same helper as the image manager: the name is read unescaped, so one with & or a quote no longer leaves its file behind, and the file is no longer made world-writable before an unchecked delete whose warning showed the full path (#247)
+- a database dump is written only under a configured XOOPS_VAR_PATH (the system temp directory is no longer a fallback) and only when its directory is private to the PHP user (verified on POSIX; on Windows PHP can read neither the owner nor the ACL, so the dump is as private as the data directory's ACL) and a deny-all .htaccess guard is in place (an existing .htaccess without a deny-all rule now stops the dump); a dump whose permissions cannot be restricted to the owner is kept and reported, so the administrator can check or remove it (modules/system/class/maintenance.php) (#243)
+- the group segment of a theme or block cache id is an HMAC of the group ids under a site key stored in xoops_data/data (created on first use, like the remember-me key) instead of an MD5 of the database credentials; the cached content of one group set stays unguessable without putting the database password through a hash in every cache file name (include/file_safety.php new xoops_groupCacheKey(), class/theme.php, Frameworks/art/functions.cache.php) (#257)
+- the installer renames its directory and names its cleanup script with random_bytes() suffixes instead of mt_rand()/uniqid() through MD5 (install/page_end.php), and cleanup.php renames the installer only for the suffix issued to the installing session (install/cleanup.php); the cache-id key is checked for the sha512 hex shape before use so a half-written key file is never used as the HMAC secret (include/file_safety.php); admin home-page feed links are dropped unless they are http(s) URLs (admin.php) (#257)
+- the admin home page escapes the error of a failed news-feed fetch before printing it; a feed server's response body is part of that message (admin.php) (#257)
+- the System admin file tree inserts its loading message as text instead of HTML (modules/system/js/jqueryFileTree.js) (#229)
+- the editor sample form sets its cookie through xoops_setcookie() like the rest of the core (class/xoopseditor/sampleform.inc.php) (#230)
+- the SCEditor emoticon import casts the display flag to an integer in its INSERT (class/xoopseditor/sceditor/class/SCEditorEmoticons.php) (#231)
+
+Bug fixes:
+- saving a new default template set no longer runs a dead branch that wrote the template set's image files into the cache directory (modules/system/admin/preferences/main.php) (#257)
+- the user-rank delete and the avatar delete confirmation stop with an error on a rank or avatar that no longer exists, instead of a fatal error, and a failed token check on the avatar delete shows its error messages again (#248)
+- uploading an image to a category stored in the database no longer stops with a fatal error when the upload cannot be read; the failure is reported and the image is not saved (modules/system/admin/images/main.php) (#242)
+- Protector replaces its ban list, bandwidth file and .htaccess ban atomically where the directory allows a temporary file, so a request never reads an emptied or half-written file and a failed write keeps the old content; where the directory refuses new files but the file itself is writable, it writes the file in place under a lock so the ban still applies (not atomic: a failed write there can leave the file partial). It no longer stops with a fatal error when .htaccess is not writable (xoops_lib/modules/protector/class/protector.php) (#244)
+- failures that were silenced with @ are now handled or reported: avatar, cache and debug-config clean-up, the debug log's permissions, session start-up, and file clean-up in the upgrade scripts (include/common.php, include/debugconfig.php, class/logger/filelogger.php, edituser.php, modules/profile/edituser.php, Frameworks/art/functions.cache.php, upgrade/) (#245)
+- the optional confirmation step for deleting notifications works: it no longer stops with a TypeError on the selection or posts back to itself, it carries only numeric notification ids to the delete step, and the delete step skips ids that no longer exist (notifications.php) (#233)
+- the TinyMCE 5 and 7 image managers no longer double-encode their target field on delete confirmations, and URL-encode it in their links (class/xoopseditor/tinymce5|7/js/tinymce/plugins/xoopsimagemanager/xoopsimagemanager.php) (#233)
+
+Core:
+- fix typos in the documentation, code comments and the _ER_UP_INDEXNOTSET language string (#227, #228)
+- development: the pre-commit hook requires the standard file header and both copyright tags in new PHP and test files and recognises more read patterns; existing tests gained the standard header; .snyk is kept out of release archives, and Snyk and Scrutinizer skip bundled libraries (#235, #236, #238, #239, #240, #246, #250, #258)
+
+Database:
+- XoopsMySQLDatabase::isResultSet() tells PHPStan and Psalm that a passing result is a mysqli_result, so a one-part isResultSet() guard narrows the result for the fetch methods; the deprecated XoopsTree also checks for a mysqli_result and treats anything else as a failed query (#249)
+
+===================================
+2.7.4 RC 1                    2026-09
+===================================
+Security:
+- tighten editor output: MyTextSanitizer restores only quoted attribute values inside BBCode tags and swaps rendered Markdown back only into text content; SCEditor's visual view scheme-checks [url] links and builds [siteurl] links from the site root (class/module.textsanitizer.php, class/xoopsmarkdown.php, class/xoopseditor/sceditor/js/xoops-bbcode.js) (#218)
+
+Bug fixes:
+- stop the upgrade wizard re-queueing the 2.5.10-to-2.5.11 patch on every run: cache cleaning is no longer a patch task in the 2.5.11 and 2.7.0 patches (it ran on a session flag that is absent at the start of every session) and now runs once when a webmaster opens the wizard; the default_notification options are replaced with the language-constant names a fresh install stores, the check requires exactly those three rows, and the System-module manifest quotes the option-name constants so the module update at the end of the wizard no longer writes translated labels back over them (upgrade/index.php, upgrade/upd_2.5.10-to-2.5.11, upgrade/upd_2.5.11-to-2.7.0, htdocs/modules/system/xoops_version.php) (#217)
+- restore visible jGrowl redirect notifications in the Modern admin theme with fixed viewport positioning, responsive width, theme-aware light/dark colors, physical corner positions in RTL, core stylesheet compatibility, correctly sized close-all controls, and working close and timed dismissal; propagate the configured text direction to the page and add browser/rendered-template regression checks (#211)
+- show the Administration Menu link in the user block only to administrators: the templates tested isset($xoops_isadmin), which is true for every logged-in user because the theme always assigns it (false for non-admins); they now test its value (modules/system/templates/blocks/system_block_user.tpl and the xbootstrap5 and xswatch5 overrides) (#216)
+- remove a second definition of _MD_AM_LDAP_USETLS_DESC and _MD_AM_LDAP_FILTER_PERSON_DESC that raised a "Constant already defined" warning on the Preferences pages (modules/system/language/english/admin/preferences.php) (#222)
+- rename _PROFILE_AM_DELETEFAILED to _PROFILE_AM_DELETE_FAILED; the profile users admin still reads the Beta 2 name when a translated pack defines only that one, so those translations keep showing (see docs/lang_diff.txt) (#222)
+- load the tar and zip downloaders and the XML-RPC parser on PHP 8: their overrides of addFileData(), addBinaryFileData() and handleCharacterData() took $data by value where the parent takes it by reference, a fatal error when the class is declared, so a module using either downloader, and /xmlrpc.php on a site that enables XML-RPC, stopped with a fatal error (class/tardownloader.php, class/zipdownloader.php, class/xml/rpc/xmlrpcparser.php) (#224)
+- SystemMenuHandler::addMenuTopArray() and addMenuTabsArray() called methods that do not exist; they now call addMenuTop() and addMenuTabs() (modules/system/class/menu.php) (#224)
+- a cache engine that does not implement read() or write() reports that instead of failing on the undefined function __() (class/cache/xoopscache.php) (#224)
+- the legacy XoopsComments post button keeps a valid display mode instead of always using flat, and XoopsTopic applies inherited submit and read permissions from the topic's own group lists instead of undefined variables (class/xoopscomments.php, class/xoopstopic.php) (#224)
+- XoopsTpl::fetchFromData() renders through Smarty's eval: resource; it required a Smarty 2 plugin file that Smarty 4 does not ship, a fatal error on the first call, and it now outputs instead of returning when $display is true, as documented (class/template.php) (#224)
+- the XML-RPC MetaWeblog and MovableType APIs no longer assign _getXoopsApi()'s return value by reference, which raised a notice on every call (class/xml/rpc/metaweblogapi.php, class/xml/rpc/movabletypeapi.php) (#224)
+- Protector's main page no longer warns about an undefined $page when opened without ?page= (xoops_lib/modules/protector/main.php) (#224)
+- the comment poster's website check rejects a non-http(s) URL as intended; preg_match() returns 0, not false, on no match (Request::getUrl() already refused those schemes) (include/comment_post.php) (#224)
+
+Core:
+- add central Markdown support: EasyMDE stores Markdown between [xoops:markdown] markers in existing text columns, MyTextSanitizer renders it with Parsedown in safe mode, and the editor factory keeps Markdown content in EasyMDE; the EasyMDE preview uses the same renderer (class/xoopsmarkdown.php, class/xoopseditor/easymde) (#218)
+- SCEditor edits visually with its full toolbar and keeps XOOPS BBCode intact across visual and source modes; its emoticons are registered as XOOPS smileys; System > Preferences > Editors sets toolbar buttons, plugins, emoticons, resizing, auto-expand, spellcheck and size; new installs use SCEditor as the default editor (class/xoopseditor/sceditor, new _MD_AM_EDITORS, _MD_AM_SCEDITOR_* and _OXYGEN_EDITORS constants, see docs/lang_diff.txt) (#218)
+- MyTextSanitizer renders the tags SCEditor's toolbar writes: [sub], [sup], [s], [justify], [hr], [ol] and [table]/[tr]/[th]/[td] (#218)
+- turn the mp3 sanitizer extension on by default so SCEditor's mp3 button is offered; an upgraded site keeps its own xoops_data/configs/textsanitizer/config.php, where 'mp3' => 1 has to be set by hand to get the button (class/textsanitizer/config.dist.php) (#218)
+- show the XOOPS version in the System Info panel of the Modern admin theme dashboard (#213)
+- move the 2.7.3 to 2.7.4 upgrade patch's messages into upgrade/language/english/upd_2.7.3-to-2.7.4.php, which the patch already asked the wizard to load, so the wizard can show them translated (new _XOOPS_UPGRADE_274_* constants, see docs/lang_diff.txt) (#223)
+- normalize quoting in the English language files; no text changes (#222)
+- bump the System module to 2.1.13-Stable for the manifest changes since Beta 2 (SCEditor as the default block, comment and general editor for new installs, and the default_notification option names from #217), so Modules Administration offers the update on a site that took an earlier 2.7.4 build; the upgrade wizard runs that update at its end either way (htdocs/modules/system/xoops_version.php)
+
+Database:
+- the 2.7.3 to 2.7.4 upgrade registers the SCEditor emoticons as smileys (images copied to uploads/smilies, existing codes left alone) and adds the Editors preference category (8) with its SCEditor preferences; a fresh install gets both (upgrade/upd_2.7.3-to-2.7.4, install/include/makedata.php) (#218)
+
+===================================
+2.7.4 Beta 2                  2026-09
+===================================
+Security:
+- refuse failed session-ID rotation in core pending login, session establishment and wizard login; escape challenge text, normalize group IDs before strict comparisons, show HTTP warnings on management/recovery display, and report thrown notification failures without affecting committed actions (#207)
+- retain the enrolled factor if account deletion fails; rotate SSL-popup sessions before authentication and warn before an HTTP core-login handoff; align sodium runtime checks with preflight and keep the extension optional in Composer; serialize concurrent 2FA preference migrations and make reset of an inactive factor a no-op (#207)
+- add e-mail codes as a second two-factor method: a six-digit code mailed to the account address, kept in the tokens table under the 2fa_email scope as a hash of a MAC taken under the site key, so a reader of the database cannot recover a live code by hashing all million of them, valid ten minutes, single use, one per minute per account; members choose the method at setup, the challenge page mails a code when it opens and offers a resend, and recovery codes, the lockout and the administrator reset are shared by both methods; the management and challenge pages render inside the site theme (the administrator reset inside the control panel) with forms built through the theme's form renderer, the setup instructions are three numbered steps, and the users admin shows each member's method with the reset link as a form row; new _US_2FA_* and _US_2FAM_* constants (see docs/lang_diff.txt) (#208)
+- complete a second-factor challenge on a fresh request by loading the session helper; report storage failures as unavailable instead of counting a wrong code; bind failure counts to the pending factor generation; prevent remember-me restoration while a challenge is pending; validate pending redirect and remember fields, sanitise failure diagnostics, and avoid returning a successful core login to the SSL popup (#206)
+- delete an account's tokens, in every scope, before its memberships and user row when the account is deleted; XoopsMemberHandler::deleteUser() removed only memberships and the user row, so unused tokens outlived the account, and a token delete that does not run now stops the account delete so neither order of failure leaves a dead account with live tokens; a membership delete that does not run stops it as well, so a false return from deleteUser() always means the account is still there (kernel/member.php) (#204)
+
+Bug fixes:
+- delete the account before its profile row in the profile module's users admin: the page removed the profile row first, so an account delete that did not go through left an account without its profile; the account now goes first, a refused delete leaves the profile untouched and is reported with a message where the object carries no error (modules/profile/admin/user.php, new _PROFILE_AM_DELETEFAILED, see docs/lang_diff.txt) (#204)
+- load and check the account before a remember-me cookie seeds the session: the cookie path used to write the uid claim into the session and leave the existence, active-state and fingerprint checks to the restore block that runs next; the checks now run first inside the cookie block, only an account that passes all of them seeds the session, a refused token is not treated as a cookie login so the restore block cannot renew it, and the restore condition is back to the two account checks shared with the session-store path (include/common.php) (#201)
+
+Core:
+- add core authenticator setup and management: password reauthentication, local QR and manual key, encrypted expiring setup session, one-time grouped recovery codes, atomic password-and-factor protected disable/regeneration, and password-confirmed users-admin reset with notices; Profile preserves core 2FA POSTs and both edit-account pages link to management; installer and upgrade preflight report sodium availability (include/manage2fa.php, system_user2fa_manage.tpl)
+- add the storage layer for two-factor authentication, dark until a later change challenges a login: XoopsUser2faHandler (kernel/user2fa.php) keeps each account's factor row with an encrypted TOTP secret, a strictly increasing step counter, a failure throttle that locks for fifteen minutes after five wrong codes, and a factor generation that sessions and remember-me cookies will be checked against; throttling, enrolment, disable and recovery-code regeneration each run in one transaction with the row locked, and acceptance is one conditional UPDATE that grants on exactly one affected row, so a reset lands either before a code is accepted or after it; recovery codes are ten single-use tokens in the tokens table under the 2fa_recovery scope, canonicalised by this handler and never by the token handler; XoopsTotp (class/XoopsTotp.php) implements RFC 6238 with a one-step window that refuses reuse; XoopsTwoFactorCrypto (class/XoopsTwoFactorCrypto.php) keeps one site key in xoops_data/data, provisioned once under a lock and never replaced while encrypted secrets exist, and seals each secret with XChaCha20-Poly1305 bound to its row; XoopsMemberHandler::deleteUser() removes the factor row after the account is deleted and skips it, rather than failing, on a site whose database has not been patched yet (#205)
+- extend XoopsTokenHandler for caller-managed tokens: create() accepts an optional raw token, hashed exactly as given so any canonicalisation stays with the caller, and a null ttl that writes the largest expires_at the column holds for a token that never expires, while a ttl of 0 is still floored to sixty seconds; a revoke that does not run now stops the new token from being issued and revokeByScope() reports its outcome; deleteByUid() removes a user's tokens in every scope; a ttl past the column's range is written as that largest value instead of being refused by a strict server after the previous token was already revoked. lostpass.php's calls are unchanged (class/XoopsTokenHandler.php) (#204)
+
+- bump the System module to 2.1.12-Stable so the two-factor challenge and management templates re-register in the default template set: they became theme fragments in #208, and a site that took an earlier 2.7.4 build already holds the previous bodies under the same module version. A site running a CUSTOM template set must re-import that set, as for any core template change: the module update rewrites only default-set rows, while the resolver prefers the active set's own row (htdocs/modules/system/xoops_version.php)
+
+Database:
+- add the user_2fa table and the twofactor_mode preference (off by default, with an optional mode) to a fresh install and to a new 2.7.3 to 2.7.4 upgrade patch that creates the table first and inserts the preference last; include/common.php records whether that preference came from the database, before the file configs merge, so a file override cannot enable the feature on a site the patch has not reached; xoops_lib/composer.dist.json now declares ext-sodium (install/sql/mysql.structure.sql, install/include/makedata.php, upgrade/upd_2.7.3-to-2.7.4, new _MD_AM_TWOFACTORMODE constants, see docs/lang_diff.txt) (#205)
+- challenge a login whose account carries a second factor: include/checklogin.php parks the authenticated login in a pending session record (no xoopsUserId) and sends it to user.php?op=2fa, where include/checklogin2fa.php re-checks the account, the closed-site permission, the password digest and the factor row's generation, accepts a TOTP code or a recovery code through XoopsUser2faHandler, refuses during a lock, honours the operator escape hatch (xoops_data/data/2fa-reset-<uid>.txt containing the word reset, read and consumed once, never included), mails the account when a recovery code is used or the fifth wrong code locks the step, and completes the login with the generation it verified; the page is served by user.php, the profile module and the closed-site page from one include and one template, system_user2fa.tpl, with its strings in a language file of their own (language/<lang>/user2fa.php) so a language pack that predates them falls back to English; policy is the twofactor_mode preference (off pauses every challenge) (#206)
+- bind every authenticated request to the factor: include/common.php reads the account's factor row on each request, ends the session when an enrolled row's generation is not the one the session verified or when a required factor was never presented (so resuming challenges ends unverified sessions and enrolment ends pre-enrolment sessions; disable/reset revokes recovery codes, cookies and pending challenges while established sessions remain active), and stamps sessions of accounts without a factor so a later change cannot sign them out; the remember-me cookie carries the factor generation (fgen), is never issued to or restored for an enrolled account, and is refused when its generation is not the row's, with an absent claim read as the no-row generation so older cookies keep working; a failed lookup refuses a cookie restore but keeps an established session (#206)
+- refuse an account that must present its factor on the login paths that cannot show a challenge: the upgrade wizard (unless the escape-hatch file is present), XML-RPC and the SSL popup login in extras/login.php; new _US_2FA_* constants (see docs/lang_diff.txt) (#206)
+
+Documentation:
+- document key backup, recovery, reset sentinel cleanup and the final System-module update in docs/2fa-operations.md; replace or remove previously copied extras/login.php SSL popup scripts, because updating the core does not patch those copies and they remain a password-only bypass
+
+Refactoring:
+- split the password login in include/checklogin.php into two functions in a new include/loginsession.php: xoops_login_authenticate() checks the credentials, the account level and the closed-site groups and returns the account or false without writing anything; xoops_login_establish_session() writes last_login, regenerates the session, fires the login event, issues the remember-me cookie on request and redirects. checklogin.php, included by user.php, the profile module's user.php and site-closed.php, orchestrates the two; behaviour is unchanged and the seam lets a second authentication factor run between them (#201)
+
+Tests:
+- run an installed-site HTTP smoke with real bootstrap, native login, CSRF, MySQL sessions and rendered templates; cover setup, recovery challenge, Profile routing, closed-site login and administrator reset on disposable site data
+- add a MySQL integration job across PHP 8.2–8.5 using isolated disposable tables and real concurrent PHP connections; exercise token replay, throttle/reset races, key provisioning, controller/session flows, enrolment/management and the upgrade patch; unit tests cover controller trust boundaries and real Smarty rendering; see tests/integration/twofactor/README.md for coverage boundaries
+- pin the TOTP helper to the RFC 6238 vectors and to a one-step window that refuses a reused or earlier step; the site key file to strict decoding, single provisioning under a lock, and refusal to replace a lost key while secrets exist; the factor handler's statements to their exact text, its acceptance statement to one winner per step on an in-memory SQLite table, its recovery path to consuming the token only with the row locked and the generation unchanged, and its transactions to rollback on failure and refusal to nest; deleteUser() to keeping factor protection until the user delete succeeds; the upgrade patch to table-then-preference order and to reporting an unreadable information_schema instead of treating it as absent (#205)
+- execute the token handler's purge and verify statements against an in-memory SQLite table with the install columns: an unused no-expiry token survives the purge and verifies exactly once, a used one and an expired one are removed, and a token expiring this second is refused; deleteUser() is pinned to remove tokens before memberships and the user row and to stop when that removal fails (#204)
+- pin the login split (helpers file declares functions only, authenticate writes nothing, establish-session keeps the previous order, checklogin owns no session or cookie code) and evaluate the cookie path's acceptance expression, sliced from common.php, across every claim shape and account state (#201)
+
+===================================
+2.7.4 Beta 1                  2026-09
+===================================
+Security:
+- revoke remember-me tokens when the stored password hash changes: the token now carries an HMAC-SHA256 fingerprint of the hash, keyed with the token's own signing key, and the cookie-path restore rejects a token whose fingerprint does not match. Every password write, including a lost-password reset and the rehash on login, invalidates every earlier token without those paths knowing about the claim; sessions restored from the session store are unaffected; tokens issued before this release carry no fingerprint and are rejected once, so each remembered device logs in again one time (include/checklogin.php, include/common.php, class/userutility.php). One snapshot of the signing key serves the token's validation, fingerprint and renewal, the key is read only when remember-me is requested, a key that cannot be read fails closed with a contained E_USER_WARNING, and the key bytes are dropped once the renewal has run (#194)
+- end a restored session for a deactivated account, whether it came from the session store or the remember-me cookie, and resolve group membership from the database on every request so an account removed from a group loses that group's rights on its next request; the session copy of the group list is still written for code that reads it (#188)
+- validate a new account at the registration save step, not only at step 1: the step number is client-supplied, so a request claiming a later step could insert an account without the uniqueness, password, agreement and captcha checks. Step 1 records that its checks passed, the save branch requires that record, re-runs the identity validation on the values it is about to insert, and consumes the record on insert; the password fields pass through the session as typed rather than tag-stripped and trimmed (#187)
+- require a comment to belong to the requesting module on the edit form, the save path and the delete path: the module id came from the page that received the request while the handler loads any comment by id, so an administrator of one module could open, save or delete another module's comment; the edit form also accepts the system comment moderator right the save path already honoured (#189, #196)
+- check category permissions in the TinyMCE image-manager plugin (tinymce7 and tinymce5): upload requires write access to the selected category, delete requires write access to the image's own category, and listing requires read access, mirroring the core image manager; the core image-manager template passes insert codes as data attributes through one delegated listener instead of inline onclick handlers (#186)
+- gate every upgrade-wizard entry point on active webmaster-group membership through one shared check; index.php and preflight.php admitted an existing session on a module-level admin right that can be delegated per category (#189)
+- fail closed in the LDAP and Active Directory adapters when StartTLS was requested and failed: both went on to look up and bind with credentials over the plain connection (#189)
+
+Bug fixes:
+- report a stalled upgrade patch task instead of re-queuing it silently: a task whose apply returned true without satisfying its own check was selected again on every click with no message, and every patch after it was never reached; XoopsUpgrade::apply() now names the task that fails or throws and re-checks after the loop, exception text and undeletable-file lists are shown without absolute server paths, and apply_rmindexhtml() in the 2.5.11 patch reports the files it could not delete instead of claiming success (#184, closes #183)
+- define _AM_SYSTEM_USERS_NO_SUCH_USER, used by the users admin page since 2.5 but never defined; on PHP 8 an unknown user id produced a fatal page instead of a redirect with a message (#190)
+- clear the remember-me cookie only when a cookie name is configured, on logout from both user.php and the profile module's own user.php and on session restore; the name is empty when the feature is disabled and setcookie() rejects an empty name on PHP 8, so a logout or a deactivated account on such a site produced an error (#188, #195, #198, closes #191)
+- tolerate a finished registration flow's session copy in the later-step merge, which is set to null when a flow finishes and failed in array_merge() on a further request (#187)
+
+Editors:
+- update the bundled TinyMCE 7 from 7.9.2 to 7.9.3, the current 7.x release, which carries three content sanitisation fixes, one of them in the media plugin the XOOPS settings enable; community build from the npm package, minified files only, xoops* plugins and langs untouched. The bundled TinyMCE 5 stays at 5.10.9: the corresponding 5.11.1 fix is not publicly distributed, so TinyMCE 5 should be treated as unpatched (#193)
+
+Language:
+- move the ten front-end MENUS_* labels of the default system menu from language/english/admin/menus.php to a new language/english/menus/menus.php, the file the kernel resolver tries first; names and values are unchanged, so seeded rows and custom language overrides keep working (#185)
+- see docs/lang_diff.txt for the added constant and the moved file
+
+Tests:
+- guard tests execute the guarded blocks rather than only matching source text: the comment edit-form guard, the registration save branch, the upgrade wizard's webmaster check, the remember-me restore condition and the comment module-ownership check are each sliced from the page and run in an isolated namespace with stubbed handlers, alongside the source-shape assertions (#187, #189, #194, #196)
+
+===================================
+2.7.3 Final                   2026-08
+===================================
+Compatibility:
+- replace the deprecated is_long() alias with is_int() in FunctionsUserTest, the lone repository-wide occurrence; PHP 8.6 deprecates the is_long/is_integer/is_double/doubleval type-alias functions and first-party htdocs/ code has none (mamba)
+- use bare returns in the four early-exit constructors (class/file/file.php, class/uploader.php, class/xoopsform/formdhtmltextarea.php, class/xoopsform/formselectuser.php): PHP 8.6 deprecates returning a value from __construct() at compile time; new never delivered these values, so the change is behavior-preserving. Verified by token scan - 7 constructor value-returns before, 0 after - and pinned by a direct-invocation test that observes the yielded value (mamba)
+- complete the session save-handler contract ahead of PHP 8.6: add create_sid() (with SessionIdInterface) so the 8.6 deprecation for object handlers lacking it never fires - PHP 9.0 makes the method mandatory; teach updateTimestamp() to insert the row a brand-new empty session is missing, because 8.6 routes such a session there instead of write(), and a bare UPDATE would never create it, leaving strict mode to reject the ID and regenerate it on every request - gated on read() having found no row for the ID, so a session destroyed by a parallel logout keeps its timestamp-only UPDATE and cannot be resurrected with stale data; pin session.use_strict_mode to 1, the 8.6 default, on 8.2-8.5 as well, reporting via E_USER_WARNING when the pin is impossible because output preceded session bootstrap (mamba) in #169
+- drop the imagedestroy() calls, deprecated in PHP 8.5 and no-ops since 8.0 (a GdImage frees itself when its last reference goes away): image.php, the image CAPTCHA renderer (whose required-GD-function check no longer lists it, and whose branch-on-destroy-failure unwinds to a plain unset), and Protector's module_icon.php; the remaining occurrences are inside the vendored TCPDF, which is upstream's to change (mamba) in #179
+
+Kernel:
+- deprecate the XOBJ_DTYPE_UNICODE_* object datatypes (16-21), which url-encode on write and url-decode on read — a pre-UTF-8 workaround that bloats storage and breaks LIKE/FULLTEXT search on modern utf8mb4 installs. Notice only, behavior unchanged: initVar() reports a deprecation when one is used (guarded so it is safe during early bootstrap, before the logger exists) and the constant block carries an @deprecated doc naming the non-unicode successors; data migration is planned for 2.8 and constant removal for 4.0 (mamba)
+
+Security:
+- harden the tplsets template browser, editor, restore, and save endpoints: drop the second urldecode() (PHP already decoded the request once; re-decoding re-materialized %00 and %2f as live bytes) and reject interior NUL bytes explicitly at ingestion at all four sites - getString()'s trim() silently drops edge NULs (so such a value arrives as a valid NUL-free path and faces the same containment checks as any other input) while an interior one passes intact, verified by execution; the accessors themselves stay as they were, because Xmf's PATH filter truncates at the first byte outside its ASCII set, which would break accented or CJK theme paths and turn a Windows restore path into a bare drive letter - with realpath() inside try and ValueError caught as a backstop at all four sites (browser, editor, restore, and the save in main.php), false realpath() results refused, root-plus-separator containment so a sibling like themes2 cannot satisfy a bare prefix check, is_file() required in the editor, save, and restore paths so a directory (even the themes root via path_file=/) never reaches the file handlers, the folder listing switched to the canonical path it just validated, reads pinned to POST to match the JS callers, the template-extension allowlist enforced at the editor as well as the save, the legacy escape() dropped from the tree JS (jQuery already encodes once, so spaced and non-ASCII folder names finally reach the server intact - the removed second decode had been load-bearing for that double-encode), the editor/restore AJAX bodies switched to object form so paths containing & or + survive, restore switched to the validated relative path (ending the server-path leak into admin HTML and the Windows absolute-path special case), a failed backup copy() now aborts the save, the file-listing onclick arguments JS-encoded with json_encode() before HTML-escaping (htmlentities() alone left an apostrophe filename free to break the JS literal), the editor form kept to its single CSRF token with the restore validating it via check(false) so the save can still spend it, the hidden path_file field re-derived from the validated path, the dead file/ext fields dropped, the backup delegated to the shared xoops_write_file_atomically() helper, whose atomic rename() replaces a planted symlink at .back instead of following it (copy() follows an existing link and PHP's emulated fopen('x') follows a dangling one, both verified by execution; an attacker who could exploit the helper's residual reopen-by-name window already has write access inside themes/ and could replace the templates directly), a symlinked .back refused by the restore and its delete-then-rename replaced by a single atomic rename() so a failed restore can no longer leave neither file, the listing/editor output aligned on htmlspecialchars(ENT_QUOTES | ENT_SUBSTITUTE, UTF-8) with json_encode(JSON_INVALID_UTF8_SUBSTITUTE) for the JS arguments - without the SUBSTITUTE flags a non-UTF-8 filename produced a JS parse error or an empty editor textarea that a save would write over the real file, both verified by execution - and tpls_edit_file() slimmed to the two parameters it actually uses (mamba) in #176
+- extract the tplsets path-containment contract into the shared PathGuard class (resolveDir/resolveFile: NUL refusal with a ValueError backstop, false-realpath refusal, boundary-aware root containment so a sibling like themes2 never satisfies a prefix check, is_dir/is_file by mode, case-insensitive extension allowlist, canonical result), refactor all four endpoints onto the one implementation, and pin the contract with a truth-table PHPUnit suite that runs against a real fixture tree - traversal, NUL masks, a directory named like a stylesheet, symlink escape refused and an internal symlink canonicalized - and harden the four tpls_generate_surcharge write loops through one checked writer: fopen() verified (an unchecked false handle is a PHP 8 TypeError at fwrite()) and fwrite() compared against false so an empty template source still counts as written (mamba) in #178
+- close image.php's remote-image branch. With ONLY_LOCAL_IMAGES flipped to false the raw request URL reached getimagesize() and file_get_contents(), honoring http://, phar:// and data:// — an SSRF and phar-deserialization surface — and the branch had never worked for anyone anyway: it truncated every rooted URL to a single character (substr($imageUrl, 0, 1) where substr($imageUrl, 1) was meant), so no real-world behavior is lost. The constant stays and the branch now refuses the request, so a fork that flips it fails closed instead of fatal (mamba) in #179
+- require a valid session token to log out. profile's user.php tore the session down on a bare GET, so any third-party page could end a visitor's session at will (forced-logout CSRF). A tokenless request now renders a POST confirmation carrying the token instead of acting immediately, which keeps every existing user.php?op=logout link working — including the ones baked into cached theme and block templates — at the cost of one extra click (mamba) in #179
+- stop reflecting the raw QUERY_STRING into redirect Location headers at all eight sites (three pm preload events, four profile preload events, and profile's register.php activation redirect). PHP already blocks CRLF in headers, so this was never header splitting, but an attacker-shaped query string reflected verbatim invites cache-poisoning and phishing parameter injection; the string is now parsed with parse_str() — which mirrors how the redirect target itself reads the parameters — and re-emitted with http_build_query(), so every reflected byte is RFC 3986-safe or a valid escape by construction, hostile input becomes inert encoding instead of costing the visitor their query, and a long urlencoded xoops_redirect survives (the 2000-byte cap is header-size sanity only); the rebuild lives in include/file_safety.php as xoops_rebuildQueryString() — one implementation shared by all three call sites — and is pinned by a unit test (mamba) in #179
+
+Search:
+- render the search "Show all" / "Show all by user" results again: system_search.tpl tested a guard no request could satisfy ($nomatch is left unassigned when a module returns rows and set true when it does not, but the template tested isset() && != true), so neither the result list nor the no-match message had rendered since the guard was rewritten. The block now opens on empty($nomatch), the no-match message becomes a proper else branch, the optional values that become reachable again (showall, uname, time, and the pagination links) are guarded, and the xswatch5 override's guards are aligned the same way (mamba); reported by CHCCD in #161
+- validate the show-all search request before rendering: search.php built a theme and fired the header events before checking that the requested module exists, is active, is searchable, and is readable by the visitor, and its permission id checks now compare strictly. The row normaliser owns the row's shape — an integer uid (default 0) and string link and title — so a module search plugin returning loose types can no longer put a non-numeric uid into getUnameFromId() or the userinfo link; the show-all loop had been writing its uid cast to a stray key of the outer array while the row's own uid passed through untouched (mamba); reported by CHCCD in #162
+
+Caching:
+- send a well-formed Cache-Control header from browse.php: it emitted "maxage=<seconds>", a directive HTTP does not define (RFC 9111), so caches ignored the field and the intended policy survived only through the Expires header alongside it — affecting every asset served through browse.php, including the bundled jQuery most themes load in <head>. It now sends "public, max-age=<seconds>" and drops "Pragma: public", which as a request-header directive never meant anything (mamba); reported by CHCCD in #163
+
+Tests:
+- guard the whole tree against constructor value-returns: a closure-aware token-scan convention test parses every first-party htdocs/ file (bundled vendor trees excluded) and fails on any value-carrying return inside __construct(), which PHP 8.6 deprecates and 9.0 forbids - widening the four-file pin from the compatibility fix into a repository-wide invariant (mamba)
+
+Build:
+- add a pull request template whose checklist encodes what automated review actually caught on the PHP 8.6 train: a changelog entry in docs/changelog.270.txt, both-branch test coverage, standalone-runnable tests that restore every process-global they touch, no full server paths in diagnostics, explicit failure handling in production code, a description kept in sync with the implementation, and the conventional-commit dialect (mamba) in #175
+
+===================================
+2.7.3 RC 1                    2026-08
+===================================
+Editors:
+- add SCEditor as an optional BBCode editor, selectable from the editor preference dropdown alongside the existing editors. The 3.2.1 distribution ships bundled under minified/ (MIT, licence text included), so no separate download is needed and an upgrade is a wholesale replacement of that directory (mamba) in #152
+- lock SCEditor in source mode deliberately: startInSourceMode is set and both sourceMode(false) and toggleSourceMode() are guarded, so existing content never passes through a WYSIWYG round-trip that could rewrite or drop XOOPS-specific BBCode such as [siteurl], [d], named [size=] values or arbitrary smilie codes. Toolbar buttons insert at the caret and never re-serialise the rest of the document (mamba) in #152
+- render one shared dhtml toolbar for every renderer. The same editor showed a different toolbar in the control panel than on the front end, and different again between front-end themes: renderFormDhtmlTAXoopsCode() and renderFormDhtmlTATypography() were independently hand-written HTML in five renderers, and since no admin theme selects a renderer the control panel fell back to the Legacy one, whose Bootstrap class names no admin theme defines. XoopsDhtmlToolbar now produces the toolbar once and all five renderers delegate to it, with framework-neutral xo-edtb-* classes. The two protected helpers are kept as thin delegates for any third-party subclass that calls or overrides them (mamba) in #151
+- repair the dhtml toolbar's no-selection actions (mamba) in #151
+
+Compatibility:
+- repair [code] and [quote] rendering on PHP 8.3+. highlight_string() changed in 8.3, returning "<pre><code style=...>" with real newlines where earlier versions returned "<code><span style=...>" with <br /> and &nbsp;. The extension located its opening marker with strpos($buffer, '&lt;?php&nbsp;') and added a hard-coded 14; on 8.3+ that strpos() returns false, false + 14 evaluates to 14, and the first fourteen characters of real output were cut, leaving a block beginning with the literal text le="color: #000000">. The marker is now found with a pattern accepting either encoding and its length taken from the match (mamba) in #150
+- keep code-block whitespace intact and scope the trailing-break trim to XOOPS' own boxes (mamba) in #150
+- drop deprecated curl_close() calls for PHP 8.5 (mamba) in #153
+- drop ReflectionProperty::setAccessible() from the test bootstrap; a no-op since 8.1 and deprecated in 8.5, and emitted during bootstrap it contaminated the output of every test asserting on a clean stream (mamba) in #157
+
+Debugging and logging:
+- offer the error screen to one declared owner instead of whichever module registered last. Ownership resolves in three steps, first answer wins: an explicit token in xoops_data/data/debug.php, else the token a provider recorded at install, else 'core'. Four constants publish the result on every request - XOOPS_ERROR_SCREEN_OWNER, _SOURCE, _STATUS and _MESSAGE - so a diagnostics page can answer "who owns the error screen here?" (mamba) in #157
+- hand the handlers back when a provider registers and then fails to activate, keyed on the reported outcome rather than on the catch, since both reference providers wrap their own activation and report 'error' without throwing at core (mamba) in #157
+- detect and report a contested error screen: a second module reporting, a listener registering after the accepted report, and a silent registration nobody reported. All three compare both the error and the exception handler, because PHP hands them out independently (mamba) in #157
+- make error-screen ownership a compare-and-set under the lock; read-then-write let two concurrent installs both believe they had claimed the seat (mamba) in #157
+- add an opt-in error_screen_strict setting, for a site that wants the developer gate enforced by core rather than left advisory to the provider (mamba) in #157
+- open the developer gate from xoops_data/data/debug.php, not only from the XOOPS_DEBUG constant. The constant is defined in mainfile.php, and mainfile.php survives an upgrade untouched by design, so a site upgraded from 2.7.1 had it frozen at false before any 2.7.3 code ran and nothing downstream could correct it. xoops_isDeveloperRequest() therefore collapsed to Admin -> Preferences -> Debug Mode alone: an administrator who created debug.php and left Debug Mode off - the documented workflow - got a provider reporting 'disabled' for a reason that was not the reason. Under error_screen_strict it was worse, suppressing the dispatch entirely, so a site that had opted into strictness got no error screen at all. The configuration is now read alongside the constant rather than instead of it, so a hand-edited XOOPS_DEBUG on a pre-debug.php development site still counts (mamba)
+- treat any non-zero Debug Mode as debugging, not only modes 1 and 2. The preference names which debug facility - 0 off, 1 inline, 2 popup, 3 Smarty templates - not how much debugging, and there is no ordering in which 3 is less on than 1. Reading it as 1|2 made the gate contradict the site's own preference on mode 3, which is why the DebugBar module had to split its access policy in two: its toolbar renders for any non-zero mode, so on mode 3 it drew buttons whose endpoints this gate then refused. Nothing new is exposed - the gate still requires webmaster-group membership (mamba)
+- split the site question out of the requester question. xoops_isDebugEnabled() answers "is debugging on for this site" and xoops_isDeveloperRequest() is now that answer plus webmaster-group membership, rather than a second copy of the same three terms. Anything writing to a log or raising a deprecation notice wants the first: a cron run or a CLI script has no logged-in user, and withholding diagnostics from it because nobody is watching answers the wrong question (mamba)
+
+Security:
+- escape element values in all five form renderers, which wrote them straight into quoted attributes and textarea bodies. Values now route through a shared XoopsFormRendererValueEscapeTrait, and toolbar and TextSanitizer extension handlers build their JavaScript arguments with json_encode rather than htmlspecialchars, which is the correct encoder for a JS string literal inside an HTML attribute (mamba) in #151
+- escape module-manifest values (name, dirname, adminindex, version, image) at the point of output on the install, uninstall, update and activate log pages; getInfo() returns these raw whatever format is requested, and several were interpolated into href and src attributes unescaped (mamba) in #155
+- build the testdata link's filesystem probe from the directory actually being installed - basename() plus a strict character allowlist - so a manifest value cannot point the file_exists() check outside the module's own directory (mamba) in #155
+- enforce authorization on the image category create, update and delete handlers, which validated the CSRF token but not the caller's permission; the admin check governed only which controls were rendered (mamba) in #151
+- remove three stale copies of core renderers under the TinyMCE image-manager plugins, which were installed as the global renderer so those screens never received core renderer changes; the endpoints now xoops_load() the core class (mamba) in #151
+- guard getByDirname() on the module uninstall and update confirm screens (mamba) in #156
+
+Database:
+- render an empty IN list as a constant predicate. Criteria::render() emitted the literal IN (), which MySQL rejects as a syntax error; an empty set is now 1=0 for IN and 1=1 for NOT IN. Returning an empty fragment would be wrong, since CriteriaCompo drops empty fragments and the condition would silently match every row. This also fixes search.php, which built the fragment "mid IN ()" for any user whose module-read permission list was empty (mamba) in #154
+- preserve the caller's PHP type in an IN array: an int renders as an SQL integer, anything else as a quoted string literal. Previously a numeric-looking string was cast, so a text-column search for '001' rendered IN (1), which MySQL evaluates numerically and matches against '1', '01' and ' 1'; a list of '001' and '1' collapsed to IN (1,1). Integer columns are unaffected (mamba) in #154
+- let the legacy-IN diagnostic be switched on from debug.php. Criteria read XOOPS_DB_LEGACY_LOG only, and that constant lives in mainfile.php, which an upgrade leaves alone - so setting 'legacy_log' in xoops_data/data/debug.php did nothing on an upgraded site, and the warning that tells a developer to migrate a legacy IN list was silent on exactly the installations most likely to contain one. The configuration is read alongside the constant, and the caller backtrace and the E_USER_DEPRECATED notice inside that block now ask xoops_isDebugEnabled() rather than reading XOOPS_DEBUG, which was false on the same sites for the same reason (mamba)
+
+Filesystem:
+- treat drive-letter and UNC paths as absolute in XoopsFolderHandler::isAbsolute(), which accepted C:/ but not C:\ while isWindowsPath() twenty lines above matched the opposite spelling. PHP's dirname() and realpath() return the backslash form on Windows, so cd() treated absolute paths as relative, built a path that does not exist and left pwd() null - which is why the file cache engine had never initialised on Windows. UNC paths were never matched at all (mamba) in #157
+
+Tests:
+- cover the error-screen seam in 36 cases, each in its own process, since the seam publishes its outcome as constants and constants are defined once per process. The fixture spec crosses that boundary as base64, because raw JSON through escapeshellarg() is silently mangled on Windows (mamba) in #157
+- cover each term of the developer gate with a case that fails when that term alone is removed, six in all, and they are the only cases in that file which run the real xoops_isDeveloperRequest() rather than the fixture's stub. The fixture gained a mainfile_debug_constant key so a case can define XOOPS_DEBUG before debugconfig.php loads, which is the only way to reproduce an upgraded site. Written first as a pair; mutation testing showed the pair passed a rewrite that substituted the configuration read for the constant read, which would have silently dropped every development site running a hand-edited XOOPS_DEBUG (mamba)
+- stop two tests leaking state into the rest of the suite: MyTextSanitizerTest popped two handler frames believing displayTarea() installed them, when XoopsLogger::getInstance() installs them and only on its first call in the process; and LostPassSecurityTest never cleared its rate-limit cache, so with an idLimit of 3 the suite was reproducible exactly twice in one working copy and failed on the third run (mamba) in #157
+
+===================================
+2.7.3 Beta 1                  2026-07
+===================================
+Debugging and logging:
+- add a central, opt-in debug configuration file (xoops_data/data/debug.php, copied from debug.dist.php) so error display, error_reporting and query logging are set in one place instead of being edited into mainfile.php. Nothing changes until an administrator creates the file: only the dist template ships, and an absent or malformed one leaves debugging off (mamba) in #139
+- add a rotating file logger recording notices, warnings, errors and SQL with a backtrace, so problems that leave no trace on screen — a blank page from a fatal, an error on a redirect — can still be read afterwards (mamba) in #139
+- keep the log out of reach: the filename is restricted to a plain .log name, a log resolving below the document root is refused, the file is created 0640, and directory guards ship alongside it (mamba) in #139
+- redact what reaches the file: server paths, session ids, and the session table's own rows, so a debug log cannot become a source of live CSRF token seeds or a hijacking primitive (mamba) in #139
+- strip control characters from every untrusted value written, so a crafted URI or SQL fragment cannot forge additional log lines (mamba) in #139
+- introduce each entry with a labelled rule — QUERY ERROR, QUERY, EXCEPTION, ERROR, WARNING, NOTICE, DEPRECATED — so a file of multi-line entries stops reading as one unbroken wall of text, and what you are looking at is clear before you have read a word of it. An uncaught exception is labelled apart from a triggered error, which was previously impossible to tell from the entry because both arrive as E_USER_ERROR (mamba)
+- move the request URI onto its own line rather than the header, where a XOOPS redirect chain of several hundred characters pushed uid — the field most often wanted beside the error — off the screen (mamba)
+- note for upgrades: an existing site needs no change to mainfile.php. File logging, the error screen and the xoops_isDeveloperRequest() developer gate all read xoops_data/data/debug.php directly through include/common.php, so creating that file is sufficient on its own. This matters because an upgraded mainfile.php keeps XOOPS_DEBUG hard-coded false — it survives the upgrade untouched, and it is read before any 2.7.3 code runs, so nothing downstream can correct it. The gate therefore reads the configuration alongside the constant rather than trusting it. The same is true of the class/criteria.php legacy-IN diagnostics: the deprecation notice and its caller backtrace are controlled by 'legacy_log' under 'database' in debug.php and by xoops_isDebugEnabled(), so they need no mainfile.php change either. Updating mainfile.php from the new dist buys two things beyond that: the XOOPS_DB_LEGACY_LOG and XOOPS_DEBUG constants themselves, which remain as a fallback for code reading them directly - the PhpMailer deprecation notice is the last one in core that still does - and error reporting raised earlier than common.php runs, which matters only for failures during bootstrap. Both are diagnostic; neither changes how the site behaves (mamba) in #139
+- note on visibility: display_errors from debug.php is applied at include/common.php, while the debugLevel setting in xoops_data/configs/xoopsconfig.php clamps error_reporting to 0 for non-admins later in the same file, after authentication. Errors raised before that point — the database connection, config loading, preloads — are therefore still displayed to any visitor. Set display_errors to false on a public site and read the log instead; it records the same bootstrap window (mamba) in #139
+
+Security:
+- escape the untrusted values rendered in the logger's debug panel; a PHP warning quotes the offending request value and a database error quotes the offending column, so crafted input reached the administrator's browser as live markup through the error, query, block and deprecation channels (mamba) in #140
+- strip the deployment root from a deprecation backtrace before HTML-encoding it, not after; an installation path containing a character htmlspecialchars rewrites stopped matching once encoded and published the full server path (mamba) in #140
+
+Compatibility:
+- accept scalars in XoopsTextSanitizer::htmlSpecialChars(); the signature declared "string" while the body cast to string anyway, so any module declaring strict_types and passing an id, count or timestamp got an uncaught TypeError instead of coercion. This blanked the front page on xoops.org when a block passed an int (mamba) in #130
+- guard each XOOPS_COMMENT_* constant definition individually, so a second include no longer emits "already defined" warnings; redefinition is a hard error in PHP 9 (mamba) in #130
+
+Search:
+- contain a failing module instead of aborting the whole results page; one module with PHP4-style constructors took global search down for every visitor on xoops.org. Each module's search() is now wrapped and logged by dirname (mamba) in #130
+- assign "showing" and "module_name" even when a module returns nothing, so an empty showall page stops emitting Undefined array key warnings (mamba) in #130
+- require both isactive and hassearch on the showall route, and normalise the rows a module returns before they reach the template (mamba) in #130
+
+Login form:
+- assign redirect_page whether or not the login form was reached through a redirect. The shipped xbootstrap5 profile form renders it without a |default: guard, so a guest opening that form raised "Undefined array key redirect_page" and "Attempt to read property value on null" on every render — the same shape as anon_canpost, on the default theme. Assigned in PHP so it holds for every theme, and the theme template gained the guard its siblings already had (mamba)
+
+Comments:
+- assign anon_canpost even when anonymous posting is disabled; a guest on such a module produced two warnings per comment row, 253 pairs in nine minutes of xoops.org traffic and the single largest source of log noise (mamba) in #130
+
+Kernel:
+- stop xoops_getrank() causing a fatal error when no rank row matches, whether the rank_id no longer exists, the post count falls in a gap between rank_min and rank_max, or no ranks are defined; every page rendering such a user died (mamba) in #130
+- memoise the unfiltered group list per request, removing roughly 48 identical "SELECT * FROM groups" queries per page (mamba) in #130
+
+Caching:
+- stop the length-repair pass corrupting valid payloads (mamba) in #130
+- keep the speculative unserialize() probe out of the error log (mamba) in #130
+
+Database:
+- return the documented failure value instead of fataling when a result-set method is handed something that is not one. A failed query returns false and a mis-wired caller can pass the SQL string itself; PHP 8 turns both into an uncaught TypeError inside mysqli, so one bad call from one module blanked the whole page. Observed on xoops.org from modules/core/brokenfile.php. The misuse is still reported, so the caller's bug stays visible (mamba) in #143
+- name the handler and table on query errors, and fail fast when the table is unset, so a failure identifies itself instead of surfacing as an anonymous error (mamba) in #130
+
+Redirects:
+- stop the login redirect accumulating escaped ampersands. redirect_header() used the HTML entity "&amp;" as a query separator, which names the following parameter "amp;xoops_redirect" to anything that parses the URL rather than renders it. A browser decodes the entity before requesting, so the fault hid for exactly one hop; once a semicolon had been percent-encoded along the chain the browser could no longer collapse it and every later escape added a layer. xoops.org was logging "?start=0&amp%3Bamp%3Bamp%3Bforum=0" for a URL that should read "?start=0&forum=0". An incoming URI that already carries the damage is now healed rather than passed on (mamba) in #145
+
+Who's online:
+- record who is online outside the block that displays it, so tracking no longer depends on the block being rendered on the page (mamba) in #130
+
+Upgrade:
+- carry the 2.7.3 schema changes on the upgrade path, including the comments status/created index that took a listing query from 541ms to 0.5ms (mamba) in #130
+
+Build:
+- let Dependabot track the npm build tooling in the Tailwind themes, not just GitHub Actions, and stop it from proposing Tailwind and DaisyUI major bumps (mamba) in #131, #138
+
+===================================
+2.7.2 Final                   2026-07
+===================================
+Installer:
+- guard the users-table probe in install_isInstalled() so a fresh install no longer fatals with a mysqli_sql_exception on PHP 8.2+ (mysqli's default exception mode, introduced in PHP 8.1, which the '@' operator does not suppress); the probe now fails closed, treating only a missing users table as "not installed" (mamba)
+- let the in-progress admin, verified by the signed install token, past the "already installed" lock on the configsite/theme/module pages, which boot full XOOPS and swap the session store — an ordinary logged-in admin without that token stays locked out (mamba)
+- set the default theme to xbootstrap5; the previous xswatch4 default is not shipped and broke the front page with "Theme not found" (mamba)
+- make license.php writable before rewriting it so a re-install no longer fails with "Make ... Writable" (mamba)
+- clear a stale xo_install_user JWT cookie and re-authenticate instead of aborting with "Init Error" after a re-install (mamba)
+- remove orphaned per-attempt *-key-install.php files at the start of an install run (mamba)
+- select the database before the admin-exists probe on the initial settings page, fixing a "No database selected" query error (mamba)
+
+===================================
+2.7.1 Final                   2026-07
+===================================
+Distribution:
+- move the Debugbar module to its standalone distribution; the supporting php-debugbar library remains bundled in xoops_lib (mamba)
+- document how to download, install, and update Debugbar from https://github.com/XoopsModules27x/debugbar/releases/latest (mamba)
+
+Logging:
+- update XoopsMonologLogger for Monolog 2/3 compatibility, add isActive(), and accept a fourth constructor argument for the default handler's minimum log level (mamba)
+- bound and redact sensitive context before writing it to the Monolog file handler (mamba)
+
+Module administration:
+- render the safe subset of HTML used by module changelogs on the About page (mamba) in #119
+
+Tests:
+- add direct core coverage for XoopsMonologLogger::isActive() and the fourth constructor argument (mamba)
+
+Tooling and CI:
+- bump SonarSource/sonarqube-scan-action from 8.2.0 to 8.2.1 (dependabot) in #120
+
+Dependencies:
+- bump xoops/xmf to ^1.3.1 (mamba)
+- bump xoops/regdom to ^2.1.1 (mamba)
+- bump Alpine.js to 3.15.12 (mamba)
+- bump jQuery UI to 1.14.2 (mamba)
+
+===================================
+2.7.1 RC1                     2026-07
+===================================
+Version and platform:
+- promote the 2.7.1 cycle to RC1; set XOOPS_VERSION to "XOOPS 2.7.1-RC1" (mamba)
+
+Security:
+- harden SQL identifier and ORDER BY channels across Criteria, kernel/block and system admin (mamba) in #114
+- require a security token on the upgrade apply-patch path; move SQL dumps out of the web root and gate the download (mamba) in #114
+- inspect queryF() in the Protector dblayertrap wrapper; escape ModuleAdmin index menu output; basename language file loads (mamba) in #114
+- add CAPTCHA and a persistent per-IP rate limit to the tell-a-friend form (mamba) in #114
+- require admin-group membership for the upgrade wizard login (mamba) in #116
+
+Dependencies:
+- add xoops/helpers ^1.0 and tecnickcom/tcpdf ^6.10 to the bundled libraries (mamba)
+- bump xoops/smartyextensions from ^1.0 to ^1.3 (brings chillerlan/php-qrcode for QR support) (mamba)
+- bump xoops/xmf to ^1.3.1 (v1.3.1-RC1; includes the queryF() -> exec() migration) (mamba) in #115
+- update webmozart/assert from 2.4.0 to 2.4.1 (mamba)
+- composer update sweep: php-debugbar 3.8.0, smarty 4.5.7, symfony/var-dumper and symfony/yaml 7.4.14 (mamba) in #115
+
+===================================
+2.7.1 Beta 1                  2026-05
+===================================
+Version and platform:
+- 2.7.1 updates (mamba) in #82
+
+Forms and templates:
+- add XoopsFormTabTray tabbed widget with themed renderers (mamba) in #87
+- introduce XoopsFormContainerInterface to formalise the form-container contract (mamba) in #90
+- adopt XoopsFormContainerInterface in XoopsForm and iterate containers by reference (mamba) in #91
+- add SmartyExtensions and register them across themes (mamba) in #97
+- preserve TinyMCE 7 language locale casing such as zh_TW (masskrdjn) in #72
+- map XOOPS locale to the TinyMCE 7 language pack code (issue #76) (mamba) in #78
+- fix default theme: keep inline rich-text baseline aligned (mamba) in #84
+
+Core:
+- consolidate theme-config normalisation across runtime readers (mamba) in #81
+
+System:
+- hydrate module fields when cloning a block (issue #73) (mamba) in #77
+- fix profile search active-filter handling (mamba) in #98
+- no buttons area if there are no buttons (ggoffy) in #108
+
+Themes:
+- add dark mode to xbootstrap5, xswatch5 and xtailwind2, and register SmartyExtensions (mamba) in #100
+
+Security hardening:
+- security/hardening pass (mamba) in #92
+- medium-tier hardening pass 2 (mamba) in #102
+- medium/low defence-in-depth hardening pass 3 (mamba) in #105
+- security tooling (mamba) in #101
+
+Upgrade:
+- upgrade tool: Smarty 4->5 readiness gate, 2.7.0->2.7.1 step, and hardening (mamba) in #96
+
+Tests:
+- isolate the TinyMCE 7 language test (mamba) in #75
+
+Tooling and CI:
+- scope Sonar S115/S3011 out of test sources (mamba) in #74
+- make codecov patch coverage informational (mamba) in #99
+- mark gitignored vendor excludePaths as optional in PHPStan (mamba) in #103
+- align CodeRabbit test-review instruction with PHPUnit ^11.2 (mamba) in #104
+
+Dependencies:
+- bump SonarSource/sonarqube-scan-action from 8.0.0 to 8.2.0 (dependabot) in #79, #94
+- bump codecov/codecov-action from 6.0.0 to 7.0.0 (dependabot) in #80, #93
+- bump shivammathur/setup-php from 2.37.1 to 2.37.2 (dependabot) in #95
+- bump actions/checkout from 6.0.2 to 6.0.3 (dependabot) in #85
+- bump postcss from 8.5.8 to 8.5.15 in xtailwind and xtailwind2 (dependabot) in #83, #86
+
+Documentation:
+- regenerate CHANGELOG.md (github-actions) in #70
+
+New contributor:
+- @masskrdjn (first contribution in #72)
+
+===================================
+2.7.0 Final                  2026-05
+===================================
+Version and platform:
+- drop pre-release suffix from XOOPS_VERSION constant; "XOOPS 2.7.0" per SemVer 2.0.0 (mamba)
+- bump Protector module version from 3.6.3-RC1 to 3.6.3 (mamba)
+- bump Protector release_date to 2026/05/14 (mamba)
+
+Documentation:
+- migrate documentation links in release notes from GitBook to https://xoops.github.io/xoops-docs/ (mamba)
+
+Security hardening:
+- harden upgrade/checkmainfile.php mainfile include with realpath() and boundary check (mamba) in #54
+
+Installer:
+- fix installer: guard optional function calls that fatal on PHP 8.2 - mysqli_get_client_info() and the Protector config cache (mamba) in #60
+- fix installer: block installation with a clear message when a mandatory PHP extension (mysqli, session, pcre, filter, fileinfo) is missing, instead of a raw fatal; full required-extension guards on the DB steps too (mamba) in #62
+
+Tests:
+- add unit coverage for the installer required-extension helpers (mamba) in #63
+- harden XoopsFormTinymce7 language test with process isolation and a defined() guard so the editor-language constant cannot leak between tests
+
+Forms and templates:
+- fix TinyMCE 7 language handling to preserve case-sensitive locale codes such as zh_TW
+- fix TinyMCE 7 fallback language handling to emit pack filename codes such as zh_TW/fr_FR/pt_BR and drop the invalid legacy _utf8 suffix (issue #76)
+
+System:
+- fix cloning a module block: the save handler now hydrates the module fields (mid, func_num, func_file, show_func, edit_func, template, dirname, name) from the clone form when bid=0, so the clone keeps its module binding and passes name validation; the path/function fields are validated (no traversal, identifier-only) before persisting (issue #73)
+
+===================================
+2.7.0 RC5                    2026-04-22
+===================================
+- show section for system services always, after controlpanel (ggoffy) in #21
+- normalize profile and session indexes for 2.7.0 (mamba) in #23
+- fix TinyMCE default config to actually load the full plugin set (mamba) in #24
+- fix installer cleanup: /install folder is deleted before final calls (mamba) in #25
+- add menusitems FK during fresh install for schema parity (mamba) in #27
+- RC-scoped 3.6.4 fixes for PHP 8, dblayertrap, and filter loading in Protector (mamba) in #28
+- skip index normalisation on profile_field.field_name when index already present (mamba) in #29
+- set utf8mb4 as the default character set (mamba) in #30
+- fix xbootstrap5 runtime script load order (mamba) in #31
+- SonarQube settings update (mamba) in #26
+- bump actions/cache from 5.0.4 to 5.0.5 (dependabot) in #22
+
+===================================
+2.7.0 RC4                    2026-04-14
+===================================
+- fix installer: remove XMF dependency from all pre-autoloader install paths (mamba) in #19
+
+===================================
+2.7.0 RC3                    2026-04-14
+===================================
+- fix installer: prevent column-shift corruption and autoloader failure on fresh install (mamba) in #16
+- fix upgrade: skip stale patch directories and fix System module update URL (mamba) in #17
+- update Modern admin theme (ggoffy) in #14
+- new contributor: @ggoffy
+
+===================================
+2.7.0 RC2                    2026-04-13
+===================================
+- fix for missing /htdocs/modules/system/constants.php (mamba)
+
+===================================
+2.7.0 RC1                    2026-04-12
+===================================
+Version and platform:
+- renamed version from 2.5.12 to 2.7.0 RC1 (mamba)
+- raise minimum PHP version to 8.2 by @mambax7
+  - update CI matrix to PHP 8.2/8.3/8.4/8.5, PHPUnit 11
+  - update SonarCloud and Qodana analysis configs to PHP 8.2
+  - update installer PHP version check to 8.2.0
+  - consolidate session handlers into single session.php (remove session74.php)
+  - remove dead PHP < 7.3 and < 8.0 code branches
+- fix PHP 8.4 deprecated implicit nullable parameters across core (mamba)
+- add PHP 8.5 to CI matrix as forward-compatibility check (mamba)
+- drop external xoops/base-requires25 metapackage; all libraries are now listed directly in composer.dist.json (mamba)
+- rename Composer meta-package from xoopscore25/libraries to xoopscore27/libraries — downstream consumers referencing the old name in their own require blocks must update accordingly (mamba)
+
+Security hardening (RC candidate review):
+- add CSRF token to module admin AJAX requests by @mambax7 in #1685
+- add configurable session cookie SameSite and Secure preferences by @mambax7 in #1501, #1660
+- fix SonarCloud blocker XSS vulnerabilities: escape all reflected user data (mamba) in #1662
+- add exec() override to Protector dblayertrap and check exec results (mamba) in #1644
+- remove eval() from PHP blocks and Protector lifecycle legacy cleanup (mamba) in #1653
+- all unserialize() calls now use allowed_classes restriction to prevent object injection (mamba) in #1636, #1638
+- validate Protector prefix input instead of silently rewriting (mamba) in #1661
+- fix Protector badips file handling, replace die() with exception in validatePrefix (mamba)
+- fix instanceof operator precedence in result set guards (mamba) in #1654
+- use strict comparison for passwords, pin uname Request to POST (mamba)
+- fix AJAX toggle handlers to read IDs from POST, not GET (mamba)
+- sanitize errfile path before storing and dispatching to sub-loggers (mamba)
+- clamp search limit to prevent unbounded queries, harden test file reads (mamba)
+- harden upgrade with scoped queries and duplicate prevention (mamba)
+- tighten hash_equals assertions to target actkey comparison specifically (mamba)
+- URL scheme whitelist: decode entities before checking scheme, check only scheme portion (mamba)
+- JSON_HEX_TAG in <script> blocks to prevent </script> breakout (mamba)
+- basename() before filename allowlist to block directory traversal via encoded paths (mamba)
+- mb_strlen() for multibyte-aware length validation across form input (mamba)
+- fix for XOOPS_COOKIE_DOMAIN (mamba) in #1578 (see: https://xoops.org/modules/newbb/viewtopic.php?topic_id=79632&post_id=367525#forumpost367525)
+- improve validation of $_SERVER['HTTP_HOST'] (mamba) in #1578
+- update htdocs/include/xoopssetcookie.php (mamba) in #1578
+- fix custom block c_type lowercase regression from Request::getCmd() (mamba) in #1657
+- fix Elvis operator dropping zero values in Request::getXxx() fallbacks (mamba) in #1650
+
+Admin UI and themes:
+- new "Modern" admin theme based on AdminLTE 3 (mamba)
+- clean-room system menu administration rewrite by @mambax7 in #1666
+- fix system menu table creation and xbootstrap5 dropdown styling (mamba) in #1676
+- add xSwatch5 theme based on Bootstrap 5.3.8 in #1686
+- add files required for Tailwind CSS based themes (xtailwind) in #1687
+- add xTailwind theme: Tailwind CSS + DaisyUI with 35 palettes and Alpine.js interactivity (mamba)
+- add xTailwind2 theme: art-directed sibling with curated palettes and refined module styling (mamba)
+- add XoopsFormRendererTailwind form renderer (mamba)
+- feature: change module display order for all modules in #1677
+- add renderFooterInfo and displayFooterInfo methods to moduleadmin in #1679
+- fix for module admin required field asterisk in #1673
+- fix breadcrumbs and xoAdminIcons consistency across system admin pages (mamba)
+- add menu icon support for custom module submenus (mamba)
+
+Forms and templates:
+- allow empty/blank dates in XoopsFormTextDateSelect by @mambax7 in #1163, #1659
+- fix DHTML editor image width defaulting to 300px — use strict regex validation (mamba) in #1658
+- fix Admin users search by @mambax7 in #1554
+- fix Admin help toggle by @mambax7 in #1553
+- language fixes by @mambax7 in #1550
+- copyright update by @mambax7 in #1551
+
+PM (Private Messaging) module:
+- filter recipients by PM module access permission (mamba) in #1680
+- improve delete confirmation UX, centered popups, xbootstrap5 templates (mamba) in #1684
+
+Installer and upgrade:
+- fix broken Next button on non-form pages in installer (mamba) in #1668
+- add upgrade path from 2.5.11 with tasks: deletepurifier, deletephpmailer, createtokenstable, widenbannerclientpasswd, addsessioncookieprefs (mamba)
+- preflight.php detects outdated themes and templates incompatible with Smarty 4 (mamba)
+- copying in a new XOOPS release does not overwrite existing configuration files (mamba)
+
+Refactors and code quality:
+- refactor(modulesadmin): replace $myts->htmlSpecialChars() with native htmlspecialchars in #1689
+- refactor(htdocs): use http_response_code(404) for direct-access guards in #1688
+- delete obsolete pda.php in #1675
+- fix(browse): serve source maps for proxied JS/CSS files in #1682
+- add composite logger pattern to XoopsLogger and fix Protector module icon (mamba)
+- dispatch raw messages to sub-loggers, let consumers format from context (mamba)
+- consolidate convention tests into single method (SonarCloud duplication gate) (mamba)
+- remove legacy @package/@subpackage/@category tags per PSR-12 (mamba)
+- database query modernization: deprecate queryF() — use exec() for writes/DDL and query() for SELECTs; deprecate quoteString() — use quote() (mamba) in #1646
+- criteria cleanup: IN clause uses array passing instead of string concat (mamba) in #1572
+- mailer cleanup (mamba) in #1574
+- add abstract methods for error(), errorno(), query() to XoopsDatabase by @mambax7 in #1571
+- MyISAM compensating restore pattern for avatar delete — capture UIDs, restore on failure (mamba) in #1651
+- use getVar('n') for fields with intentional HTML to prevent double-escaping (mamba) in #1665
+
+Internationalization:
+- add RTL support (mamba, عبدالعزيز الجهني)
+- add _AM_SYSTEM_USERS_UNKNOWN_GROUP language constant
+- add groups to member list view (Ggoffy) in #1577
+
+Libraries and assets:
+- Font Awesome 7.1.0 (mamba)
+- Bootstrap 5.3.8 (mamba)
+- Smarty 4.5.5 — major upgrade from Smarty 2 (mamba)
+- HTML Purifier 4.19.0 (mamba)
+- PhpMailer 6.12.0 (mamba)
+- jQuery UI 1.14.1 (mamba)
+- TinyMCE 7.7.2 (new default) and legacy TinyMCE 5.10.9 retained for backward compatibility (mamba)
+- tablesorter 2.32.0 (mamba)
+- jquery.form 4.3.1 (mamba)
+- jGrowl 1.4.10 (mamba)
+- RegDom 2.0.2 Beta 2 refactor (mamba) in #1578
+- update XMF by @mambax7
+- move PhpMailer and HTML Purifier to /xoops_lib/ (mamba)
+
+CI and tooling:
+- fix CI to run real XOOPS test suite instead of placeholder, enable CodeRabbit in #1664
+- PHPUnit 11 with attribute syntax (#[Test], #[CoversClass]) across test suite
+- SonarCloud, Qodana, Scrutinizer integration
+- Bump codecov/codecov-action 5.5.2 → 6.0.0 (#1672, #1674)
+- Bump JetBrains/qodana-action 2025.2.4 → 2025.3.2 (#1671)
+- Bump actions/cache 4.3.0 → 5.0.4 (#1670)
+- Bump shivammathur/setup-php 2.36.0 → 2.37.0 (#1669)
+- Bump SonarSource/sonarqube-scan-action 7.0.0 → 7.1.0
+- Bump actions/checkout 5.0.0 → 6.0.2
+
+New Contributors since 2.5.12 Beta 8: @koreus, @CHCCD, @عبدالعزيز الجهني
+
+===================================
+NOTE: Development releases Beta1–Beta8 were published under
+the 2.5.12 version number. The project was renumbered to 2.7.0
+before the RC1 milestone. Beta entries below retain their
+original 2.5.12 version for historical accuracy.
+
+===================================
+2.5.12 Beta8             2025-09-11
+===================================
+- language fixes by @mambax7 in #1550
+- copyright update by @mambax7 in #1551
+- fix Admin help toggle by @mambax7 in #1553
+- fix for Admin users search by @mambax7 in #1554
+- Bootstrap 5.3.7 by @mambax7 in #1557
+- Feature/updates by @mambax7 in #1555
+- Fix Deprecated addSlashes by @GregMage in #1566
+- Fix: #1564 by @GregMage in #1565
+- Hide empty userinfo value by @GregMage in #1568
+- User Search Issue #1559 by @mambax7 in #1560
+- add abstract methods for error(), errorno(), query() to XoopsDatabase by @mambax7 in #1571
+- cosmetics by @mambax7 in #1570
+- Criteria cleanup by @mambax7 in #1572
+- cleanup mailer by @mambax7 in #1574
+- update XMF by @mambax7 in #1573
+
+===================================
+2.5.12 Beta7             2025-04-27
+===================================
+- Bootstrap 5.3.4
+- New feature: menu icons for modules
+- Adding "id" to sublinks for custom menu icons
+- Updating minimum requirements
+- TinyMCE 5.10.9
+
+===================================
+2.5.12 Beta6             2025-04-03
+===================================
+- fix for PathController
+
+
+===================================
+2.5.12 Beta5             2025-03-31
+===================================
+- New path for composer files in install file by @koreus in #1504
+- fix in xbootstrap5 is system_siteclosed.tpl by @mambax7 in #1506
+- Fix tag.tpl always loading in modules/news by @koreus in #1510
+- Subforum not expanding by @koreus in #1513
+- Fix problem with admin save preference by @koreus in #1511
+- fix for #1515 by @mambax7 in #1516
+- adding Font Awesome 6.7.2 by @mambax7 in #1505
+- Update main.php by @CHCCD in #1517
+- http is default by @koreus in #1520
+- fix for #1519 by @mambax7 in #1521
+- template cosmetics by @mambax7 in #1522
+- composer updates by @mambax7 in #1523
+- version updates by @mambax7 in #1524
+- fix for new bug from PR#1511 by @mambax7 in #1525
+- fix for waiting block deprecated messages by @mambax7 in #1527
+- updated install, Bootstrap 5.3.3 by @mambax7 in #1531
+- updates for Font Awesome 6 by @mambax7 in #1529
+- remove flash by @mambax7 in #1526
+- extracting module CSS by @mambax7 in #1532
+
+New Contributors: @CHCCD, @koreus
+
+===================================
+2.5.12 Beta4             2025-01-21
+===================================
+- added in Admin Composer packages info (mamba)
+- updates for PHP 8.4 (mamba)
+- fix for /issue #1464 (GregMage)
+- fix for XOOPS reading blocks from deactivated modules  #1335 (mamba)
+- moved all Composer packages to /xoops_lib/ (mamba)
+- moved PhpMailer and HTML Purifier to /xoops_lib/ (mamba)
+
+Updated libraries and assets:
+- Smarty 4.5.5 (mamba)
+- HTML Purifier to 4.18 (mamba)
+- jQuery UI 1.14.1 (mamba)
+- jGrowl 1.4.10 (mamba)
+- tablesorter 2.32.0 (mamba)
+- jquery.form 4.3.1 (mamba)
+- PhpMailer to 6.9.3 (mamba)
+
+===================================
+2.5.12 Beta3             2024/12/05
+===================================
+- fixing bug with button cancel by @ggoffy in #1481
+- fixed bug in search tpl by @ggoffy in #1482
+- improvements by @mambax7 in #1477
+- XMF 1.2.31 by @mambax7 in #1485
+- Kint by @mambax7 in #1486
+- replace trigger_error with \Exception by @mambax7 in #1487
+- change samesite to Lax by @mambax7 in #1488
+- Various changes by @mambax7 in #1489
+
+Updated libraries and assets:
+- Smarty 4.5.4 by @mambax7 in #1475
+
+===================================
+2.5.12 Beta1             2024/07/28
+===================================
+- Update to Smarty v4.5.3 (mamba)
+- added in Admin Composer packages info (mamba)
+- updates for PHP 8.4 (mamba)
+
+Updated libraries and assets:
+- HTML Purifier to 4.17 (mamba)
+
+===================================

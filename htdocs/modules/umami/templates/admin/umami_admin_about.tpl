@@ -1,0 +1,1 @@
+<div style="max-width:850px;font-family:system-ui,sans-serif;margin-top:1.5rem"><h2><{translate key="_AM_UMAMI_ABOUT_TITLE"}></h2><p><{translate key="_AM_UMAMI_ABOUT_TEXT"}></p><p><strong><{translate key="_AM_UMAMI_SOURCE"}>:</strong> <{translate key="_AM_UMAMI_ABOUT_SOURCE"}> <code><{$source_commit|escape}></code></p><p><{translate key="_AM_UMAMI_ABOUT_LICENSE"}></p></div>

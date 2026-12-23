@@ -1,0 +1,9 @@
+/* Shared by the Umami admin lists: row actions, the delete control, the pager. */
+.umami-admin td.umami-admin__row-actions { white-space: nowrap; }
+.umami-admin__row-actions > a,
+.umami-admin__row-actions > form { display: inline-block; vertical-align: middle; margin: 0 .9rem 0 0; }
+.umami-admin__link { background: none; border: 0; padding: 0; margin: 0; font: inherit; font-weight: 700; line-height: inherit; color: #a62b1f; cursor: pointer; }
+.umami-admin__link:hover, .umami-admin__link:focus-visible { text-decoration: underline; }
+.umami-admin__delete { display: inline; }
+.umami-admin__pager { margin: .75rem 0; text-align: end; }
+.umami-admin__more { margin-top: 1rem; text-align: end; }

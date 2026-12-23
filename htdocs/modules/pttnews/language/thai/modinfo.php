@@ -1,0 +1,40 @@
+<?php
+
+define('_MI_PTTNEWS_NAME', 'PTT News');
+define('_MI_PTTNEWS_DESC', 'ข่าวหลายภาษาด้วย Parallel Translation Tables');
+define('_MI_PTTNEWS_MENU_HOME', 'แดชบอร์ด');
+define('_MI_PTTNEWS_MENU_NEWS', 'ข่าว');
+define('_MI_PTTNEWS_MENU_CATEGORIES', 'หมวดหมู่');
+define('_MI_PTTNEWS_MENU_ARTICLES', 'บทความ');
+define('_MI_PTTNEWS_MENU_LANGUAGES', 'ภาษาของเนื้อหา');
+define('_MI_PTTNEWS_LANG', 'ภาษาสำรอง');
+define('_MI_PTTNEWS_LANG_DESC', 'โลแคลที่ใช้เมื่อบทความไม่มีคำแปลในภาษาที่เลือก');
+define('_MI_PTTNEWS_TPL_ADMIN_INDEX', 'รายการผู้ดูแล PTT News');
+define('_MI_PTTNEWS_TPL_ADMIN_CATEGORIES', 'การจัดการหมวดหมู่ PTT News');
+define('_MI_PTTNEWS_TPL_ADMIN_ARTICLES', 'การจัดการบทความ PTT News');
+define('_MI_PTTNEWS_TPL_INDEX', 'รายการบทความ PTT News');
+define('_MI_PTTNEWS_TPL_ADMIN_LOCALES', 'การจัดการภาษาของเนื้อหา PTT News');
+define('_MI_PTTNEWS_TPL_ARTICLE', 'รายละเอียดบทความ PTT News');
+define('_MI_PTTNEWS_TPL_CATEGORY', 'มุมมองหมวดหมู่ PTT News');
+define('_MI_PTTNEWS_TPL_BLOCK_RECENT', 'บล็อกบทความล่าสุดของ PTT News');
+define('_MI_PTTNEWS_TPL_BLOCK_LANGUAGES', 'บล็อกภาษาของเนื้อหา PTT News');
+define('_MI_PTTNEWS_BLOCK_RECENT', 'บทความ PTT News ล่าสุด');
+define('_MI_PTTNEWS_BLOCK_RECENT_DESC', 'แสดงบทความ PTT News ที่เผยแพร่ล่าสุดในภาษาของเนื้อหาที่เลือก');
+define('_MI_PTTNEWS_BLOCK_RECENT_LIMIT', 'จำนวนบทความ');
+define('_MI_PTTNEWS_BLOCK_LANGUAGES', 'ภาษาของเนื้อหา PTT News');
+define('_MI_PTTNEWS_BLOCK_LANGUAGES_DESC', 'ลิงก์ไปยังภาษาของเนื้อหา PTT News ที่เปิดใช้ โดยไม่เปลี่ยนภาษาของเว็บไซต์');
+define('_MI_PTTNEWS_MENU_PERMISSIONS', 'สิทธิ์');
+define('_MI_PTTNEWS_MENU_ABOUT', 'เกี่ยวกับ');
+define('_MI_PTTNEWS_ACTION_STYLE', 'ลิงก์การดำเนินการของผู้ดูแล');
+define('_MI_PTTNEWS_ACTION_STYLE_DESC', 'แสดง แก้ไข / ลบ / โคลน และ ใช่ / ไม่ ในตารางผู้ดูแลเป็นไอคอนหรือข้อความ');
+define('_MI_PTTNEWS_ACTION_STYLE_ICONS', 'ไอคอน');
+define('_MI_PTTNEWS_ACTION_STYLE_TEXT', 'ข้อความ');
+define('_MI_PTTNEWS_SAMPLE_BUTTONS', 'แสดงปุ่มข้อมูลตัวอย่าง');
+define('_MI_PTTNEWS_SAMPLE_BUTTONS_DESC', 'แสดงปุ่มนำเข้า / ส่งออก / ล้างข้อมูลตัวอย่างบนแดชบอร์ด');
+define('_MI_PTTNEWS_TPL_ADMIN_ACTIONS', 'ลิงก์การดำเนินการของผู้ดูแล PTT News');
+// 1.4.1
+define('_MI_PTTNEWS_TPL_ADMIN_TOGGLE', 'สวิตช์เปิด/ปิดของผู้ดูแล PTT News');
+define('_MI_PTTNEWS_EDITOR_ADMIN', 'ตัวแก้ไขของผู้ดูแล');
+define('_MI_PTTNEWS_EDITOR_ADMIN_DESC', 'ตัวแก้ไขสำหรับเนื้อหาบทความและคำอธิบายหมวดหมู่ในส่วนผู้ดูแล');
+define('_MI_PTTNEWS_EDITOR_USER', 'ตัวแก้ไขของผู้ใช้');
+define('_MI_PTTNEWS_EDITOR_USER_DESC', 'ตัวแก้ไขสำหรับเนื้อหาที่ส่งจากหน้าเว็บไซต์');

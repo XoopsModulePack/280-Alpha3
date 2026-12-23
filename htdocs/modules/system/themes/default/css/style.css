@@ -1,0 +1,216 @@
+/*
+ * Default Admin Theme
+ *
+ * @copyright       (c) 2000-2026 XOOPS Project (https://xoops.org)
+ * @license         http://www.fsf.org/copyleft/gpl.html GNU public license 3.0
+ * @package         themes
+ * @since           2.5.x
+ * @author          Xoops Design Theme <https://xoops.org/>
+ * @maintained      Xoops Design Theme <https://xoops.org/>
+ *
+*/
+    /* ==================== Import other stylesheets ==================== */
+@import url(reset.css);
+@import url(dashboard.css);
+@import url(buttonbar.css);
+@import url(footer.css);
+@import url(accordion.css);
+@import url(globalnav.css);
+@import url(content.css);
+@import url(logger.css);
+@import url(forms.css);
+@import url(toolbar.css);
+@import url(icons.css);
+@import url(tablesorter.css);
+@import url(pagenav.css);
+@import url(tabs.css);
+@import url(tooltip.css);
+@import url(choosestyle.css);
+
+/* ==================== General definitions ==================== */
+html {
+
+}
+
+body {
+    background-color: #EBE9E1;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(rgb(235, 233, 225)), color-stop(1, rgb(223, 220, 209)));
+    background: linear-gradient(0, rgb(235, 233, 225), rgb(223, 220, 209) 1);
+    font-size: 11px;
+    font-family: Verdana, tahoma, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+
+hr {
+    height: 0;
+    border: 1px #0c1713 solid;
+    width: 99%;
+}
+
+ul {
+    margin: 2px;
+    padding: 2px;
+    list-style: decimal inside;
+    text-align: left;
+}
+
+li {
+    margin-left: 2px;
+    list-style: square inside;
+    color: #000;
+}
+
+a:link {
+    text-decoration: none;
+    color: #4177A6;
+    font-weight: bold;
+    background-color: transparent;
+}
+
+a:visited {
+    text-decoration: none;
+    color: #4177A6;
+    font-weight: bold;
+    background-color: transparent;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #FF4500;
+    font-weight: bold;
+    background-color: transparent;
+}
+
+/* ==================== xo_head.tpl ==================== */
+#xo-logo-head {
+    padding: 0;
+    text-align: left;
+    background: url(../img/dark/dark-head.png) repeat-x;
+    border-bottom: 1px solid #000;
+    height: 72px;
+}
+
+#main-logo a {
+    float: left;
+    background: url(../img/dark/header-logo_big.png) no-repeat !important
+        ;
+    height: 72px !important;
+    width: 160px !important;
+}
+
+#xo-headnav {
+    padding: 5px 50px;
+    float: right;
+}
+
+/* ==================== jGrowl ==================== */
+div.jGrowl div.jGrowl-notification,div.jGrowl div.jGrowl-closer {
+    background: #EEEDED;
+    color: #333;
+    border: 2px solid #666;
+}
+
+/* ===========================================================================
+ * RTL direction overrides for this theme.
+ *
+ * Every element below is positioned with a PHYSICAL float, and a float does not
+ * follow `direction` — so on a correctly RTL page (html[dir="rtl"], emitted by
+ * theme.tpl) these rows keep both their LTR order and their LTR edge. The
+ * overrides are keyed on direction, not on a language, so Arabic, Hebrew, Farsi
+ * and Urdu all inherit them.
+ *
+ * These live in the THEME, not in language/<lang>/style.css, because they are
+ * theme-specific and a language file cannot tell the themes apart — nothing in
+ * the markup identifies the active theme. Concretely: the `modern` theme lays
+ * the same elements out with flexbox, which already follows `direction` and
+ * therefore needs none of this; applying `float` to its #xo-modname would
+ * shrink-wrap a block-level flex container and break its
+ * `justify-content: space-between`. So `modern` deliberately has no such block.
+ *
+ * The `html[dir="rtl"]` prefix already outranks the bare id selectors it
+ * overrides, so !important is only kept where the original declaration used it.
+ * =========================================================================== */
+
+/* ModuleAdmin icon bar: container to the inline end, icons reversed so the
+   first one (Home) lands on the inline start of the group. */
+html[dir="rtl"] #xo-toolbar {
+    float: left;
+    text-align: left;
+}
+
+html[dir="rtl"] #xo-toolbar > a,
+html[dir="rtl"] #xo-toolbar > li {
+    float: right;
+}
+
+/* Module title: the toolbar's sibling in #xo-nav-options, also float:left, so
+   without this both would end up on the same side. */
+html[dir="rtl"] #xo-modname {
+    float: right;
+    text-align: right;
+}
+
+/* Theme switcher: a full-width block with text-align:right whose anchors float
+   right, so it pins to the right edge in LTR order. */
+html[dir="rtl"] #choosestyle {
+    text-align: left;
+}
+
+html[dir="rtl"] #choosestyle a {
+    float: left;
+}
+
+/* Global nav. This is also why the switcher could not reach the inline end:
+   the menu items owned the start of the bar. */
+html[dir="rtl"] #xo_globalnav ul.menu li {
+    float: right;
+    margin-right: 0;
+    margin-left: 2px;
+}
+
+html[dir="rtl"] #xo_globalnav ul.menu ul {
+    left: auto;
+    right: 0;
+}
+
+html[dir="rtl"] #xo_globalnav ul.menu ul ul {
+    left: auto;
+    right: 168px;
+}
+
+html[dir="rtl"] #xo_globalnav ul.menu .sub::after {
+    left: 15px;
+    right: auto;
+    border-left: 0;
+    border-right: 4px solid #c3c3c3;
+}
+
+html[dir="rtl"] #xo-body-icons,
+html[dir="rtl"] #xo-modules {
+    float: right;
+}
+
+html[dir="rtl"] #xo-tabs,
+html[dir="rtl"] #xo-accordion {
+    float: left;
+}
+
+html[dir="rtl"] #xo-icon a,
+html[dir="rtl"] #xo-module-icons a,
+html[dir="rtl"] .tabs li {
+    float: right;
+}
+
+html[dir="rtl"] #main-logo a {
+    float: right;
+    left: auto;
+    right: 0;
+}
+
+html[dir="rtl"] #xo-headnav {
+    float: left;
+    left: 50px;
+    right: auto;
+}

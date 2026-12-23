@@ -1,0 +1,8 @@
+<h5>1.0.0 Alpha 1 [2026/09/25]</h5>
+- admin: Add and Delete for content, media, taxonomy terms and promos
+- admin: paginated lists (page links above and below) sized by the new "Items per page (admin)" preference
+- admin: dashboard shows real totals and the most recently updated items
+- admin: About page uses the core module card
+- i18n: installer-seeded text stored as language keys
+- content: admin editors rebuilt on the translation layer (per-locale drafts, coverage grid, workflow history)
+- data: default content loaded from testdata/default_content

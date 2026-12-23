@@ -1,0 +1,27 @@
+-
+    image_id: 3
+    image_name: publisher/publisher-sample-red-rowboat.jpg
+    image_nicename: 'قارب التجديف الأحمر عند درجات العبارة'
+    image_mimetype: image/jpeg
+    image_created: '-50d 18:00'
+    image_display: 1
+    image_weight: 0
+    imgcat_id: 1
+-
+    image_id: 7
+    image_name: publisher/publisher-sample-yellow-bicycle.jpg
+    image_nicename: 'الدراجة الصفراء في صف بيوت القوارب'
+    image_mimetype: image/jpeg
+    image_created: '-12d 12:00'
+    image_display: 1
+    image_weight: 0
+    imgcat_id: 1
+-
+    image_id: 8
+    image_name: publisher/publisher-sample-moonrise.jpg
+    image_nicename: 'طلوع القمر عند المنارة'
+    image_mimetype: image/jpeg
+    image_created: '-10d 18:00'
+    image_display: 1
+    image_weight: 0
+    imgcat_id: 1

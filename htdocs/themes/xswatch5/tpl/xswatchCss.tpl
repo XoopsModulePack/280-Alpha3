@@ -1,0 +1,1 @@
+<{config_load file=$smarty.current_dir|cat:'/../xswatch5.conf'}><{#xswatchCss#}>
